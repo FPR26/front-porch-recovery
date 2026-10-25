@@ -1,0 +1,71 @@
+# Restricted app key and launch status
+
+October 25, 2026. Payments remain closed. Owner confirmed Utah business location, U.S.-only initial sales, and no Utah sales-tax license. These answers are recorded; do not ask them again.
+
+## Completed and accepted
+
+Owner terminal reported PREPARATION COMPLETE: live product/prices and period-end cancellation portal configured, live webhook disabled, disabled Supabase configuration uploaded. Preparation key was not saved or uploaded. Stripe Workbench independently showed successful product/price creation and the precise two-option cancellation validation error; the corrected preparation then completed. Do not rerun catalog setup or repeat sandbox payment tests.
+
+## Separate app key
+
+Create a new custom restricted LIVE key named FPR live app. This credential is separate from FPR setup / FPR setup 2. The app key needs these individual resources (not whole Core/Billing groups):
+
+| API endpoint search | Permission |
+| --- | --- |
+| /v1/customers | Write |
+| /v1/products | Read |
+| /v1/prices | Read |
+| /v1/subscriptions | Read |
+| /v1/invoices | Read |
+| /v1/checkout/sessions | Write |
+| /v1/billing_portal/sessions | Write |
+| /v1/billing_portal/configurations | Read |
+
+Expected individual-resource summary: 3 write and 5 read, subject to Stripe displaying any explicit resource dependencies. No Accounts, product/price creation, webhook configuration, payouts, refunds, transfers or event reading is requested for the application. Do not duplicate the preparation key and leave its provisioning permissions enabled.
+
+Keep the new key display window open. Start this command first, then use Stripe's Copy button; the clipboard handoff avoids terminal paste:
+
+~~~powershell
+& "C:\Users\jwlds\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe" "C:\Users\jwlds\front-porch-recovery\tools\install-runtime-key.mjs" --apply
+~~~
+
+The installer requires an rk_live_ key, verifies the prepared product/prices/portal plus read access for customers, subscriptions (expanded invoice), invoices and Checkout Sessions, then stores only STRIPE_LIVE_SECRET_KEY and FPR_MEMBERSHIP_LIVE_ENABLED=false in Supabase Secrets. It does not store this app key in the local checkpoint; only a success marker/time. A protected temporary env file is removed afterward. Already marked success returns before requesting another key. Product/price IDs bind the checks to the prepared catalog without granting Accounts read.
+
+All Stripe verification calls are GET. These checks prove accessible read paths, not write permission or absence of every extra permission: inspect the key's final scope summary before creating it. Portal session/Checkout write capabilities remain explicitly assigned and are not exercised by creating dummy customers, sessions or charges. The app's eventual first real purchase still requires express launch approval. No invoice/customer data is printed. Failure diagnostics use safe error metadata only.
+
+Plan mode (no clipboard, network or secrets): run the same command without --apply. The agent tested synthetic catalog/permission/closed-state cases and syntax, not a real runtime-key upload. The owner has not yet run this app-key step.
+
+## Receipt review — implementation need not copy account email
+
+Stripe's Checkout API documentation confirms that when an existing Customer has no valid email, Checkout stores the email entered during the session on that Customer. The current customer creation intentionally supplies only internal FPR identity metadata; that is compatible with Checkout collecting the billing contact. Do not add an unnecessary second transfer of the member's account email. An existing valid Customer email is prefilled and not editable in Checkout; the prepared portal allows email updates.
+
+Actual receipt sending remains a separate live Dashboard setting: Settings → Business → Customer emails, successful payments and refunds. Neither setting is enabled by the preparation tool. No receipt was sent or real payment attempted in this review. Customer email delivery and merchant support details must be checked before launch.
+
+Sources: https://docs.stripe.com/api/checkout/sessions/create (customer parameter); https://docs.stripe.com/receipts .
+
+## Utah tax and U.S.-only policy — HOLD
+
+Owner has no Utah sales-tax license. Publication 25 says Utah sellers with an established presence must have a sales-tax license and provides the official TC-69 registration route. Publication 64 treats remotely accessed prewritten software used in Utah as taxable and discusses bundled taxable/nontaxable charges. FPR combines app functionality with digital content; treating it as exempt simply because its purpose is peer recovery support is not established. Confirm classification/registration and destination sourcing with Utah Tax Commission or a qualified tax adviser before the first paid sale. This review is not a determination of the exact bundled tax code, every state's nexus, or a filing obligation in all states.
+
+Official registration: https://tap.tax.utah.gov/ — Apply for a tax account(s), TC-69. Identity/banking/tax identifiers belong only in the official registration flow, not chat or repo. No application was filed by the agent. Skipping optional Stripe Tax onboarding did not resolve the tax obligation. Do not add a Stripe registration date/number that has not been obtained from the state.
+
+The pinned hosted Checkout API has an allowed_countries parameter for SHIPPING addresses, not billing-address country selection. This digital membership has no shipping fulfillment. Do not pretend a shipping field or USD-only pricing enforces the requested U.S.-only buyer policy. The U.S.-only payment restriction remains a launch gate requiring a supported pre-payment country check/checkout design (or an explicitly approved supported Stripe rule). No international payment has been enabled. The public free site remains available worldwide.
+
+Sources: https://tax.utah.gov/forms-pubs/pub-25/ ; https://tax.utah.gov/forms-pubs/pub-64/ ; pinned Stripe 19.1.0 Checkout SessionCreateParams billing_address_collection, ShippingAddressCollection and Card.Restrictions.
+
+## Monitoring — configured process still pending
+
+Before launch, designate who receives/handles failed live webhook deliveries, disputes/refunds and payment failures, plus Supabase production function errors. Use current Stripe/Supabase notification destinations and access controls; a public HTTP check alone cannot prove a private billing snapshot is current. Existing handler logs contain fixed stage/category only, and operation errors return retryable responses. No background monitor or notification subscription has been installed. Do not describe a documented runbook as a running monitor.
+
+## Remaining sequence
+
+1. Create/privately install the separate app key with processing OFF.
+2. Resolve Utah registration/classification and U.S.-only pre-payment enforcement; set correct tax/receipt settings and final disclosures.
+3. Configure/verify operational notifications and responsibility.
+4. Review launch readiness and obtain explicit approval before processing/delivery activation or the one controlled real purchase. Keep independent free tools and no-charge grants available throughout.
+
+## Direct live Dashboard receipt review — October 25, 2026
+
+Read the live Customer emails page in a separate browser tab so the existing API-key page was preserved. Successful payments and Refunds switches are both OFF. Support replies already point to frontporchrecovery@gmail.com. No switches were changed during read-only review. Explicit approval has been requested for these two future receipt-email settings because Windows computer-use requires action-time confirmation for email-setting changes. This is not a repeat request about tax/geography.
+
+Latest public disabled-deployment verification: all five checks passed on October 25, 2026. Local runtime-key tests: five passed. Full preparation/handoff regressions are run only for relevant code changes; prior payment acceptance is not repeated.

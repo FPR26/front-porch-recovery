@@ -457,3 +457,7 @@ Current Terms/Privacy clarify private workbook access, device downloads, persona
 ## Live configuration preparation — not activation
 
 `node tools/prepare-live-membership.mjs --apply` prepares the live catalog, period-end cancellation portal and disabled webhook from the owner terminal, with a protected checkpoint and processing forced off. It never uploads the setup API key or creates a transaction. Instructions, credential handling and remaining launch gates: `supabase/LIVE_MEMBERSHIP_PREPARATION.md`. Preparation has not been run against Stripe by the agent.
+
+## Restricted runtime-key handoff and recorded launch decisions
+
+Live preparation was accepted from the owner terminal. Utah, U.S.-only initial sales, and no Utah sales-tax license are recorded in `supabase/RUNTIME_KEY_AND_LAUNCH_STATUS.md`; no repeat answers or sandbox purchases are needed. `tools/install-runtime-key.mjs` validates a separately scoped app key through read-only requests and uploads it with processing explicitly disabled. It has not yet been run against live Stripe. Tax/country enforcement, receipts and monitoring remain launch gates.
