@@ -142,7 +142,10 @@ export function makeMembershipHandlers({stripe,store,verifyUser,verifyEvent,conf
         for(const s of open.data)if(s.mode==='subscription' && s.metadata?.fpr_app==='front-porch-recovery')await stripe.checkout.sessions.expire(s.id);
         await store.renew(user.id,token);
         if(liveMode && !await checkoutAllowed())return json({error:'New memberships are not open.'},409,cors);
+        // Production needs the billing address for destination-based tax and country review.
+        // Collection alone does not enforce U.S.-only sales; the launch gate remains closed.
         const session=await stripe.checkout.sessions.create({mode:'subscription',ui_mode:'hosted',customer:row.customer_id,
+          ...(liveMode?{billing_address_collection:'required',customer_update:{address:'auto'}}:{}),
           line_items:[{price:priceId,quantity:1}],success_url:home+'?membership=returned#supporter',cancel_url:home+'?membership=canceled#supporter',
           metadata:{fpr_app:'front-porch-recovery',fpr_plan:body.plan,fpr_mode:liveMode?'live':'sandbox'},subscription_data:{metadata:{fpr_app:'front-porch-recovery',fpr_mode:liveMode?'live':'sandbox'}},
           allow_promotion_codes:false,payment_method_collection:'always'},{idempotencyKey:keyPrefix+'-checkout-'+token});

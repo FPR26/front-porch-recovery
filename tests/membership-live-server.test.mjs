@@ -82,3 +82,22 @@ test('production availability supports browser GET preflight and never exposes c
  assert.equal(preflight.status,204);assert(preflight.headers.get('access-control-allow-methods').includes('GET'));
  const response=await f.api(new Request('https://example.test',{headers:{origin:'https://fpr26.github.io'}}));assert.equal(response.headers.get('access-control-allow-origin'),'https://fpr26.github.io');assert.deepEqual(await response.json(),{sandbox:false,service_ready:true,checkout_open:false});
 });
+
+
+test('live checkout collects billing address despite caller attempts to bypass collection',async()=>{
+ const f=fixture();
+ const response=await f.api(f.req({action:'checkout',plan:'monthly',billing_address_collection:'auto',customer_update:{address:'never'},shipping_address_collection:{allowed_countries:['CA']}}));
+ assert.equal(response.status,200);
+ assert.equal(f.sessions[0].billing_address_collection,'required');
+ assert.deepEqual(f.sessions[0].customer_update,{address:'auto'});
+ assert.equal(f.sessions[0].shipping_address_collection,undefined);
+});
+
+test('billing-address preparation leaves sandbox checkout settings unchanged',async()=>{
+ const f=fixture({config:{...config,liveMode:false}});
+ const retrieve=f.stripe.prices.retrieve;
+ f.stripe.prices.retrieve=async id=>({...await retrieve(id),livemode:false});
+ assert.equal((await f.api(f.req({action:'checkout',plan:'monthly'}))).status,200);
+ assert.equal(f.sessions[0].billing_address_collection,undefined);
+ assert.equal(f.sessions[0].customer_update,undefined);
+});
