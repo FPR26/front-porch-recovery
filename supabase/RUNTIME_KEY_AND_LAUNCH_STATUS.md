@@ -18,10 +18,9 @@ Create a new custom restricted LIVE key named FPR live app. This credential is s
 | /v1/subscriptions | Read |
 | /v1/invoices | Read |
 | /v1/checkout/sessions | Write |
-| /v1/billing_portal/sessions | Write |
-| /v1/billing_portal/configurations | Read |
+| Customer Portal: /v1/billing_portal/sessions and /v1/billing_portal/configurations | Write |
 
-Expected individual-resource summary: 3 write and 5 read, subject to Stripe displaying any explicit resource dependencies. No Accounts, product/price creation, webhook configuration, payouts, refunds, transfers or event reading is requested for the application. Do not duplicate the preparation key and leave its provisioning permissions enabled.
+Verified live Dashboard summary: 7 resource groups, 3 write and 4 read. Stripe combines portal sessions and configurations in one Customer Portal resource, so Write also permits portal configuration changes; separate session-write/config-read scopes are not available in this UI. The app code still uses a fixed configured portal ID. No Accounts, product/price creation, webhook configuration, payouts, refunds, transfers or event reading is requested for the application. Do not duplicate the preparation key and leave its provisioning permissions enabled.
 
 Keep the new key display window open. Start this command first, then use Stripe's Copy button; the clipboard handoff avoids terminal paste:
 
@@ -71,3 +70,5 @@ Read the live Customer emails page in a separate browser tab so the existing API
 Latest public disabled-deployment verification: all five checks passed on October 25, 2026. Local runtime-key tests: five passed. Full preparation/handoff regressions are run only for relevant code changes; prior payment acceptance is not repeated.
 
 Receipt configuration completion — October 25, 2026: Successful payments ON; Refunds ON; saved values observed after refresh. No other email switches were changed. All five public disabled-deployment checks passed after this operation, including checkout_open=false and service_ready=false. Do not request the same receipt approval or repeat payment tests for this setting change.
+
+October 25, 2026: prepared the FPR live app creation form directly in the owner browser with Checkout Sessions, Customer Portal and Customers Write; Invoices, Prices, Products and Subscriptions Read. Note names only intended Supabase Secrets storage and disabled launch state. Final review confirmed 7 permissions / 4 read / 3 write. Stopped before Create key pending action-time approval; key not created in this record.
