@@ -39,7 +39,7 @@ Plan mode (no clipboard, network or secrets): run the same command without --app
 
 Stripe's Checkout API documentation confirms that when an existing Customer has no valid email, Checkout stores the email entered during the session on that Customer. The current customer creation intentionally supplies only internal FPR identity metadata; that is compatible with Checkout collecting the billing contact. Do not add an unnecessary second transfer of the member's account email. An existing valid Customer email is prefilled and not editable in Checkout; the prepared portal allows email updates.
 
-Actual receipt sending remains a separate live Dashboard setting: Settings → Business → Customer emails, successful payments and refunds. Neither setting is enabled by the preparation tool. No receipt was sent or real payment attempted in this review. Customer email delivery and merchant support details must be checked before launch.
+Receipt emails are a separate live Dashboard setting: Settings → Business → Customer emails. With explicit owner approval on October 25, 2026, Successful payments and Refunds were both enabled directly and observed ON after a page reload. The preparation tool did not change them. No receipt was sent or real payment attempted in this review. Actual email delivery remains part of eventual controlled live acceptance; support replies already use frontporchrecovery@gmail.com.
 
 Sources: https://docs.stripe.com/api/checkout/sessions/create (customer parameter); https://docs.stripe.com/receipts .
 
@@ -66,6 +66,8 @@ Before launch, designate who receives/handles failed live webhook deliveries, di
 
 ## Direct live Dashboard receipt review — October 25, 2026
 
-Read the live Customer emails page in a separate browser tab so the existing API-key page was preserved. Successful payments and Refunds switches are both OFF. Support replies already point to frontporchrecovery@gmail.com. No switches were changed during read-only review. Explicit approval has been requested for these two future receipt-email settings because Windows computer-use requires action-time confirmation for email-setting changes. This is not a repeat request about tax/geography.
+Read the live Customer emails page in a separate browser tab so the existing API-key page was preserved. At the initial read-only review, Successful payments and Refunds switches were both OFF. Support replies already point to frontporchrecovery@gmail.com. No switches were changed during read-only review. The owner subsequently approved both changes explicitly; both switches were enabled and observed ON after refreshing the live settings page. This is not a repeat request about tax/geography.
 
 Latest public disabled-deployment verification: all five checks passed on October 25, 2026. Local runtime-key tests: five passed. Full preparation/handoff regressions are run only for relevant code changes; prior payment acceptance is not repeated.
+
+Receipt configuration completion — October 25, 2026: Successful payments ON; Refunds ON; saved values observed after refresh. No other email switches were changed. All five public disabled-deployment checks passed after this operation, including checkout_open=false and service_ready=false. Do not request the same receipt approval or repeat payment tests for this setting change.
