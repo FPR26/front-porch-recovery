@@ -43,3 +43,7 @@ Eight synthetic orchestration tests and four hidden-input/launcher checks cover 
 Primary references: https://docs.stripe.com/api/prices/create ; https://docs.stripe.com/api/customer_portal/configurations/create ; https://docs.stripe.com/api/webhook_endpoints/create ; https://docs.stripe.com/api/webhook_endpoints/update .
 
 Hidden-input correction: the original 512-character bound was too restrictive and could stop a long paste. The private prompt now accepts up to 32,768 characters, with tests for long/split terminal pastes. Oversized input stays hidden and is drained until Enter before returning an error. This change does not relax live-key prefix validation or enable payments.
+
+## Clipboard handoff when terminal paste fails
+
+Run the direct Node command with `--apply --clipboard`. Start the program first, then copy the live key using Stripe's Copy button. No terminal paste or Enter is required. For up to three minutes the local tool checks the Windows clipboard for an exact live-key value, without printing or saving clipboard contents. It ignores command text, images, test keys, publishable keys and embedded/multi-line keys. After accepting a live key it stops inspecting the clipboard and starts the same disabled preparation flow. This is an explicit local handoff, not an agent reading the clipboard through chat. It does not change the clipboard. Synthetic tests cover rejected input, busy clipboard, long keys and timeout. No real clipboard content was read during agent testing.
