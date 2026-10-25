@@ -456,4 +456,4 @@ Current Terms/Privacy clarify private workbook access, device downloads, persona
 
 ## Live configuration preparation — not activation
 
-`tools/Prepare-LiveMembership.ps1` prepares the live catalog, period-end cancellation portal and disabled webhook from the owner terminal, with a protected checkpoint and processing forced off. It never uploads the setup API key or creates a transaction. Instructions, credential handling and remaining launch gates: `supabase/LIVE_MEMBERSHIP_PREPARATION.md`. Preparation has not been run against Stripe by the agent.
+`node tools/prepare-live-membership.mjs --apply` prepares the live catalog, period-end cancellation portal and disabled webhook from the owner terminal, with a protected checkpoint and processing forced off. It never uploads the setup API key or creates a transaction. Instructions, credential handling and remaining launch gates: `supabase/LIVE_MEMBERSHIP_PREPARATION.md`. Preparation has not been run against Stripe by the agent.

@@ -5,12 +5,12 @@ Built October 24, 2026. This tool prepares configuration; it does not launch pay
 ## Run once from the owner's signed-in VS Code terminal
 
 ~~~powershell
-& "C:\Users\jwlds\front-porch-recovery\tools\Prepare-LiveMembership.ps1"
+& "C:\Users\jwlds\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe" "C:\Users\jwlds\front-porch-recovery\tools\prepare-live-membership.mjs" --apply
 ~~~
 
 The tool prompts for an existing live Stripe setup key with hidden input. Obtain/manage the key only in the owner's Stripe account: https://dashboard.stripe.com/apikeys. Do not paste any key into chat, a screenshot, source code, or a terminal command. The setup key needs account-read, product/price read-write, portal-configuration read-write and webhook-endpoint read-write permissions, including Stripe's resource dependencies. A restricted provisioning key may be used if it has these permissions. The app's eventual restricted runtime key is a different credential; this tool does not create or configure it.
 
-The setup key is provided to the local Node child through the process environment and used in Authorization headers only to api.stripe.com. It is not put in command arguments, shell history, source files, the checkpoint or Supabase Secrets. Environment variables and process memory are not a secret vault against the same logged-in user or a compromised PC; close the prompt/program after use. The wrapper clears its temporary environment values in finally.
+The direct Node launcher collects the setup key through a hidden terminal prompt, without echo or input history, and uses it in Authorization headers only to api.stripe.com. It is not put in command arguments, shell history, source files, the checkpoint or Supabase Secrets. Process memory is not a secret vault against the same logged-in user or a compromised PC; close the prompt/program after use. The direct launcher needs no PowerShell script execution-policy change. The optional older PowerShell wrapper also clears its temporary environment values in finally.
 
 ## Exact actions
 
@@ -31,13 +31,13 @@ The Supabase upload uses a short-lived env file in a directory whose inherited p
 Preview without prompts/network/writes:
 
 ~~~powershell
-& "C:\Users\jwlds\front-porch-recovery\tools\Prepare-LiveMembership.ps1" -Plan
+& "C:\Users\jwlds\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe" "C:\Users\jwlds\front-porch-recovery\tools\prepare-live-membership.mjs"
 ~~~
 
 ## Remaining after successful preparation
 
 The runtime key, tax treatment/regions, receipt identity/email behavior, monitoring responsibility and final paid legal copy still require completion. The webhook is deliberately disabled and processing remains off. Database checkout_enabled and benefits_enabled remain false. Do not turn any switch on as part of this tool. A restricted application key and delivery/processing activation belong to a later explicit configuration step; a real purchase requires separate launch approval.
 
-Eight synthetic orchestration tests cover exact catalog/portal/event configuration, no transaction endpoints, duplicate-free resume, account/closed-state rejection, conflicting configuration, protected-state handoff semantics and interrupted webhook recovery. The Windows wrapper is syntax-checked, plan mode is executed and the DPAPI/temporary-directory access-control primitives are checked with dummy data. No live provisioning, secret upload or live payment is claimed by these local checks.
+Eight synthetic orchestration tests and four hidden-input/launcher checks cover exact catalog/portal/event configuration, no transaction endpoints, duplicate-free resume, account/closed-state rejection, conflicting configuration, protected-state handoff semantics and interrupted webhook recovery. The direct Node launcher is syntax-checked, plan mode is executed and the DPAPI/temporary-directory access-control primitives are checked with dummy data. No live provisioning, secret upload or live payment is claimed by these local checks.
 
 Primary references: https://docs.stripe.com/api/prices/create ; https://docs.stripe.com/api/customer_portal/configurations/create ; https://docs.stripe.com/api/webhook_endpoints/create ; https://docs.stripe.com/api/webhook_endpoints/update .

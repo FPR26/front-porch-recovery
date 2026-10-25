@@ -1,6 +1,6 @@
-import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {spawnSync} from 'node:child_process';import {prepare} from './prepare-live-membership-core.mjs';
+import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {spawnSync} from 'node:child_process';import {prepare} from './prepare-live-membership-core.mjs';import {readHiddenKey} from './read-hidden-key.mjs';
 const apply=process.argv.includes('--apply');
-if(!apply){console.log('Plan only: prepare one live product, USD $3/month and $25/year prices, a period-end cancellation portal, and a separate DISABLED webhook. Upload IDs/signing secret with live processing=false. No purchases, subscriptions, tax changes, app API-key storage, launch-gate changes, or email/notification settings. Run Prepare-LiveMembership.ps1 to apply.');process.exit(0)}
+if(!apply){console.log('Plan only: prepare one live product, USD $3/month and $25/year prices, a period-end cancellation portal, and a separate DISABLED webhook. Upload IDs/signing secret with live processing=false. No purchases, subscriptions, tax changes, app API-key storage, launch-gate changes, or email/notification settings. Run this Node program with --apply in your terminal to prepare configuration.');process.exit(0)}
 const project='ptmazxslypzslhhcqudn',endpoint='https://'+project+'.supabase.co/functions/v1/membership-live-api';
 let key=process.env.FPR_SETUP_KEY||'';delete process.env.FPR_SETUP_KEY;
 let privateDirectory;
@@ -17,8 +17,10 @@ async function call(method,resource,data={},idempotency){
 }
 try{
  if(process.platform!=='win32')throw Error("This setup uses Windows-protected storage and must run on the owner's Windows PC");
+ const cli=process.env.FPR_SUPABASE_CLI || path.join(os.homedir(),'Documents','Codex','2026-10-19','referenced-chatgpt-conversation-this-is-an','work','supabase-cli','supabase.exe');
+ if(!fs.existsSync(cli))throw Error('Supabase CLI was not found');
+ if(!key){console.log('Prepare live Stripe objects with payments CLOSED. No purchase or subscription is created. The setup key is not saved or uploaded.');key=await readHiddenKey()}
  if(!/^(sk|rk)_live_[A-Za-z0-9]+$/.test(key))throw Error('A live Stripe setup key is required; test keys are rejected');
- const cli=process.env.FPR_SUPABASE_CLI;if(!cli||!fs.existsSync(cli))throw Error('Supabase CLI was not found');
  const state=load();const configuration=await prepare({call,state,persist:async s=>protect(s),closed,progress:message=>console.error(message)});
  // This key is only for object preparation and is NEVER sent to Supabase or saved.
  key='';
