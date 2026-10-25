@@ -8,7 +8,7 @@ Owner terminal reported PREPARATION COMPLETE: live product/prices and period-end
 
 ## Separate app key
 
-Create a new custom restricted LIVE key named FPR live app. This credential is separate from FPR setup / FPR setup 2. The app key needs these individual resources (not whole Core/Billing groups):
+Completed October 25, 2026: the owner created the reviewed custom restricted LIVE key named FPR live app. This credential is separate from FPR setup / FPR setup 2. The app key needs these individual resources (not whole Core/Billing groups):
 
 | API endpoint search | Permission |
 | --- | --- |
@@ -22,7 +22,7 @@ Create a new custom restricted LIVE key named FPR live app. This credential is s
 
 Verified live Dashboard summary: 7 resource groups, 3 write and 4 read. Stripe combines portal sessions and configurations in one Customer Portal resource, so Write also permits portal configuration changes; separate session-write/config-read scopes are not available in this UI. The app code still uses a fixed configured portal ID. No Accounts, product/price creation, webhook configuration, payouts, refunds, transfers or event reading is requested for the application. Do not duplicate the preparation key and leave its provisioning permissions enabled.
 
-Keep the new key display window open. Start this command first, then use Stripe's Copy button; the clipboard handoff avoids terminal paste:
+Historical alternative installer instructions (not needed for the completed Dashboard installation below). Do not run this installer again merely to duplicate the saved key:
 
 ~~~powershell
 & "C:\Users\jwlds\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe" "C:\Users\jwlds\front-porch-recovery\tools\install-runtime-key.mjs" --apply
@@ -32,7 +32,7 @@ The installer requires an rk_live_ key, verifies the prepared product/prices/por
 
 All Stripe verification calls are GET. These checks prove accessible read paths, not write permission or absence of every extra permission: inspect the key's final scope summary before creating it. Portal session/Checkout write capabilities remain explicitly assigned and are not exercised by creating dummy customers, sessions or charges. The app's eventual first real purchase still requires express launch approval. No invoice/customer data is printed. Failure diagnostics use safe error metadata only.
 
-Plan mode (no clipboard, network or secrets): run the same command without --apply. The agent tested synthetic catalog/permission/closed-state cases and syntax, not a real runtime-key upload. The owner has not yet run this app-key step.
+Plan mode (no clipboard, network or secrets): run the same command without --apply. The agent tested synthetic catalog/permission/closed-state cases and syntax, not a real runtime-key upload. The owner did not run this installer; the key was installed directly through the authenticated Dashboard, as recorded below.
 
 ## Receipt review — implementation need not copy account email
 
@@ -58,7 +58,7 @@ Before launch, designate who receives/handles failed live webhook deliveries, di
 
 ## Remaining sequence
 
-1. Create/privately install the separate app key with processing OFF.
+1. Completed: separate app key created and privately installed through Supabase Dashboard; processing remains OFF.
 2. Resolve Utah registration/classification and U.S.-only pre-payment enforcement; set correct tax/receipt settings and final disclosures.
 3. Configure/verify operational notifications and responsibility.
 4. Review launch readiness and obtain explicit approval before processing/delivery activation or the one controlled real purchase. Keep independent free tools and no-charge grants available throughout.
@@ -72,3 +72,9 @@ Latest public disabled-deployment verification: all five checks passed on Octobe
 Receipt configuration completion — October 25, 2026: Successful payments ON; Refunds ON; saved values observed after refresh. No other email switches were changed. All five public disabled-deployment checks passed after this operation, including checkout_open=false and service_ready=false. Do not request the same receipt approval or repeat payment tests for this setting change.
 
 October 25, 2026: prepared the FPR live app creation form directly in the owner browser with Checkout Sessions, Customer Portal and Customers Write; Invoices, Prices, Products and Subscriptions Read. Note names only intended Supabase Secrets storage and disabled launch state. Final review confirmed 7 permissions / 4 read / 3 write. Stopped before Create key pending action-time approval; key not created in this record.
+
+## Runtime key installed directly — October 25, 2026
+
+Owner approved Create key for FPR live app and subsequently created it in the prepared Stripe form. The one-time new-secret-key dialog was observed without printing or capturing the secret. The agent used its Copy key control and pasted directly into the masked Value field at the authenticated Supabase project ptmazxslypzslhhcqudn, Edge Function Secrets, name STRIPE_LIVE_SECRET_KEY. The target field was checked only for the rk_live_ restricted-live format; no raw credential was emitted. Supabase confirmed: Successfully created new secret "STRIPE_LIVE_SECRET_KEY", and the new secret appeared in the custom-secrets list.
+
+The existing FPR_MEMBERSHIP_LIVE_ENABLED secret was left unchanged. The public closed-deployment checker passed all five checks at 2026-10-25T17:24:07Z after saving: production checkout closed, service not ready, live webhook refuses processing, and anonymous access denied to the two member RPCs. No real Stripe read probes or payment/write acceptance were performed with this credential. The local DPAPI installer's runtimeKeyStored marker was not updated because that installer was not run. Do not rerun setup or the installer based only on the absent marker; the Dashboard installation is the accepted evidence. No credential was saved in this document or source files. Tax, U.S.-only enforcement, operational monitoring and explicit launch approval remain pending.
