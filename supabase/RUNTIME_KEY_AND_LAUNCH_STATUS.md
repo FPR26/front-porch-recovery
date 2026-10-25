@@ -92,3 +92,15 @@ A proposed country rule still needs supported payment-method coverage, missing-c
 Owner chose pay as you go and explicitly approved the final live-account confirmation including daily deductions and payout-bank fallback. The agent clicked Confirm in the live Stripe account. Stripe displayed "Plan changed to Radar Plus"; the resulting plan page showed Radar Plus, Pay as you go, USD 0.07 per screened transaction. This is an active paid screening plan starting today, with no monthly subscription selected. Fees are deducted daily from the Stripe balance, or collected from the payout bank account when that balance is insufficient. It can be canceled or changed through Stripe.
 
 No country-blocking rule was created or enabled by this plan change. Production processing and checkout gates were not changed. The local billing-address preparation remains undeployed. Continue with country-rule coverage and missing-country handling; do not describe the U.S.-only restriction as implemented yet. Tax registration/classification, monitoring and separate paid-launch approval remain pending.
+
+## U.S. billing-country Radar rule enabled — October 25, 2026
+
+Live account acct_1UT0DXA3b6Rx7oa0 now has custom Block rule ssr_1UUVNnA3b6Rx7oa05UTyJMcd, category Policy abuse, condition:
+
+Block if is_missing(:billing_address_country:) OR :billing_address_country: != 'US'
+
+Stripe accepted the condition and the saved rule list showed Enabled and 100% traffic. All seven rows were visible in the live rule list, with no Allow rule. Existing risk and verification rules were left unchanged. Validation used Stripe's historical rule preview (October 21–25, no matching payments); this confirms accepted syntax, not live payment acceptance or demonstrated payment-method coverage. No purchase was created.
+
+This rule applies across this Stripe account's Radar-screened transactions, including renewals; it is not scoped to membership metadata. Future unrelated Stripe sales must review this account-wide policy. It checks the provided billing country, not physical residence or card issuing country. Missing countries are blocked explicitly because Stripe comparisons against missing attributes otherwise do not match. Do not add Allow rules or allow-list bypasses that defeat the country restriction without reviewing their effect. Current documentation says supported payment methods inherit active Radar rules; actual launch-method acceptance remains unverified.
+
+Required next deployment: production Checkout billing_address_collection=required and customer_update.address=auto are committed locally in d5be2b5 but not deployed. Deploy membership-live-api from the original repo while FPR_MEMBERSHIP_LIVE_ENABLED stays false, then retain the separate launch gates. Without collection, even a U.S. buyer with missing billing country can be declined. This saved rule does not open payments, resolve tax registration or install monitoring. Sources: https://docs.stripe.com/radar/rules/reference ; https://docs.stripe.com/radar/rules/supported-attributes ; https://docs.stripe.com/radar/supported-payment-methods .
