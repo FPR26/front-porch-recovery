@@ -453,3 +453,7 @@ Prepared separate production billing tables, API/webhook routes, server-verified
 ## Phase 16 launch review — payments remain closed
 
 Current Terms/Privacy clarify private workbook access, device downloads, personal card sharing and the owner-approved planned cancellation/refund policy. The launch review records accepted evidence, remaining live-account/tax/receipt/monitoring decisions, minimum app-key permissions, refund/dispute handling and safe account deletion. See `supabase/PHASE16_LAUNCH_REVIEW.md`. Run `node tools/verify-membership-deployment.mjs` for read-only verification of the disabled hosted deployment; it does not test payments or read private settings. Phase 16 does not authorize opening real payments.
+
+## Live configuration preparation — not activation
+
+`tools/Prepare-LiveMembership.ps1` prepares the live catalog, period-end cancellation portal and disabled webhook from the owner terminal, with a protected checkpoint and processing forced off. It never uploads the setup API key or creates a transaction. Instructions, credential handling and remaining launch gates: `supabase/LIVE_MEMBERSHIP_PREPARATION.md`. Preparation has not been run against Stripe by the agent.
