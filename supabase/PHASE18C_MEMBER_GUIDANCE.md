@@ -11,3 +11,5 @@ Deferred owner idea: a monthly supporter newsletter with updates and stories. No
 Prior phase status: workbook polish and the redundant sign-in-button correction were published in GitHub commit c706efbda6ce0076c91d0f76c442a8d4f846ccb9, and hosted source matched tested source. Its final interactive visual check stopped because Computer Use could not confidently identify the browser URL. Paid signup remains closed.
 
 Deployment: publish index.html only, after local guidance tests. No SQL or Edge Function deployment is needed. Evidence to be appended after publication.
+
+Deployment evidence: published October 28, 2026 in GitHub browser commit 59db851d03b0a54dcb4accaf6080f090823a3bc2. Public HTTP 200 source included appendRecoveryGuide and corrected free-account copy and matched tested local source after newline normalization. All 38 applicable local UI tests passed at publication. Existing browser tab appeared to use an older cached page; attempting an explicit current-build URL ended Computer Use because it could not confidently determine the browser URL. No member records or billing settings were changed. Subsequent Phase 18D publication preserves this guide.
