@@ -25,4 +25,11 @@ Supporter maintenance stops new production Checkout Sessions through `checkoutAl
 
 ## Validation
 
-Local Postgres-compatible fixture passed defaults, public status/private settings, denied anonymous/member edits, protected-route rejection, stale-admin version rejection, member save blocking, unaffected comments, admin preview writes, reopening and preserved data. Seventeen DOM regression tests passed across maintenance, existing production billing and admin access grants. Both changed Edge Function entry points typechecked; app/admin inline scripts, maintenance modules and service worker parse successfully. No live migration or publication is claimed by these local checks; append exact deployment evidence below.
+Local Postgres-compatible fixture passed defaults, public status/private settings, denied anonymous/member edits, protected-route rejection, stale-admin version rejection, member save blocking, unaffected comments, admin preview writes, reopening and preserved data. Eighteen DOM regression tests passed across maintenance, existing production billing and admin access grants. Both changed Edge Function entry points typechecked; app/admin inline scripts, maintenance modules and service worker parse successfully. No live migration or publication is claimed by these local checks; append exact deployment evidence below.
+
+
+## Live installation evidence
+
+October 28, 2026: applied ONLY phase18a_section_maintenance.sql through the authenticated Supabase SQL Editor for ptmazxslypzslhhcqudn. Query returned sections=21, closed_sections=0 after commit. Earlier migrations were not replayed and no migration-history row was inserted manually. Frontend publication and function deployments still pending at this checkpoint.
+
+Server deployment checkpoint, October 28, 2026: updated membership-live-api runtime with the section_is_available checkout guard and updated submit-porch-story with the maintenance 503 response through Supabase's authenticated Code editor. The story deployment displayed Successfully updated edge function. All five closed-membership deployment checks passed afterward. Public maintenance status returned 21 available sections and anonymous control writes were denied. Website publication is pending at this checkpoint. The local verifier tools/verify-section-maintenance.mjs checks both backend status/permissions and published app/admin/assets without closing any section.
