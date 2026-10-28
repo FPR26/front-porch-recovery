@@ -4,16 +4,17 @@ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const data=html.slice(html.indexOf('const SUPPORTER_WORKBOOK ='),html.indexOf('function drawSupporterSample'));
 const start=html.indexOf('(function initPrivateSupporterWorkbook(){');const code=html.slice(start,html.indexOf('})();',start)+5);
 const tick=()=>new Promise(r=>setTimeout(r,10));
-function fixture({allowed=true,entries=[],user='A'}={}){
+function fixture({allowed=true,entries=[],user='A',access={}}={}){
  const {window}=parseHTML(html);const {document}=window;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-supporter').classList.add('active');
- let onAuth,identity=user,canWrite=allowed,records=entries,saveFailure=null,getOverride=null;const calls=[];
+ let onAuth,identity=user,canWrite=allowed,records=entries,saveFailure=null,getOverride=null,startOverride=null;const calls=[],timers=new Map();let timerId=1000000;const schedule=(fn,ms)=>{if(ms>100){timers.set(++timerId,fn);return timerId;}return setTimeout(fn,ms);};const cancel=id=>{if(timers.has(id))timers.delete(id);else clearTimeout(id);};
  const client={auth:{getSession:async()=>({data:{session:identity?{user:{id:identity}}:null}}),onAuthStateChange:f=>onAuth=f},rpc:async(name,args)=>{calls.push({name,args});
- if(name==='get_my_supporter_workbook')return getOverride?await getOverride():{data:{can_write:canWrite,access_until:null,entries:structuredClone(records)}};
+ if(name==='get_my_supporter_workbook')return getOverride?await getOverride():{data:{can_write:canWrite,access_until:null,...access,entries:structuredClone(records)}};
+ if(name==='start_my_supporter_workbook_trial')return startOverride?await startOverride():{error:{code:'55000'}};
  if(name==='save_my_supporter_reflection'){if(saveFailure)return {error:{code:saveFailure}};records=[{reflection_number:args.p_reflection,answers:args.p_answers,completed:args.p_completed,version:2}];return {data:2};}
  if(name==='clear_my_supporter_reflection'){records=[];return {data:null};}
  throw Error('Unexpected RPC '+name)}};
- window.__fprSupabaseClient=client;window.confirm=()=>true;new Function('window','document','CustomEvent','setTimeout',data+code)(window,document,window.CustomEvent,setTimeout);
- return {window,document,calls,async changeUser(id,newEntries=[]){identity=id;records=newEntries;onAuth('SIGNED_OUT',id?{user:{id}}:null);await tick();},setFailure:value=>saveFailure=value,setGetter:f=>getOverride=f,setAllowed:v=>canWrite=v};
+ window.__fprSupabaseClient=client;window.confirm=()=>true;new Function('window','document','CustomEvent','setTimeout','clearTimeout',data+code)(window,document,window.CustomEvent,schedule,cancel);
+ return {window,document,calls,async changeUser(id,newEntries=[]){identity=id;records=newEntries;onAuth('SIGNED_OUT',id?{user:{id}}:null);await tick();},setFailure:value=>saveFailure=value,setGetter:f=>getOverride=f,setAllowed:v=>canWrite=v,setStarter:f=>startOverride=f,expire(){const callback=[...timers.values()].at(-1);assert.ok(callback);callback();}};
 }
 Deno.test('workbook saves only explicitly, validates completion, and preserves a failed draft',async()=>{
  const f=fixture();await tick();const d=f.document,form=d.getElementById('supporter-workbook-form');assert.equal(form.hidden,false);
@@ -77,4 +78,32 @@ Deno.test('access refresh failure preserves an unsaved workbook draft',async()=>
 
 Deno.test('production workbook access is labeled paid without sandbox wording',async()=>{
  const f=fixture();await tick();f.setGetter(async()=>({data:{can_write:true,access_source:'paid',access_until:'2027-01-01T00:00:00Z',cancellation_scheduled:true,entries:[]}}));f.document.getElementById('supporter-workbook-reload').click();await tick();const message=f.document.getElementById('supporter-workbook-status').textContent;assert.match(message,/Paid workbook access/);assert.match(message,/Cancellation is scheduled/);assert.doesNotMatch(message,/Sandbox|No real paid/);
+});
+
+const trialData=entries=>({can_write:true,access_source:'trial',access_until:'2026-11-04T12:00:00Z',trial_ends_at:'2026-11-04T12:00:00Z',server_now:'2026-10-28T12:00:00Z',trial_available:false,entries});
+Deno.test('trial requires an explicit start and unlocks question fields without a payment call',async()=>{
+ const f=fixture({allowed:false,access:{trial_available:true}});await tick();const d=f.document;
+ assert.equal(d.getElementById('supporter-trial-offer').hidden,false);assert.equal(f.calls.some(c=>c.name==='start_my_supporter_workbook_trial'),false);
+ f.setStarter(async()=>({data:trialData([])}));d.getElementById('supporter-trial-start').click();d.getElementById('supporter-trial-start').click();await tick();
+ assert.equal(f.calls.filter(c=>c.name==='start_my_supporter_workbook_trial').length,1);assert.equal(d.getElementById('supporter-trial-offer').hidden,true);assert.equal(d.querySelector('#supporter-answer-fields textarea').readOnly,false);assert.match(d.getElementById('supporter-workbook-status').textContent,/seven-day free trial ends/);assert.equal(f.calls.some(c=>/checkout|billing/.test(c.name)),false);
+});
+Deno.test('saved questions and answers appear once in Journal and edits update the same reflection',async()=>{
+ const f=fixture();await tick();const d=f.document,form=d.getElementById('supporter-workbook-form');
+ for(const input of d.querySelectorAll('#supporter-answer-fields textarea')){input.value='<img src=x onerror=alert(1)> private answer';input.dispatchEvent(new f.window.Event('input'));}
+ form.dispatchEvent(new f.window.Event('submit',{cancelable:true}));await tick();assert.equal(d.querySelectorAll('#jr-workbook-entries details').length,1);assert.match(d.getElementById('jr-workbook-entries').textContent,/What feels heaviest today/);assert.match(d.getElementById('jr-workbook-entries').textContent,/private answer/);assert.equal(d.querySelector('#jr-workbook-entries img'),null);
+ const input=d.querySelector('#supporter-answer-fields textarea');input.value='changed';input.dispatchEvent(new f.window.Event('input'));form.dispatchEvent(new f.window.Event('submit',{cancelable:true}));await tick();assert.equal(d.querySelectorAll('#jr-workbook-entries details').length,1);assert.match(d.getElementById('jr-workbook-entries').textContent,/changed/);assert.equal(f.calls.filter(c=>/journal/.test(c.name)).length,0);
+ await f.changeUser(null);assert.equal(d.getElementById('jr-workbook').hidden,true);assert.equal(d.getElementById('jr-workbook-entries').textContent,'');
+});
+Deno.test('trial expiry locks fields, preserves the draft and saved Journal reflection, and cannot restart',async()=>{
+ const records=[{reflection_number:1,answers:['Saved before expiry','',''],version:5}];const f=fixture({entries:records,access:trialData(records)});await tick();const d=f.document,input=d.querySelector('#supporter-answer-fields textarea');input.value='unsaved at expiry';input.dispatchEvent(new f.window.Event('input'));f.expire();
+ assert.equal(input.value,'unsaved at expiry');assert.equal(input.readOnly,true);assert.equal(d.getElementById('supporter-workbook-save').disabled,true);assert.equal(d.getElementById('supporter-trial-offer').hidden,true);assert.match(d.getElementById('jr-workbook-entries').textContent,/Saved before expiry/);assert.match(d.getElementById('supporter-workbook-status').textContent,/trial has ended/);assert.equal(d.getElementById('supporter-workbook-clear').disabled,false);
+});
+Deno.test('signout during trial activation cannot restore answers from the old account',async()=>{
+ const f=fixture({allowed:false,access:{trial_available:true}});await tick();let resolve;f.setStarter(()=>new Promise(r=>resolve=r));f.document.getElementById('supporter-trial-start').click();await tick();await f.changeUser(null);resolve({data:trialData([{reflection_number:1,answers:['OLD SECRET','',''],version:5}])});await tick();assert.equal(f.document.getElementById('supporter-workbook-form').hidden,true);assert.equal(f.document.getElementById('jr-workbook-entries').textContent,'');
+});
+Deno.test('Journal opens the selected reflection rather than resetting to reflection one',async()=>{
+ const f=fixture({entries:[{reflection_number:2,answers:['Reflection two','',''],version:5}]});await tick();f.window.goTo=()=>f.document.dispatchEvent(new f.window.CustomEvent('fpr:pagechange',{detail:{page:'supporter'}}));f.document.querySelector('#jr-workbook-entries button').click();await tick();assert.equal(f.document.querySelector('#supporter-answer-fields textarea').value,'Reflection two');
+});
+Deno.test('a failed activation leaves the trial fields locked and offers a status reload',async()=>{
+ const f=fixture({allowed:false,access:{trial_available:true}});await tick();f.setStarter(async()=>({error:{code:'offline'}}));f.document.getElementById('supporter-trial-start').click();await tick();assert.equal(f.document.getElementById('supporter-workbook-form').hidden,true);assert.match(f.document.getElementById('supporter-workbook-status').textContent,/Reload to check/);
 });

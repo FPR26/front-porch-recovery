@@ -1,0 +1,43 @@
+const fs=require('fs'),assert=require('node:assert/strict'),vm=require('vm');const {PGlite}=require(process.env.FPR_PGLITE_MODULE || '@electric-sql/pglite');
+const root=require('node:path').resolve(__dirname,'..')+require('node:path').sep;
+(async()=>{for(const file of ['index.html','admin.html'])for(const m of fs.readFileSync(root+file,'utf8').matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+const db=new PGlite();const a='00000000-0000-0000-0000-000000000001',b='00000000-0000-0000-0000-000000000002',c='00000000-0000-0000-0000-000000000003',pa='10000000-0000-0000-0000-000000000001',pb='10000000-0000-0000-0000-000000000002',pc='10000000-0000-0000-0000-000000000003';
+await db.exec(`create schema auth;create role anon;create role authenticated;create role service_role;create table auth.users(id uuid primary key,email_confirmed_at timestamptz);create table public.profiles(id uuid primary key references auth.users(id),public_id uuid unique,display_name text,handle text,created_at timestamptz default now());create function auth.uid() returns uuid language sql as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;create function public.is_admin() returns boolean language sql as $$select auth.uid()='${a}'::uuid$$;grant usage on schema auth to anon,authenticated;grant execute on function auth.uid() to anon,authenticated;`);
+for(const [id,publicId,name]of [[a,pa,'Admin'],[b,pb,'Member One'],[c,pc,'Member Two']]){await db.query('insert into auth.users values($1,now())',[id]);await db.query('insert into profiles(id,public_id,display_name) values($1,$2,$3)',[id,publicId,name]);}
+await db.exec(fs.readFileSync(root+'supabase/migrations/phase12b_supporter_sandbox.sql','utf8'));
+await db.exec(fs.readFileSync(root+'supabase/migrations/phase12c_supporter_workbook.sql','utf8'));
+await db.exec(fs.readFileSync(root+'supabase/migrations/phase12d_workbook_sandbox_access.sql','utf8'));
+await db.exec(fs.readFileSync(root+'supabase/migrations/phase14a_supporter_benefits.sql','utf8'));
+await db.exec(fs.readFileSync(root+'supabase/migrations/phase15a_production_membership.sql','utf8'));
+
+await db.exec(fs.readFileSync(root+'supabase/migrations/phase11j_journal_v1.sql','utf8'));
+for(const table of ['community_posts','community_comments','community_reactions','recovery_daily_logs','recovery_goals','recovery_daily_reflections','saved_daily_porch','recovery_plans','recovery_toolbox_pins','recovery_support_items','recovery_support_checkins','recovery_wins','recovery_weekly_reviews','porch_stories'])await db.exec('create table public.'+table+'(id uuid primary key)');
+await db.exec(fs.readFileSync(root+'supabase/migrations/phase18a_section_maintenance.sql','utf8'));
+await db.exec(fs.readFileSync(root+'supabase/migrations/phase18b_workbook_trial.sql','utf8'));
+const as=async id=>{await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id]);await db.exec('set role authenticated');};
+const own=async()=>(await db.query('select public.get_my_supporter_workbook() value')).rows[0].value;
+const trial=async()=>(await db.query('select public.start_my_supporter_workbook_trial() value')).rows[0].value;
+const save=async(day,answers,version=0)=>(await db.query('select public.save_my_supporter_reflection($1,$2,false,$3) version',[day,answers,version])).rows[0].version;
+await as(b);assert.equal((await own()).trial_available,true);assert.equal((await own()).can_write,false);await assert.rejects(save(1,['a','b','c']),/not active/);
+await db.exec('reset role');assert.equal((await db.query('select count(*) n from supporter_workbook_trials')).rows[0].n,0);
+await as(b);const started=await trial();assert.equal(started.access_source,'trial');assert.equal(started.can_write,true);assert.equal(started.trial_available,false);assert.equal(Date.parse(started.trial_ends_at)-Date.parse(started.trial_started_at),168*3600000);assert.equal((await trial()).trial_ends_at,started.trial_ends_at);
+assert.equal((await db.query('select public.get_my_supporter_benefits() value')).rows[0].value.can_write,false);
+const version=await save(1,['one','two','three']);assert.equal((await own()).entries[0].version,version);const version2=await save(1,['edited','two','three'],version);assert.equal((await own()).entries.length,1);await assert.rejects(save(1,['stale','b','c'],version),/another tab/);
+await save(2,['x'.repeat(2000),'y'.repeat(2000),'z'.repeat(2000)]);assert.equal((await own()).entries[1].answers[2].length,2000);
+await as(c);assert.equal((await own()).entries.length,0);assert.equal((await own()).trial_available,true);await assert.rejects(db.query('select * from supporter_workbook_trials'),/permission denied/);await assert.rejects(db.query('select supporter_workbook_trial_entitlement()'),/permission denied/);
+await as(a);assert.equal((await own()).entries.length,0);assert.equal((await trial()).access_source,'admin');await assert.rejects(db.query('select * from supporter_workbook_trials'),/permission denied/);
+await db.query("select admin_set_section_maintenance('supporter',true,'Paused',0)");await as(c);await assert.rejects(trial(),/maintenance/);await as(b);await assert.rejects(save(3,['a','b','c']),/maintenance/);
+await as(a);await db.query("select admin_set_section_maintenance('supporter',false,'Open',1)");
+await db.exec('reset role');assert.equal((await db.query('select count(*) n from supporter_workbook_trials')).rows[0].n,1);
+await db.query("update supporter_workbook_trials set started_at='2020-01-01',ends_at='2020-01-08' where user_id=$1",[b]);
+await as(b);const expired=await own();assert.equal(expired.can_write,false);assert.equal(expired.trial_available,false);assert.equal(expired.entries.length,2);assert.equal(expired.entries[0].answers[0],'edited');await assert.rejects(save(1,['no','no','no'],version2),/not active/);assert.equal((await trial()).can_write,false);assert.equal((await trial()).trial_ends_at,expired.trial_ends_at);
+// Free Journal stays writable after trial expiry; linked reflections are never copied into it.
+assert.equal((await db.query('select count(*) n from public.list_my_journal_entries(50,0,null)')).rows[0].n,0);
+await db.query("select save_my_journal_entry(null,current_date,'Still free','My free Journal remains available',array[]::text[])");assert.equal((await db.query('select count(*) n from public.list_my_journal_entries(50,0,null)')).rows[0].n,1);
+await as(a);await db.query('select admin_set_supporter_access($1,30)',[pb]);await as(b);assert.equal((await own()).access_source,'no_charge');assert.equal((await own()).entries[0].answers[0],'edited');
+await as(a);await db.query('select admin_set_supporter_access($1,0)',[pb]);await as(b);await db.query('select clear_my_supporter_reflection(1,$1)',[version2]);assert.equal((await own()).entries.length,1);assert.equal((await trial()).can_write,false);
+await db.exec('reset role');await db.query('update auth.users set email_confirmed_at=null where id=$1',[c]);await as(c);await assert.rejects(trial(),/Confirm your email/);
+await db.exec('reset role;set role anon');for(const sql of ['select start_my_supporter_workbook_trial()','select get_my_supporter_workbook()','select * from supporter_workbook_trials'])await assert.rejects(db.query(sql),/permission denied/);
+await db.exec('reset role');const flags=(await db.query('select checkout_enabled,benefits_enabled from membership_live_settings')).rows[0];assert.deepEqual(flags,{checkout_enabled:false,benefits_enabled:false});
+await db.close();console.log('PASS: explicit seven-day start, no reset, expiry denies edits and preserves reads/clear, owner-only privacy, no card or billing entitlement, no Journal duplicates, free Journal writable, no-charge resume, maintenance guards, email confirmation and closed payment flags.');
+})().catch(e=>{console.error(e);process.exitCode=1});
