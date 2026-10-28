@@ -26,7 +26,8 @@ export function membershipLiveRuntime() {
   return makeMembershipHandlers({stripe,store,config:{enabled:true,liveMode:true,product:settings.product,prices:settings.prices,portalConfiguration:settings.portalConfiguration},
     async checkoutAllowed(){
       const flags=checked(await db.rpc('get_membership_live_launch_state')) as {checkout_enabled?:boolean,benefits_enabled?:boolean}|null;
-      return flags?.checkout_enabled===true && flags?.benefits_enabled===true;
+      if(flags?.checkout_enabled!==true || flags?.benefits_enabled!==true)return false;
+      return checked(await db.rpc('section_is_available',{p_section:'supporter'}))===true;
     },
     async verifyUser(header:string){
       if(!header.startsWith('Bearer '))return null;

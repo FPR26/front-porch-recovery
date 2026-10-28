@@ -279,6 +279,7 @@ Deno.serve(async (req: Request) => {
   });
 
   if (rpcError) {
+    if(rpcError.code === '55000') return jsonResponse({ok:false,error:'Porch Stories is under maintenance. Please try again later.'},503);
     // 23514 = check_violation. submit_porch_story() raises this itself
     // for publishing_permission (already caught above, but kept here as
     // defense-in-depth), and the table's own CHECK constraints raise the
