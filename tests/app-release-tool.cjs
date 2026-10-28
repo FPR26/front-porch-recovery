@@ -1,0 +1,6 @@
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'fpr-release-check-'));fs.mkdirSync(path.join(root,'tools'));
+for(const file of ['index.html','sw.js','app-version.json','tools/prepare-app-release.mjs'])fs.copyFileSync(file,path.join(root,file));
+const previous=JSON.parse(fs.readFileSync(path.join(root,'app-version.json'),'utf8'));
+cp.execFileSync(process.execPath,[path.join(root,'tools/prepare-app-release.mjs'),'--version','2026.10.29.18F'],{encoding:'utf8'});
+const release=JSON.parse(fs.readFileSync(path.join(root,'app-version.json'),'utf8')),html=fs.readFileSync(path.join(root,'index.html'),'utf8'),worker=fs.readFileSync(path.join(root,'sw.js'),'utf8');assert.equal(release.build,previous.build+1);assert.equal(release.version,'2026.10.29.18F');assert.ok(html.includes('<meta name="fpr-app-build" content="'+release.build+'">'));assert.ok(!html.includes(previous.version));assert.match(worker,/const CACHE_VERSION = 'v10'/);assert.equal(JSON.parse(fs.readFileSync('app-version.json','utf8')).build,previous.build);console.log('PASS: next-release helper aligns version/build/cache in an isolated fixture without changing this release.');
