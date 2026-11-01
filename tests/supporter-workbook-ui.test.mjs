@@ -5,7 +5,7 @@ const data=html.slice(html.indexOf('const SUPPORTER_WORKBOOK ='),html.indexOf('f
 const start=html.indexOf('(function initPrivateSupporterWorkbook(){');const code=html.slice(start,html.indexOf('})();',start)+5);
 const tick=()=>new Promise(r=>setTimeout(r,10));
 function fixture({allowed=true,entries=[],user='A',access={}}={}){
- const {window}=parseHTML(html);const {document}=window;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-supporter').classList.add('active');
+ const {window}=parseHTML(html);const {document}=window;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-workbook').classList.add('active');
  let onAuth,identity=user,canWrite=allowed,records=entries,saveFailure=null,saveOverride=null,getOverride=null,startOverride=null;const calls=[],timers=new Map();let timerId=1000000;const schedule=(fn,ms)=>{if(ms>100){timers.set(++timerId,fn);return timerId;}return setTimeout(fn,ms);};const cancel=id=>{if(timers.has(id))timers.delete(id);else clearTimeout(id);};
  const client={auth:{getSession:async()=>({data:{session:identity?{user:{id:identity}}:null}}),onAuthStateChange:f=>onAuth=f},rpc:async(name,args)=>{calls.push({name,args});
  if(name==='get_my_supporter_workbook')return getOverride?await getOverride():{data:{can_write:canWrite,access_until:null,...access,entries:structuredClone(records)}};
@@ -50,7 +50,7 @@ Deno.test('verified sandbox entitlement is labeled test access and scheduled can
 
 Deno.test('billing sync automatically updates workbook cancellation without losing unsaved answers',async()=>{
  const {window}=parseHTML(html),{document}=window;
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-supporter').classList.add('active');
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-workbook').classList.add('active');
  let scheduled=false,syncs=0;const calls=[];
  const client={auth:{getSession:async()=>({data:{session:{user:{id:'ADMIN'}}}}),onAuthStateChange(){}},functions:{invoke:async()=>{syncs++;return {data:{sandbox:true,updated:true}}}},rpc:async name=>{
  calls.push(name);
