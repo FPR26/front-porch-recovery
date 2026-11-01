@@ -13,3 +13,5 @@ Public files: index.html, admin.html, founding-supporters.js, app-version.json, 
 Validation: founding database integration passed; 44 UI/regression checks passed across founding offer, admin grants, app updates, workbook and card collection. Tests use isolated synthetic identities. No real founding claim made by tests.
 
 Deployment and activation: pending. Do not describe enrollment as live until migration, public-file publication and open status are verified.
+
+Deployment confirmed 2026-11-01: phase19a migration applied successfully and returned paid flags false/false. Enrollment opened with explicit settings update after source publication 1491112. Public get_supporter_founding_offer returned enrollment_open=true without identities or private dates. User confirmed a real claim on 11/1/2026 through 11/1/2027.

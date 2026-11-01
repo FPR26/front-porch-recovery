@@ -9,3 +9,5 @@ Workbook moved intact to #workbook, with all original IDs and owner-only RPCs un
 Account, workbook top, and supporter overview display server-verified access status and end date. Founding label requires a live no-charge entitlement and active founding claim; test/admin access gets distinct labels. Status reads metadata only and clears on signout/account switch; failed checks do not claim membership is active.
 
 Tests: 61 DOM/regression checks passed (navigation/access, home identity, workbook editing/privacy, maintenance, safe app updates, guidance, founding enrollment). Deployment/visual verification pending.
+
+Live 19B verified: all seven public files HTTP 200 and normalized source matches. Browser menu directly opens #workbook; signed-in founding member status correctly shows active through 11/1/2027. A separate review tab was used; no answers or grants were created. Resume-latest-saved-reflection test also passed (62 checks total). Visual polish 19B.1 adds five compact Home tabs above the welcome hero and high-contrast menu headings; 23 affected checks passed. No saved data moves. Final polish publication pending.
