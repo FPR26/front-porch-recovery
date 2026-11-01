@@ -11,3 +11,5 @@ Activation after callback publication: Supabase > Authentication > Emails > Magi
 Validation: node --test tests/auth-callback.test.mjs — 9/9 passed. Fixtures use dummy tokens and mock Supabase; no sign-in email sent or real session created. Actual inbox-to-account sign-in remains unverified.
 
 Reference: https://supabase.com/docs/guides/auth/auth-email-templates#email-prefetching
+
+Publication verified 2026-11-01: remote main d24d97a; callback HTTP 200 and normalized content exactly matches tested source. Local merge preserves tests/template/docs. Hosted template remains unchanged, so scanner-resistant flow is NOT active yet. User must save prepared template; end-to-end sign-in remains unverified.
