@@ -1702,6 +1702,26 @@
       targetBody = c ? (c.body || '') : '(comment not loaded — open the Community Comments tab first)';
     }
     targetPreview.textContent = (report.member_public_id ? 'Reported member: ' : 'Reported content: ') + targetBody.slice(0, 300);
+    const accountLink=document.createElement('button');accountLink.type='button';accountLink.className='btn';accountLink.textContent='View reported member account';
+    accountLink.addEventListener('click',async()=>{
+      const post=communityPosts.find(p=>p.id===report.post_id);
+      const comment=communityComments.find(c=>c.id===report.comment_id);
+      const publicId=report.member_public_id;
+      const userId=report.comment_id ? comment?.user_id : post?.user_id;
+      if(!publicId && !userId){accountLink.textContent='Author unavailable; refresh the content list first';return;}
+      accountLink.disabled=true;
+      try{
+        const result=await client.rpc('admin_member_identity',publicId?{p_public_ids:[publicId]}:{p_user_ids:[userId]});
+        const match=result.data?.[0];
+        if(result.error || !match){accountLink.textContent='Account lookup unavailable; check the database update';return;}
+        await loadMemberProfiles();profilesActiveFilter='all';showProfilesTab();
+        renderProfilesFilters();
+        const profile=memberProfiles.find(p=>p.public_id===match.public_id);
+        if(profile){els.profilesList.replaceChildren(buildProfileCard(profile));setProfilesStatus('info','Reported account selected. Choose All to return to the member list.');}
+      }finally{accountLink.disabled=false;}
+    });
+    targetPreview.appendChild(accountLink);
+
 
     const detailsEl = document.createElement('div');
     detailsEl.className = 'community-post-body';
@@ -1850,8 +1870,9 @@
      so a moderated photo isn't left reachable at its public URL.
      All member-supplied text is placed with textContent only. */
   let memberProfiles = [];
+  let identityRevision = 0;
   let profilesLoaded = false;
-  let profilesActiveFilter = 'content';
+  let profilesActiveFilter = 'all';
   let profilesBusy = false;
   const PROFILE_FILTERS = [
     { key: 'content', label: 'Has handle, bio, photo or shared date' },
@@ -1955,10 +1976,10 @@
     const heading = document.createElement('div');
     const title = document.createElement('div');
     title.className = 'story-title';
-    title.textContent = p.display_name || 'Community member';
+    title.textContent = p.handle ? '@' + p.handle : (p.display_name && !['New member','Community member'].includes(p.display_name) ? p.display_name : p.email || 'Member · ' + String(p.public_id).slice(0,8));
     const meta = document.createElement('div');
     meta.className = 'story-meta';
-    meta.textContent = 'joined ' + fmtDate(p.created_at) + (p.profile_updated_at ? ' · profile updated ' + fmtDate(p.profile_updated_at) : '') + ' · profile id ' + String(p.public_id || '').slice(0, 8);
+    meta.textContent = 'joined ' + fmtDate(p.created_at) + (p.profile_updated_at ? ' · profile updated ' + fmtDate(p.profile_updated_at) : '') + ' · profile id ' + String(p.public_id || '');
     heading.appendChild(title);
     if (p.handle) {
       const handleEl = document.createElement('div');
@@ -1967,6 +1988,7 @@
       handleEl.textContent = '@' + p.handle;
       heading.appendChild(handleEl);
     }
+    const email = document.createElement('p'); email.className='story-meta'; email.textContent=p.email ? 'Signup email (admin only): '+p.email : 'Signup email unavailable'; heading.appendChild(email);
     heading.appendChild(meta);
     top.appendChild(heading);
     card.appendChild(top);
@@ -2061,16 +2083,29 @@
   client.auth.onAuthStateChange((_event,session)=>{const id=session?.user?.id || null;if(id!==supportAccessUser){supportAccessUser=id;++supportAccessEpoch;supportAccess.list.replaceChildren();supportAccess.status.textContent='';supportAccessOffset=0;}});
 
   async function loadMemberProfiles(){
+    const revision=++identityRevision;
     loadSupporterAccess();
     const { data, error } = await client
       .from('profiles')
       .select('public_id, display_name, bio, avatar_path, recovery_date, recovery_visibility, created_at, profile_updated_at, handle')
       .order('created_at', { ascending: false });
+    if(revision!==identityRevision)return;
     if (error) {
       els.profilesRefreshNote.textContent = 'Could not load member profiles: ' + error.message;
       memberProfiles = [];
     } else {
       memberProfiles = data || [];
+      let emailFailed=false;
+      for(let offset=0;offset<memberProfiles.length;offset+=500){
+        const ids=memberProfiles.slice(offset,offset+500).map(p=>p.public_id);
+        const identity=await client.rpc('admin_member_identity',{p_public_ids:ids});
+        if(revision!==identityRevision)return;
+        if(identity.error){emailFailed=true;continue;}
+        const emails=new Map((identity.data||[]).map(row=>[row.public_id,row.email]));
+        memberProfiles.forEach(p=>{if(emails.has(p.public_id))p.email=emails.get(p.public_id);});
+      }
+      setProfilesStatus(emailFailed?'error':'info',emailFailed?'Signup emails could not load. The protected admin identity database update may still need to be applied.':'Signup emails are visible only to administrators.');
+
       els.profilesRefreshNote.textContent = memberProfiles.length + ' total · loaded ' + new Date().toLocaleTimeString();
       profilesLoaded = true;
     }
@@ -2110,13 +2145,19 @@
   }
 
   function showNoAdmin(session){
+    clearMemberIdentities();
     els.sessionInfo.hidden = false;
     els.sessionEmail.textContent = session.user.email || '';
     els.noAdminEmail.textContent = session.user.email || 'this account';
     showOnly(els.stateNoAdmin);
   }
 
+  function clearMemberIdentities(){
+    identityRevision++;memberProfiles=[];profilesLoaded=false;els.profilesList.replaceChildren();
+  }
+
   function showSignedOut(){
+    clearMemberIdentities();
     els.sessionInfo.hidden = true;
     showOnly(els.stateSignedOut);
   }
@@ -2132,6 +2173,7 @@
     const token = session.access_token;
     if (token && token === evaluatingToken) return; // same session already evaluated/evaluating
     evaluatingToken = token;
+    clearMemberIdentities();
 
     showOnly(els.stateChecking);
     try {
