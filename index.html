@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.11.27.checkin-other">
-<meta name="fpr-app-build" content="2026102808">
+<meta name="fpr-app-version" content="2026.11.27.personal-checkin">
+<meta name="fpr-app-build" content="2026102809">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -3416,7 +3416,7 @@
 
       <section class="legal-summary" style="margin-top:22px;" aria-labelledby="app-version-title">
         <h2 id="app-version-title">App updates</h2>
-        <p data-fpr-version>Version 2026.11.27.checkin-other</p>
+        <p data-fpr-version>Version 2026.11.27.personal-checkin</p>
         <p>New versions never reload this page automatically. Save or cancel any writing before choosing Update app. Your account records and device counter are kept when the page reloads.</p>
         <button type="button" class="btn btn-outline" data-fpr-update-check>Check for updates</button>
         <p id="app-update-check-status" role="status" aria-live="polite"></p>
@@ -4086,7 +4086,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.checkin-other</span></span>
+      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.personal-checkin</span></span>
       <span id="footer-legal-links" style="display:flex; gap:16px; flex-wrap:wrap;"></span>
     </div>
   </div>
@@ -9893,29 +9893,118 @@ window.addEventListener('hashchange', () => {
     const now = new Date();
     const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
     document.getElementById('checkin-encouragement').textContent = messages[kind][dayIndex % messages[kind].length];
+    /* ---- full, multi-input peer-support response (never a diagnosis) ----
+   The response reads mood, craving, needs, commitment, honest reflection,
+   and gratitude together, not as three generic low/moderate/high buckets.
+   "concern" below still exists (it only drives the response-box color —
+   sage/amber/charcoal — matching how urgent the day looks overall). */
+    let concern = null;
+    const highMood = mood === 'Rough day';
+    const highCraving = craving >= 7;
+    const modMood = mood === 'Okay' || mood === 'Struggling';
+    const modCraving = craving >= 4 && craving <= 6;
+    const lowMood = mood === 'Great' || mood === 'Good';
+    const lowCraving = craving <= 3;
+
+    if(highMood || highCraving){ concern = 'high'; }
+    else if(modMood || modCraving){ concern = 'moderate'; }
+    else if(lowMood && lowCraving){ concern = 'low'; }
+    else { concern = 'moderate'; } // safe default if mood/craving point different directions
+
+    /* Part 1: acknowledge mood + craving TOGETHER. A good mood with high
+       cravings is a different day than a good mood with low cravings — this
+       matrix reflects that instead of assuming mood and cravings match. */
+    function cravingTier(c){ return c <= 3 ? 'low' : (c <= 6 ? 'mid' : 'high'); }
+    const moodCravingCopy = {
+      'Great|low': "Sounds like today has some solid ground under it. Don't rush past that. Pay attention to what's working and protect it.",
+      'Great|mid': "You're feeling good and still noticing some pull underneath it. That's not a contradiction — a good mood doesn't erase urges. Keep doing whatever's keeping today steady, and don't skip your tools just because the day feels fine.",
+      'Great|high': "Feeling great with cravings running this high is a strange combination, but it happens. Don't let the good mood talk you out of taking the urge seriously. Use whatever's working today, and don't go it alone if the pull gets stronger.",
+      'Good|low': "Sounds like a solid day, and the urges are staying quiet too. That's worth noticing, not just passing over.",
+      'Good|mid': "You may be having a decent day and still dealing with some real urges. Both things can be true. Don't let a good mood convince you that you don't need your recovery tools today.",
+      'Good|high': "A good day and a loud craving can show up together. Don't let the good mood talk you into thinking you've got this covered without backup. Get a tool or a person involved before the urge gets louder.",
+      'Okay|low': "You're not on solid ground and you're not on shaky ground either — you're just getting through it. That's a completely fine place to be today.",
+      'Okay|mid': "An in-between day with some real pull underneath it. That combination is manageable, especially if you don't ignore either part of it.",
+      'Okay|high': "Feeling just okay while cravings are running high means you don't have much extra bandwidth today. That's exactly the kind of day to lean on people and tools instead of trying to power through on your own.",
+      'Struggling|low': "You're having a rougher emotional day, but the urges aren't running the show right now. That gives you some room to take care of what's actually hurting instead of reacting to it.",
+      'Struggling|mid': "You're struggling emotionally and there's some real pull underneath it too. Both deserve attention today — don't let one distract you from the other.",
+      'Struggling|high': "A hard emotional day and a strong craving is a heavy combination. This is a day to get support, not to tough it out quietly.",
+      'Rough day|low': "Today's rough emotionally even without the cravings pushing hard. That still counts as a hard day worth taking seriously — you don't need urges present to justify needing support.",
+      'Rough day|mid': "A rough day with real cravings on top of it. That's a lot to be carrying. Don't try to carry it by yourself.",
+      'Rough day|high': "This one deserves support. You don't need to prove anything by white-knuckling it. Shrink the goal down to the next hour and get another person involved."
+    };
+    const moodCravingLine = moodCravingCopy[mood + '|' + cravingTier(craving)]
+      || "Whatever today actually looks like, checking in about it honestly is worth something on its own.";
+
+    /* Part 2: respond to every selected "need" — not capped, not generic. */
+    const needCopy = {
+      'Someone to listen': "Don't carry the whole thing alone. Reach out to somebody who can listen without trying to fix everything.",
+      'Encouragement': "You don't need a lecture today, just a reminder — you've made it through hard days before, and you can make it through this one too.",
+      'Accountability': "Pick one person and tell them exactly what you're committing to for the next 24 hours.",
+      'A distraction': "Change environments and give your brain something different to do for the next 20–30 minutes.",
+      'A meeting or community': "Connection sounds important today. Consider getting around people who understand recovery.",
+      'Rest': "Rest may be part of what you need today. Recovery does not require running yourself into the ground.",
+      'Gratitude reminder': "Slow down long enough to notice what is still here, even if today is messy.",
+      'I just wanted to check in': "Sometimes checking in is the whole point. You didn't need a crisis to show up here today, and that's exactly right."
+    };
+    const needLines = needs.map(n => needCopy[n]).filter(Boolean);
+
+    /* Part 3: respond to every selected 24-hour commitment. */
+    const commitCopy = {
+      'Stay sober today': "Then today is the whole assignment. Tomorrow can wait.",
+      'Ask for help': "Good. Follow through on that today — pick the person and reach out before the day gets away from you.",
+      'Attend a meeting': "Put it on your actual schedule today, not just your mental to-do list.",
+      'Call someone': "Before you leave this page, decide who you're calling.",
+      'Take care of myself': "That counts as real recovery work, not an extra. Don't downgrade it to optional.",
+      'Make amends': "That's hard, important work. Make sure you're doing it for the right reasons, at a pace the other person is actually ready for.",
+      'Set a boundary': "Boundaries protect the progress you've already made. Say it plainly, and don't over-explain it.",
+      'Get through the next hour': "Good. Shrink the target. The next hour is enough.",
+      'Other': "Choose one small action that makes your own commitment possible today."
+    };
+    const commitLines = commitments.map(c => commitCopy[c]).filter(Boolean);
+
+    /* Parts 4–5: acknowledge that they were honest, and hold onto their
+       gratitude — framing lines only; their actual words are rendered
+       separately below via renderEcho() using textContent, never innerHTML. */
     const responseBox = document.getElementById('checkin-response');
-    responseBox.replaceChildren();
-    const reflection = document.createElement('section');
-    reflection.className = 'response-box';
-    function addText(tag, text){
-      const element = document.createElement(tag);
-      element.textContent = text;
-      reflection.appendChild(element);
+    let html = `<div class="response-box concern-${concern}">`;
+    html += `<p>${moodCravingLine}</p>`;
+    if(needLines.length){
+      html += `<p style="margin-top:14px; font-weight:700; font-size:.78rem; text-transform:uppercase; letter-spacing:.02em; opacity:.7;">What you said you need</p>`;
+      needLines.forEach(line => { html += `<p style="margin-top:6px;">${line}</p>`; });
     }
-    addText('h3', "Today's Daily Porch");
-    const entry = CONFIG.dailyEntries[getTodaysPorchDay()];
-    if(entry){ addText('h4', entry.title); addText('p', entry.morningThought); }
-    const read = document.createElement('button');
-    read.type = 'button'; read.className = 'btn btn-outline';
-    read.dataset.nav = 'daily'; read.textContent = 'Read the full Daily Porch';
-    reflection.appendChild(read);
-    responseBox.appendChild(reflection);
+    if(commitLines.length){
+      html += `<p style="margin-top:14px; font-weight:700; font-size:.78rem; text-transform:uppercase; letter-spacing:.02em; opacity:.7;">Your commitment for the next 24 hours</p>`;
+      commitLines.forEach(line => { html += `<p style="margin-top:6px;">${line}</p>`; });
+    }
+    if(honestText){
+      html += `<p style="margin-top:14px;">Thanks for being honest about that. Naming it plainly, even just to yourself, is half the work most days.</p>`;
+    }
+    if(gratefulText){
+      html += `<p style="margin-top:10px;">That gratitude is worth holding onto today, especially if the rest of the day gets hard.</p>`;
+    }
+    /* Part 6: closing thought, tied to the overall concern reading. */
+    const closingCopy = {
+      low: "Whatever's working today, keep doing it. You don't have to wait for a bad day to take your recovery seriously.",
+      moderate: "You don't have to have this whole day figured out. Just the next right thing is enough.",
+      high: "You don't have to get through today by yourself, and today isn't a day to try."
+    };
+    html += `<p style="margin-top:14px; font-weight:600;">${closingCopy[concern]}</p>`;
     if(craving >= 9){
-      const support = document.createElement('button');
-      support.type = 'button'; support.className = 'btn btn-amber';
-      support.dataset.nav = 'roughday'; support.textContent = 'Open Rough Day support tools';
-      responseBox.appendChild(support);
+      html += `<div class="response-cta" style="margin-top:14px;"><button type="button" class="btn btn-amber" data-nav="roughday">Open Rough Day support tools</button></div>`;
     }
+    html += `</div>`;
+    responseBox.innerHTML = html; // safe: every string above is our own fixed copy, never user input
+
+    [['need', needs, 'Make room for this need today. What is one small step toward it?'],
+     ['commit', commitments, 'Choose when you will begin and what could help you follow through.']].forEach(([group, selected, prompt]) => {
+      const value = document.getElementById('ci-' + group + '-other').value.trim();
+      if(!selected.includes('Other') || !value) return;
+      const section = document.createElement('div'); section.className = 'response-box';
+      const text = document.createElement('p');
+      text.textContent = (group === 'need' ? 'You made space to name your own need: ' : 'You chose your own direction: ') + value;
+      const next = document.createElement('p'); next.textContent = prompt;
+      section.appendChild(text); section.appendChild(next); responseBox.appendChild(section);
+    });
 
     /* ---- honest/gratitude echo: session-only, never stored, DOM-safe rendering ---- */
     renderEcho(document.getElementById('checkin-reflection-echo'), honestText, gratefulText, needs.includes('Other') ? document.getElementById('ci-need-other').value.trim() : '', commitments.includes('Other') ? document.getElementById('ci-commit-other').value.trim() : '');
