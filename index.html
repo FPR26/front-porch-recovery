@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.11.27.plan-review">
-<meta name="fpr-app-build" content="2026102813">
+<meta name="fpr-app-version" content="2026.11.27.guided-progress">
+<meta name="fpr-app-build" content="2026102814">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -2720,8 +2720,16 @@
   </section>
 </section>
 
+<section class="page" id="page-guidedprogress"><section class="block bg-cream"><div class="wrap" style="max-width:850px;">
+<h1>My guided recovery</h1><p>Your workbook, next steps, and weekly reviews together. This is a record of your work, at your own pace.</p>
+<p>Private to your account. Your current plan is shown alongside your saved reviews.</p>
+<p id="gp-status" role="status"></p><button type="button" class="btn btn-outline" id="gp-refresh">Refresh my guided recovery</button>
+<div id="gp-content"></div>
+<div class="supporter-actions"><button type="button" class="btn btn-outline" data-nav="workbook">Pull Up a Chair Workbook</button><button type="button" class="btn btn-outline" data-nav="recoveryplan">My recovery plan</button><button type="button" class="btn btn-outline" data-nav="weekly">Weekly Review</button></div>
+</div></section></section>
 <section class="page" id="page-workbook"><section class="block bg-cream"><div class="wrap">
 <nav class="area-links" aria-label="Workbook navigation"><button type="button" class="btn btn-outline" data-nav="home">Home</button><button type="button" class="btn btn-outline" data-nav="myrecovery">My Recovery</button></nav>
+<p><button type="button" class="btn btn-outline" data-nav="guidedprogress">View my guided recovery</button></p>
 <h1 id="workbook-page-title" tabindex="-1">Pull Up a Chair Workbook</h1>
 <p>Seven guided reflections. Your questions, answers, and progress stay together here.</p>
 <p class="access-summary" data-supporter-access-status role="status" aria-live="polite">Checking supporter access…</p>
@@ -3429,7 +3437,7 @@
 
       <section class="legal-summary" style="margin-top:22px;" aria-labelledby="app-version-title">
         <h2 id="app-version-title">App updates</h2>
-        <p data-fpr-version>Version 2026.11.27.plan-review</p>
+        <p data-fpr-version>Version 2026.11.27.guided-progress</p>
         <p>New versions never reload this page automatically. Save or cancel any writing before choosing Update app. Your account records and device counter are kept when the page reloads.</p>
         <button type="button" class="btn btn-outline" data-fpr-update-check>Check for updates</button>
         <p id="app-update-check-status" role="status" aria-live="polite"></p>
@@ -4099,7 +4107,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.plan-review</span></span>
+      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.guided-progress</span></span>
       <span id="footer-legal-links" style="display:flex; gap:16px; flex-wrap:wrap;"></span>
     </div>
   </div>
@@ -19998,5 +20006,64 @@ NOT BUILT (intentionally out of scope for this phase)
 
 <script src="founding-supporters.js"></script>
 <script src="supporter-access-status.js"></script>
+
+<script>
+(function(){
+  const client=window.__fprSupabaseClient;
+  const content=document.getElementById('gp-content'), status=document.getElementById('gp-status');
+  let revision=0, identity=null;
+  function active(){return document.getElementById('page-guidedprogress').classList.contains('active');}
+  function element(tag,text){const node=document.createElement(tag);if(text!=null)node.textContent=text;return node;}
+  function section(title){const box=element('section');box.className='response-box';box.appendChild(element('h2',title));content.appendChild(box);return box;}
+  async function load(){
+    const request=++revision;content.replaceChildren();status.textContent='Loading your guided recovery…';
+    if(!client){status.textContent='Sign in to view your guided recovery.';return;}
+    try{
+      const auth=await client.auth.getSession();if(request!==revision)return;
+      const user=auth.data?.session?.user?.id;
+      if(!user){status.textContent='Sign in through Account to view your guided recovery.';return;}
+      identity=user;
+      const from=new Date();from.setDate(from.getDate()-84);
+      const since=from.getFullYear()+'-'+String(from.getMonth()+1).padStart(2,'0')+'-'+String(from.getDate()).padStart(2,'0');
+      const results=await Promise.allSettled([client.rpc('get_my_supporter_workbook'),client.rpc('get_my_recovery_plan'),client.rpc('list_my_weekly_reviews',{p_since:since})]);
+      if(request!==revision || user!==identity)return;
+      function result(i){const r=results[i];return r.status==='fulfilled'&&!r.value.error?r.value.data:null;}
+      const workbook=result(0),planData=result(1),reviews=result(2);
+      const wb=section('Pull Up a Chair');
+      if(workbook && Array.isArray(workbook.entries)){
+        const entries=workbook.entries;
+        const complete=new Set(entries.filter(e=>e.completed).map(e=>e.reflection_number)).size;
+        wb.appendChild(element('p',complete+' of 7 reflections marked complete.'));
+        const list=element('ol');
+        SUPPORTER_WORKBOOK.forEach((day,i)=>{
+          const row=element('li');const saved=entries.find(e=>e.reflection_number===i+1);
+          const button=element('button',day.title+' — '+(saved?.completed?'Complete':saved?'Saved in progress':'Not saved'));
+          button.type='button';button.className='mr-link';button.addEventListener('click',()=>{goTo('workbook');window.FPRWorkbookSelect?.(i);});
+          row.appendChild(button);list.appendChild(row);
+        });wb.appendChild(list);
+      }else wb.appendChild(element('p','Workbook progress could not load. Refresh to try again.'));
+      const pb=section('My current plan steps');
+      if(planData!==null){const plan=(Array.isArray(planData)?planData[0]:planData)||{};const steps=[plan.step_1,plan.step_2,plan.step_3].filter(Boolean);const list=element('ol');steps.forEach(step=>list.appendChild(element('li',step)));pb.appendChild(steps.length?list:element('p','Choose one small step in your workbook or recovery plan to get started.'));}
+      else pb.appendChild(element('p','Your plan could not load. Refresh to try again.'));
+      const rb=section('My saved weekly reviews');
+      rb.appendChild(element('p','Reviews saved in the last 12 weeks. Open a week to revisit your words.'));
+      if(Array.isArray(reviews)){
+        const list=element('ul');reviews.slice().sort((a,b)=>b.week_start.localeCompare(a.week_start)).forEach(review=>{
+          const row=element('li'),button=element('button','Week beginning '+review.week_start);button.type='button';button.className='mr-link';button.addEventListener('click',()=>window.FPRWeeklyOpenWeek?.(review.week_start));row.appendChild(button);list.appendChild(row);
+        });rb.appendChild(reviews.length?list:element('p','Your first saved weekly review will appear here.'));
+      }else rb.appendChild(element('p','Your reviews could not load. Refresh to try again.'));
+      status.textContent='Loaded your saved work. There is no deadline or streak to maintain here.';
+    }catch(_){if(request===revision)status.textContent='Could not load your guided recovery. Please refresh when connected.';}
+  }
+  document.getElementById('gp-refresh').addEventListener('click',load);
+  document.addEventListener('fpr:pagechange',e=>{if(e.detail?.page==='guidedprogress')load();});
+  if(client?.auth?.onAuthStateChange)client.auth.onAuthStateChange((_event,session)=>{
+    const next=session?.user?.id||null;
+    if(next!==identity){identity=next;revision++;content.replaceChildren();status.textContent='';if(active())setTimeout(load,0);}
+  });
+  ['fpr:planchange','fpr:weeklyreviewchange'].forEach(event=>document.addEventListener(event,()=>{if(active())load();}));
+  if(active())load();
+})();
+</script>
 </body>
 </html>
