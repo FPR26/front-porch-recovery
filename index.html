@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.11.27.supporter-plan">
-<meta name="fpr-app-build" content="2026102810">
+<meta name="fpr-app-version" content="2026.11.27.guided-practice">
+<meta name="fpr-app-build" content="2026102811">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -3421,7 +3421,7 @@
 
       <section class="legal-summary" style="margin-top:22px;" aria-labelledby="app-version-title">
         <h2 id="app-version-title">App updates</h2>
-        <p data-fpr-version>Version 2026.11.27.supporter-plan</p>
+        <p data-fpr-version>Version 2026.11.27.guided-practice</p>
         <p>New versions never reload this page automatically. Save or cancel any writing before choosing Update app. Your account records and device counter are kept when the page reloads.</p>
         <button type="button" class="btn btn-outline" data-fpr-update-check>Check for updates</button>
         <p id="app-update-check-status" role="status" aria-live="polite"></p>
@@ -4091,7 +4091,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.supporter-plan</span></span>
+      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.guided-practice</span></span>
       <span id="footer-legal-links" style="display:flex; gap:16px; flex-wrap:wrap;"></span>
     </div>
   </div>
@@ -8620,6 +8620,15 @@ function drawSupporterSample(ctx, logo, style){drawSupporterCard(ctx,logo,style,
     const list=document.createElement('ol');list.className='supporter-list';list.id='supporter-prompt-list';list.hidden=!document.getElementById('supporter-workbook-form').hidden;
     day.prompts.forEach(prompt=>{const li=document.createElement('li');li.textContent=prompt;list.appendChild(li);});reflection.appendChild(list);
     const action=document.createElement('p');action.textContent='One small step: '+day.action;reflection.appendChild(action);
+    const practice=document.createElement('section');practice.className='response-box';
+    const practiceTitle=document.createElement('h4');practiceTitle.textContent='Put this reflection into practice';practice.appendChild(practiceTitle);
+    const instruction=document.createElement('p');instruction.textContent='After reflecting on '+day.title.toLowerCase()+', choose one action you can take this week. '+day.action+' Add your chosen action to the next steps in your recovery plan.';practice.appendChild(instruction);
+    const review=document.createElement('p');review.textContent='At your weekly review, ask yourself: What did I try? What helped? What would I change next week? You can return to this reflection and adjust your answers as you learn.';practice.appendChild(review);
+    [['recoveryplan','Open my recovery plan'],['weekly','Open my weekly review']].forEach(([route,label])=>{
+      const button=document.createElement('button');button.type='button';button.className='btn btn-outline';button.dataset.nav=route;button.textContent=label;button.style.margin='8px 8px 0 0';practice.appendChild(button);
+    });
+    reflection.appendChild(practice);
+
   }
   SUPPORTER_WORKBOOK.forEach((day,i)=>{const button=document.createElement('button');button.type='button';button.textContent=String(i+1);button.setAttribute('aria-label','Reflection '+(i+1)+': '+day.title);button.addEventListener('click',()=>select(i));days.appendChild(button);});
   window.FPRWorkbookSelect=select;
