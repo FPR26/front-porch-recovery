@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.11.27.guided-practice">
-<meta name="fpr-app-build" content="2026102811">
+<meta name="fpr-app-version" content="2026.11.27.workbook-plan">
+<meta name="fpr-app-build" content="2026102812">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -3421,7 +3421,7 @@
 
       <section class="legal-summary" style="margin-top:22px;" aria-labelledby="app-version-title">
         <h2 id="app-version-title">App updates</h2>
-        <p data-fpr-version>Version 2026.11.27.guided-practice</p>
+        <p data-fpr-version>Version 2026.11.27.workbook-plan</p>
         <p>New versions never reload this page automatically. Save or cancel any writing before choosing Update app. Your account records and device counter are kept when the page reloads.</p>
         <button type="button" class="btn btn-outline" data-fpr-update-check>Check for updates</button>
         <p id="app-update-check-status" role="status" aria-live="polite"></p>
@@ -4091,7 +4091,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.guided-practice</span></span>
+      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.workbook-plan</span></span>
       <span id="footer-legal-links" style="display:flex; gap:16px; flex-wrap:wrap;"></span>
     </div>
   </div>
@@ -8627,6 +8627,21 @@ function drawSupporterSample(ctx, logo, style){drawSupporterCard(ctx,logo,style,
     [['recoveryplan','Open my recovery plan'],['weekly','Open my weekly review']].forEach(([route,label])=>{
       const button=document.createElement('button');button.type='button';button.className='btn btn-outline';button.dataset.nav=route;button.textContent=label;button.style.margin='8px 8px 0 0';practice.appendChild(button);
     });
+    const stepLabel=document.createElement('label');stepLabel.htmlFor='workbook-plan-step';stepLabel.textContent='My next step from this reflection';practice.appendChild(stepLabel);
+    const stepInput=document.createElement('input');stepInput.id='workbook-plan-step';stepInput.type='text';stepInput.maxLength=150;stepInput.value=day.action;practice.appendChild(stepInput);
+    const transferStatus=document.createElement('p');transferStatus.setAttribute('role','status');
+    const transfer=document.createElement('button');transfer.type='button';transfer.className='btn btn-primary';transfer.textContent='Add this step to my plan';
+    transfer.addEventListener('click',async()=>{
+      const value=stepInput.value.trim();
+      if(!value){transferStatus.textContent='Write one small step first.';stepInput.focus();return;}
+      transfer.disabled=true;
+      try{
+        const result=await window.FPRPlanAddWorkbookStep?.(value);
+        transferStatus.textContent=result || 'Your plan is not ready. Open your recovery plan and try again.';
+      }catch(_){transferStatus.textContent='Your plan could not load. Your step is still here; please try again.';}
+      finally{transfer.disabled=false;}
+    });
+    practice.appendChild(transfer);practice.appendChild(transferStatus);
     reflection.appendChild(practice);
 
   }
@@ -16213,6 +16228,28 @@ const FPRBadge = (function(){
     }
     render();
   }
+  window.FPRPlanAddWorkbookStep = async function(value){
+    if(!signedIn || !client) return 'Sign in before adding a workbook step to your private plan.';
+    if(busy) return 'Your plan is saving. Wait for it to finish and try again.';
+    const owner=seq;
+    if(mode !== 'edit'){
+      loaded=false;
+      await load();
+      if(owner !== seq || !signedIn) return 'Your account changed. Please try again.';
+      if(!loaded || loadErr.classList.contains('show')) return 'Your plan could not load. Try again before adding a step.';
+    }
+    const values=mode==='edit' ? STEP_FIELDS.map(f=>$(f[0]).value.trim()) : STEP_FIELDS.map(f=>(plan && plan[f[1]] || '').trim());
+    if(values.includes(value)) return 'This step is already in your plan.';
+    const slot=values.findIndex(v=>!v);
+    if(slot<0) return 'Your plan already has three steps. Open your plan and choose a step to edit.';
+    if(mode!=='edit') openEdit();
+    $(STEP_FIELDS[slot][0]).value=value;
+    dirty=true;paintPlanStatus();
+    goTo('recoveryplan');
+    savedNote.textContent='Workbook step added to your draft. Review it and press Save my plan to keep it.';
+    try{$(STEP_FIELDS[slot][0]).focus();}catch(_){}
+    return 'Your step is ready in your plan. Press Save my plan to keep it.';
+  };
   $('rp-retry').addEventListener('click', load);
   $('rp-signin').addEventListener('click', function(){ const b = $('header-account-btn'); if (b) b.click(); });
 
