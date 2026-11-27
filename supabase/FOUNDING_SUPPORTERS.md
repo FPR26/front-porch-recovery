@@ -15,3 +15,9 @@ Validation: founding database integration passed; 44 UI/regression checks passed
 Deployment and activation: pending. Do not describe enrollment as live until migration, public-file publication and open status are verified.
 
 Deployment confirmed 2026-11-01: phase19a migration applied successfully and returned paid flags false/false. Enrollment opened with explicit settings update after source publication 1491112. Public get_supporter_founding_offer returned enrollment_open=true without identities or private dates. User confirmed a real claim on 11/1/2026 through 11/1/2027.
+
+## Future paid seven-day trial requirements — owner approved November 27, 2026
+
+Implement a separately consented seven-day supporter subscription trial when paid checkout is ready. Show the selected recurring price, billing interval, exact first charge date, automatic conversion after seven days unless cancelled, and an accessible cancellation method before confirmation. Collect payment details using the payment provider. Verify trial/subscription states and entitlement changes through authenticated backend and webhook handling, including cancellation before the first charge, failed payments, retries, and duplicate requests. Test before enabling public checkout.
+
+Existing no-card workbook trials retain their original terms and never silently convert. Existing founding years and no-charge grants retain their promised duration and require a separate explicit subscription opt-in for billing. Preserve read access to saved workbook answers after expiry. New guided plan/review/progress features are planned membership benefits; existing free tools and saved information retain current access. Paid automatic trial billing is still pending implementation.
