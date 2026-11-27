@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.11.27.workbook-plan">
-<meta name="fpr-app-build" content="2026102812">
+<meta name="fpr-app-version" content="2026.11.27.plan-review">
+<meta name="fpr-app-build" content="2026102813">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -1949,6 +1949,14 @@
         <section class="td-card wr-card" id="wr-glance" aria-labelledby="wr-glance-title"><h2 id="wr-glance-title">This week at a glance</h2><div class="wr-body"></div></section>
         <section class="td-card wr-card" id="wr-moments" aria-labelledby="wr-moments-title"><h2 id="wr-moments-title">Moments from this week</h2><div class="wr-body"></div></section>
 
+        <section class="td-card wr-card" id="wr-plan" hidden aria-labelledby="wr-plan-title">
+          <h2 id="wr-plan-title">Reflect on your current plan</h2>
+          <p>These are your plan steps now, including any you brought from a workbook. They are not a snapshot of a past week.</p>
+          <div id="wr-plan-steps"></div>
+          <p id="wr-plan-status" role="status"></p>
+          <button type="button" class="btn btn-outline" id="wr-plan-retry">Refresh plan steps</button>
+          <button type="button" class="btn btn-outline" data-nav="recoveryplan">Adjust my recovery plan</button>
+        </section>
         <form class="td-card wr-card" id="wr-form" novalidate aria-labelledby="wr-form-title">
 <p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
           <h2 id="wr-form-title">My reflection</h2>
@@ -3421,7 +3429,7 @@
 
       <section class="legal-summary" style="margin-top:22px;" aria-labelledby="app-version-title">
         <h2 id="app-version-title">App updates</h2>
-        <p data-fpr-version>Version 2026.11.27.workbook-plan</p>
+        <p data-fpr-version>Version 2026.11.27.plan-review</p>
         <p>New versions never reload this page automatically. Save or cancel any writing before choosing Update app. Your account records and device counter are kept when the page reloads.</p>
         <button type="button" class="btn btn-outline" data-fpr-update-check>Check for updates</button>
         <p id="app-update-check-status" role="status" aria-live="polite"></p>
@@ -4091,7 +4099,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.workbook-plan</span></span>
+      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.plan-review</span></span>
       <span id="footer-legal-links" style="display:flex; gap:16px; flex-wrap:wrap;"></span>
     </div>
   </div>
@@ -17890,7 +17898,7 @@ const FPRBadge = (function(){
        profile recovery date (for milestones reached that week).
    Only the member's own reflection is saved (save_my_weekly_review).
    Facts only: no score, grade, interpretation or nagging. Daily Porch,
-   My Recovery notes and plan text are never shown here. textContent only. */
+   Current plan steps are loaded separately for guided review; My Recovery notes remain private to their own tool. textContent only. */
 (function(){
   const page = document.getElementById('page-weekly');
   const M = (typeof FPRMilestones !== 'undefined') ? FPRMilestones : null;
@@ -18050,6 +18058,44 @@ const FPRBadge = (function(){
     renderGlance(f); renderMoments(f); renderPast(); paintStatus();
   }
 
+  let planRequest = 0;
+  async function loadPlanSteps(){
+    const box=$('wr-plan-steps'), status=$('wr-plan-status');
+    const request=++planRequest, owner=seq;
+    box.replaceChildren(); $('wr-plan').hidden=!signedIn;
+    if(!signedIn || !client) return;
+    status.textContent='Loading your current plan steps…';
+    try{
+      const {data,error}=await client.rpc('get_my_recovery_plan');
+      if(owner!==seq || request!==planRequest || !signedIn) return;
+      if(error) throw error;
+      const plan=(Array.isArray(data)?data[0]:data)||{};
+      const steps=[plan.step_1,plan.step_2,plan.step_3].filter(Boolean);
+      status.textContent=steps.length?'Use these questions to guide the review below. Your answers save with your weekly review.':'Your plan has no saved steps yet. Add one from a workbook or your recovery plan.';
+      steps.forEach(function(step){
+        const section=el('section','response-box');
+        section.appendChild(el('h3',null,step));
+        section.appendChild(el('p',null,'What did I try? What helped or got in the way? What would I adjust?'));
+        const use=el('button','btn btn-outline','Reflect on this step');use.type='button';
+        use.addEventListener('click',function(){
+          if(busy) return;
+          if($('wr-form').hidden){status.textContent='Wait for your weekly review to finish loading, then try again.';return;}
+          const field=$('wr-helped');
+          const prompt='Plan step: '+step+'\nWhat I tried / what helped / what I would adjust: ';
+          const next=field.value.trim() ? field.value+'\n\n'+prompt : prompt;
+          if(next.length>750){status.textContent='Your reflection is nearly full. Write about this step in the review without adding another prompt.';field.focus();return;}
+          field.value=next;field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();
+        });
+        section.appendChild(use);box.appendChild(section);
+      });
+    }catch(_){
+      if(owner!==seq || request!==planRequest) return;
+      status.textContent='Your plan steps could not load. You can still write and save your weekly review. Try refreshing the steps.';
+    }
+  }
+  $('wr-plan-retry').addEventListener('click',loadPlanSteps);
+  document.addEventListener('fpr:planchange',function(){if(signedIn && pageActive())loadPlanSteps();});
+  document.addEventListener('fpr:pagechange',function(e){if(e.detail && e.detail.page==='weekly')loadPlanSteps();});
   // ---- Loading ----
   function showLoadError(msg){ $('wr-load-error-text').textContent = msg || ''; $('wr-load-error').classList.toggle('show', !!msg); }
   async function load(){
@@ -18144,9 +18190,10 @@ const FPRBadge = (function(){
     signedIn = !!nowUser;
     seq++; busy = false; offset = 0; sess = null; weeks = {}; dirty = false; sessionFor = null; loadedFor = null; // never carry one account's weeks into another
     FIELDS.forEach(function(f){ $(f[0]).value = ''; });
+    planRequest++; $('wr-plan-steps').replaceChildren(); $('wr-plan-status').textContent=''; $('wr-plan').hidden=true;
     counts(); showLoadError('');
     render();
-    if (signedIn && pageActive()) load();
+    if (signedIn && pageActive()) { load(); loadPlanSteps(); }
   }
   function invalidate(what){
     if (what === 'weeks') weeks = {}; else sessionFor = null;
