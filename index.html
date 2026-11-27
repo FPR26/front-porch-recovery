@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.11.27.checkin-reflection">
-<meta name="fpr-app-build" content="2026102807">
+<meta name="fpr-app-version" content="2026.11.27.checkin-other">
+<meta name="fpr-app-build" content="2026102808">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -1651,6 +1651,12 @@
             <button type="button" class="choice" data-value="Rest" aria-pressed="false">Rest</button>
             <button type="button" class="choice" data-value="Gratitude reminder" aria-pressed="false">Gratitude reminder</button>
             <button type="button" class="choice" data-value="I just wanted to check in" aria-pressed="false">I just wanted to check in</button>
+            <button type="button" class="choice" data-value="Other" aria-pressed="false">Other</button>
+          </div>
+          <div id="ci-need-other-wrap" hidden>
+            <label for="ci-need-other">What else do you need right now?</label>
+            <textarea id="ci-need-other" maxlength="2000" aria-describedby="ci-need-other-note"></textarea>
+            <p id="ci-need-other-note" class="support-fpr-helper">Optional. This text stays on this screen and is not saved.</p>
           </div>
         </div>
 
@@ -1688,6 +1694,11 @@
             <button type="button" class="choice" data-value="Set a boundary" aria-pressed="false">Set a boundary</button>
             <button type="button" class="choice" data-value="Get through the next hour" aria-pressed="false">Get through the next hour</button>
             <button type="button" class="choice" data-value="Other" aria-pressed="false">Other</button>
+          </div>
+          <div id="ci-commit-other-wrap" hidden>
+            <label for="ci-commit-other">What else are you committing to?</label>
+            <textarea id="ci-commit-other" maxlength="2000" aria-describedby="ci-commit-other-note"></textarea>
+            <p id="ci-commit-other-note" class="support-fpr-helper">Optional. This text stays on this screen and is not saved.</p>
           </div>
         </div>
 
@@ -3405,7 +3416,7 @@
 
       <section class="legal-summary" style="margin-top:22px;" aria-labelledby="app-version-title">
         <h2 id="app-version-title">App updates</h2>
-        <p data-fpr-version>Version 2026.11.27.checkin-reflection</p>
+        <p data-fpr-version>Version 2026.11.27.checkin-other</p>
         <p>New versions never reload this page automatically. Save or cancel any writing before choosing Update app. Your account records and device counter are kept when the page reloads.</p>
         <button type="button" class="btn btn-outline" data-fpr-update-check>Check for updates</button>
         <p id="app-update-check-status" role="status" aria-live="polite"></p>
@@ -4075,7 +4086,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.checkin-reflection</span></span>
+      <span>© <span id="year"></span> Front Porch Recovery. All rights reserved. <span data-fpr-version>Version 2026.11.27.checkin-other</span></span>
       <span id="footer-legal-links" style="display:flex; gap:16px; flex-wrap:wrap;"></span>
     </div>
   </div>
@@ -9731,6 +9742,14 @@ window.addEventListener('hashchange', () => {
         const nowSelected = !btn.classList.contains('selected');
         btn.classList.toggle('selected', nowSelected);
         btn.setAttribute('aria-pressed', String(nowSelected));
+        if(btn.dataset.value === 'Other'){
+          const wrap = document.getElementById('ci-' + g.dataset.group + '-other-wrap');
+          const input = document.getElementById('ci-' + g.dataset.group + '-other');
+          wrap.hidden = !nowSelected;
+          btn.setAttribute('aria-expanded', String(nowSelected));
+          btn.setAttribute('aria-controls', wrap.id);
+          if(nowSelected) input.focus();
+        }
       } else {
         [...g.children].forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed','false'); });
         btn.classList.add('selected');
@@ -9750,9 +9769,9 @@ window.addEventListener('hashchange', () => {
   }
   /* Safely render user-entered free text back to the page: text nodes only,
      never innerHTML, so nothing a visitor types can execute as markup. */
-  function renderEcho(container, honestText, gratefulText){
+  function renderEcho(container, honestText, gratefulText, otherNeed, otherCommit){
     container.innerHTML = '';
-    if(!honestText && !gratefulText) return;
+    if(!honestText && !gratefulText && !otherNeed && !otherCommit) return;
     const wrap = document.createElement('div');
     wrap.className = 'response-box';
     wrap.style.marginTop = '16px';
@@ -9779,6 +9798,12 @@ window.addEventListener('hashchange', () => {
       val.textContent = gratefulText; // textContent only — no HTML execution possible
       wrap.appendChild(label); wrap.appendChild(val);
     }
+    [['What you need', otherNeed], ['Your commitment', otherCommit]].forEach(([text, value]) => {
+      if(!value) return;
+      const label = document.createElement('p'); label.style.fontWeight = '600'; label.textContent = text;
+      const answer = document.createElement('p'); answer.textContent = value;
+      wrap.appendChild(label); wrap.appendChild(answer);
+    });
     const note = document.createElement('p');
     note.style.marginTop = '10px'; note.style.fontSize = '.78rem'; note.style.opacity = '.65';
     note.textContent = "This stays on this screen only — it isn't saved or sent anywhere.";
@@ -9893,7 +9918,7 @@ window.addEventListener('hashchange', () => {
     }
 
     /* ---- honest/gratitude echo: session-only, never stored, DOM-safe rendering ---- */
-    renderEcho(document.getElementById('checkin-reflection-echo'), honestText, gratefulText);
+    renderEcho(document.getElementById('checkin-reflection-echo'), honestText, gratefulText, needs.includes('Other') ? document.getElementById('ci-need-other').value.trim() : '', commitments.includes('Other') ? document.getElementById('ci-commit-other').value.trim() : '');
 
     try { document.getElementById('checkin-result').scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'center'}); } catch(err){}
   });
