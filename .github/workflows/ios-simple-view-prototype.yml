@@ -1,0 +1,40 @@
+name: iPhone Simple view simulator
+on:
+  push:
+    branches: [ios/simple-view-prototype]
+  create:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    if: github.ref == 'refs/heads/ios/simple-view-prototype'
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build unsigned iOS simulator app
+        run: |
+          xcodebuild -version
+          bash fpr-ios/verify-simulator.sh
+      - name: Launch on a clean iPhone simulator
+        working-directory: fpr-ios
+        run: |
+          set -euo pipefail
+          device="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; pairs=[(k,v) for k,entries in d.items() if ".iOS-" in k for v in entries if v["name"].startswith("iPhone") and v.get("isAvailable",False)]; assert pairs,"No iPhone simulator is installed"; print(pairs[-1][1]["udid"])')"
+          trap 'xcrun simctl shutdown "$device" || true' EXIT
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl status_bar "$device" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+          xcrun simctl install "$device" "$PWD/build-simulator/Build/Products/Debug-iphonesimulator/FrontPorch.app"
+          xcrun simctl launch "$device" com.frontporchrecovery.app
+          sleep 5
+          xcrun simctl spawn "$device" launchctl list | grep -F com.frontporchrecovery.app
+          xcrun simctl io "$device" screenshot "$RUNNER_TEMP/front-porch-simulator.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: front-porch-iphone-simulator
+          path: ${{ runner.temp }}/front-porch-simulator.png
+          if-no-files-found: error
+          retention-days: 7
