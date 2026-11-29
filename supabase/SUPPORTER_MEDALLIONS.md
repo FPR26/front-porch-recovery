@@ -1,0 +1,19 @@
+# Porch Supporter milestone medallions
+
+The optional medallion button is shown in the existing milestone badge picker when a member has reached that milestone and has current paid or no-charge Porch Supporter entitlement. A workbook-only trial, sandbox, admin-only access, and inactive accounts do not qualify. The four standard designs and every existing recovery tool, milestone calculation, and local date remain unchanged. No payment change or new notifications are made.
+
+The browser requests the same art catalog for every milestone with an empty authenticated POST. It selects the image and, from five years onward, draws the anniversary number on the shared compass template **on the device**. Neither the recovery start date nor the selected milestone or design is sent. The optional design is not read from or cached by the service worker. The current preview is discarded on account change or sign-out. A member can export or share the resulting image through the existing explicit controls; shared or downloaded copies cannot be recalled.
+
+Artwork is not committed to the public website repository. The Edge Function checks caller identity and the current entitlement before reading a single fixed JSON asset from a private, service-only bucket. Authenticated and anonymous clients cannot directly read the bucket. Responses use private, no-store. The service-role key is read only on the server, only after the caller passes the access test, and is never included in any website or catalog. Download gating is not DRM.
+
+## Deployment order
+
+1. Apply only `migrations/phase19a_supporter_medallions.sql` in the verified existing project. Confirm `porch-medallions` is private, allows JSON, and has the restrictive service-only policy. Never make this bucket public.
+2. In a private working folder, use `node tools/pack-supporter-medallions.mjs /private/source-jpegs /private/collection-v1.json` with approved 1254 × 1254 JPEGs (one fixed filename per milestone; the compass excludes the year number). Upload the resulting file as `collection-v1.json` to the root of the private bucket via the owner's authenticated Storage dashboard with a non-cacheable setting if available. Do not commit the JSON, artwork, credentials, or ZIP to the public repository.
+3. Deploy only the `supporter-medallions` Edge Function. Keep the platform JWT check on. The handler also verifies the token itself before checking the member's current access. No existing function, checkout, or payment configuration changes are required. Verify signed-out returns 401 and authorized staging/test access gets the catalog; verify inactive, trial, sandbox, and admin-only test accounts get 403.
+4. Publish the matching website changes together. The service worker caches public JavaScript only. On a phone, verify a current supporter can open the existing badge picker, preview and download a medallion, and sign out; a free member still has the four original designs. Also verify year 5 and a later year use the same art with distinct displayed numbers. Use fictional milestone dates and do not make any community post during acceptance.
+5. Rollback: withdraw the website change to hide the optional design and, if needed, undeploy the new Edge Function. Do not make the bucket public or remove the restrictive policy as a workaround.
+
+## Local tests
+
+`node --test tests/supporter-medallions.test.mjs tests/app-updates-worker.cjs` covers access expiry, account isolation, empty requests, mapping, local year rendering, and service-worker behavior. Serve this folder locally and run `node tests/supporter-medallions-browser.cjs` with Playwright installed to exercise the real mobile-sized picker with a mocked signed-in user and a fixture catalog without touching real accounts. Private asset provisioning and hosted end-to-end verification are separate deployment tasks.

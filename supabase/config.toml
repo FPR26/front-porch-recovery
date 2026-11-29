@@ -17,3 +17,7 @@ verify_jwt = false
 [functions.stripe-live-webhook]
 # Production handler verifies Stripe signature and strictly requires live events.
 verify_jwt = false
+
+[functions.supporter-medallions]
+# Keep the platform JWT check on; the handler also verifies identity and current entitlement.
+verify_jwt = true
