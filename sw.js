@@ -38,13 +38,14 @@
 
    If you ever change this file, bump CACHE_VERSION so old copies are
    cleared out. */
-const CACHE_VERSION = 'v26';
+const CACHE_VERSION = 'v27';
 const CORE_CACHE = 'fpr-core-' + CACHE_VERSION;
 const FONT_CACHE = 'fpr-fonts-' + CACHE_VERSION;
 const CORE_FILES = [
   './',
   './index.html',
   './section-maintenance.js',
+  './simple-view.js',
   './app-updates.js',
   './founding-supporters.js',
   './supporter-access-status.js',

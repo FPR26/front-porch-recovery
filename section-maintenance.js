@@ -62,3 +62,16 @@ function createController(win,doc){
 root.FPRMaintenanceDefinitions={sections,aliases,keyFor,message};
 root.FPRMaintenance=createController(root,root.document);
 })(window);
+
+/* Load the optional Simple view after the existing app routes and auth client. */
+(function(){
+ if(!document.currentScript?.src)return;
+ const base=new URL('./',document.currentScript.src);
+ function loadSimpleView(){
+  if(!document.getElementById('page-home'))return;
+  const script=document.createElement('script');script.src=new URL('simple-view.js',base).href;
+  document.head.append(script);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadSimpleView,{once:true});
+ else loadSimpleView();
+})();
