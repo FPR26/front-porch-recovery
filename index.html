@@ -2772,7 +2772,7 @@
 
     <section class="supporter-panel" data-founding-offer hidden style="margin:24px 0;" aria-labelledby="founding-supporter-title">
       <h2 id="founding-supporter-title">Your first year on us</h2>
-      <p>Join founding enrollment and claim one year of Porch Supporter free: all seven guided workbook reflections and the supporter celebration-card collection.</p>
+      <p>Join founding enrollment and claim one year of Porch Supporter free: all seven guided workbook reflections, the supporter celebration-card collection, and milestone medallions.</p>
       <p>No payment card required. No automatic charges. Your existing recovery tools stay free. At the end, choose whether to join a paid plan or request sponsored access. Saved workbook answers remain readable.</p>
       <p data-founding-status role="status" aria-live="polite"></p>
       <div class="supporter-actions"><button class="btn btn-primary" type="button" data-founding-claim>Claim my free year</button><button class="btn btn-outline" type="button" data-founding-refresh>Refresh enrollment status</button></div>
@@ -2788,7 +2788,7 @@
         <h2 id="supporter-paid-title">Build your recovery, one reflection at a time.</h2>
         <p><strong id="supporter-price-label">Planned membership: $3/month or $25/year.</strong> The yearly option works out to about $2.08 per month, billed annually.</p>
         <h3>Available with supporter access</h3>
-        <ul class="supporter-list"><li>Save and edit answers throughout the seven-part Pull Up a Chair workbook</li><li>Return to your guided reflections and track workbook completion</li><li>Additional celebration-card designs</li></ul>
+        <ul class="supporter-list"><li>Save and edit answers throughout the seven-part Pull Up a Chair workbook</li><li>Return to your guided reflections and track workbook completion</li><li>Additional celebration-card designs</li><li>Milestone medallions with unique designs through five years</li></ul>
         <h3>Planned guided recovery tools</h3>
         <p>We are planning a connected experience that brings guided exercises, personal goals, and regular reflection together.</p>
         <ul class="supporter-list"><li>A guided recovery plan connected to workbook exercises</li><li>Weekly reviews connecting your goals and reflections</li><li>Longer-term views of your guided recovery work</li><li>Additional workbook collections</li></ul>
@@ -10719,6 +10719,19 @@ const FPRBadge = (function(){
   let current = null;        // { start, ms, key, fromPrompt }
   let lastFocus = null;
   let previewBlob = null, previewUrl = null;
+  let pickerEpoch = 0, previewEpoch = 0, medallionOwner = null;
+  let showingMedallion = false;
+  let authSubscribed = false;
+
+  function releasePreview(){
+    ++previewEpoch;
+    const el=views.preview.querySelector('.ms-preview-img');
+    if(previewUrl){ URL.revokeObjectURL(previewUrl); previewUrl = null; }
+    el.removeAttribute('src');
+    previewBlob = null;
+    showingMedallion = false;
+    medallionOwner = null;
+  }
 
   function activePage(){
     const a = document.querySelector('.page.active');
@@ -10756,8 +10769,7 @@ const FPRBadge = (function(){
   function close(){
     modal.hidden = true;
     document.documentElement.classList.remove('ms-modal-open');
-    if(previewUrl){ URL.revokeObjectURL(previewUrl); previewUrl = null; }
-    previewBlob = null;
+    ++pickerEpoch; releasePreview();
     if(lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch(err){}
   }
   function snooze(){
@@ -10781,9 +10793,11 @@ const FPRBadge = (function(){
     open('prompt');
   }
   function buildPicker(){
+    const seq=++pickerEpoch;
     const grid = views.pick.querySelector('.ms-pick-grid');
     const t = M.badgeText(current.ms);
     const last = P.read().lastTemplate;
+    views.pick.querySelector('[data-ms-action="medallion"]')?.remove();
     grid.innerHTML = '';
     B.TEMPLATES.forEach((tpl) => {         // fixed order; the person chooses
       const btn = document.createElement('button');
@@ -10811,6 +10825,35 @@ const FPRBadge = (function(){
     });
     views.pick.querySelector('.ms-pick-note').textContent =
       'Any background works for any milestone. The first two feel more celebratory; the last two are calmer and steadier.';
+    const service=window.FPRSupporterMedallions,client=window.__fprSupabaseClient;
+    if(client && service?.keyFor(current.ms)){
+      if(!authSubscribed){
+        authSubscribed=true;
+        client.auth.onAuthStateChange((_event,session)=>{
+          if(showingMedallion && session?.user?.id!==medallionOwner){
+            releasePreview();
+            setTimeout(()=>{if(isOpen())openPicker();},0);
+          }else if(isOpen() && !views.pick.hidden){
+            ++pickerEpoch;
+            views.pick.querySelector('[data-ms-action="medallion"]')?.remove();
+            const epoch=pickerEpoch;
+            setTimeout(()=>{if(epoch===pickerEpoch && isOpen() && !views.pick.hidden)buildPicker();},0);
+          }
+        });
+      }
+      const ms=current.ms;
+      (async()=>{
+        const session=await service.identity(client);
+        if(!await service.canAccess(client,session) || seq!==pickerEpoch || current.ms!==ms || !isOpen() || views.pick.hidden)return;
+        if((await service.identity(client))?.user?.id!==session.user.id || seq!==pickerEpoch)return;
+        const button=document.createElement('button');
+        button.type='button';button.className='btn btn-sage btn-block';
+        button.dataset.msAction='medallion';
+        button.textContent='Porch Supporter medallion · '+M.badgeText(ms).label;
+        button.title='Porch Supporter design';
+        views.pick.querySelector('.ms-pick-note').before(button);
+      })().catch(()=>{});
+    }
     // Other milestones already reached (newest first), so an earlier one can be celebrated too.
     const wrap = views.pick.querySelector('.ms-pick-change');
     const sel = views.pick.querySelector('#ms-pick-select');
@@ -10835,12 +10878,17 @@ const FPRBadge = (function(){
     buildPicker();
   }
   function openPicker(){
+    releasePreview();
     B.ensureFont();
-    buildPicker();
     open('pick');
+    buildPicker();
   }
   async function openPreview(templateId){
-    P.update(p => { p.lastTemplate = templateId; });
+    releasePreview();
+    ++pickerEpoch;
+    const seq=previewEpoch, ms=current.ms;
+    const medallion=templateId==='porch-medallion';
+    if(!medallion)P.update(p => { p.lastTemplate = templateId; });
     open('preview');
     const imgEl = views.preview.querySelector('.ms-preview-img');
     const status = views.preview.querySelector('.ms-preview-status');
@@ -10848,8 +10896,18 @@ const FPRBadge = (function(){
     imgEl.hidden = true; actions.hidden = true;
     status.textContent = 'Making your badge…';
     try {
-      const canvas = await B.render(templateId, current.ms);
-      previewBlob = await B.toBlob(canvas);
+      let canvas;
+      if(medallion){
+        const service=window.FPRSupporterMedallions,client=window.__fprSupabaseClient;
+        const session=await service.identity(client);
+        if(!session || seq!==previewEpoch)throw Error('Sign in required');
+        medallionOwner=session.user.id;showingMedallion=true;
+        await B.ensureFont();
+        canvas=await service.render({client,session,milestone:ms,url:CONFIG.services.supabaseUrl,anonKey:CONFIG.services.supabaseAnonKey});
+      }else canvas=await B.render(templateId,ms);
+      const blob=await B.toBlob(canvas);
+      if(seq!==previewEpoch || !isOpen() || views.preview.hidden)return;
+      previewBlob=blob;
       if(previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = URL.createObjectURL(previewBlob);
       imgEl.src = previewUrl;
@@ -10863,6 +10921,7 @@ const FPRBadge = (function(){
         ? 'Tip: tap Share, then “Save Image” to keep it in your photos.'
         : 'Sharing straight from the app isn’t available on this device. Tap Save / Download, then share the picture from your Photos or Files.';
     } catch(err){
+      if(seq!==previewEpoch || !isOpen() || views.preview.hidden)return;
       status.textContent = 'Sorry — the badge couldn’t be made right now. Check your connection and try again, or pick a different background.';
       // keep "Choose a different background" available; hide share/save
       actions.hidden = false;
@@ -10987,6 +11046,7 @@ const FPRBadge = (function(){
     }
     const a = act.dataset.msAction;
     if(a === 'choose')  openPicker();
+    if(a === 'medallion') openPreview('porch-medallion');
     if(a === 'later')   { snooze(); close(); }
     if(a === 'never')   { markHandled('dismissed'); close(); }
     if(a === 'close')   { snooze(); close(); }
@@ -19933,6 +19993,7 @@ NOT BUILT (intentionally out of scope for this phase)
 
 <script src="founding-supporters.js"></script>
 <script src="supporter-access-status.js"></script>
+<script src="supporter-medallions.js"></script>
 
 <script>
 (function(){
