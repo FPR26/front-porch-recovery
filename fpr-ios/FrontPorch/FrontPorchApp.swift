@@ -31,10 +31,10 @@ struct PorchHome: View {
                 Text("You don’t have to figure out everything right now. Pick one thing.").font(.body)
                 NavigationLink(value: PorchPage.ground) {
                     PorchRow(title: "Get grounded", detail: "Take a moment to notice what’s around you.", icon: "leaf.fill")
-                }.buttonStyle(.plain)
+                }.buttonStyle(.plain).accessibilityIdentifier("porch.openGrounding")
                 NavigationLink(value: PorchPage.checkIn) {
                     PorchRow(title: "Check in", detail: "Notice how you’re doing. No pressure.", icon: "checkmark.circle.fill")
-                }.buttonStyle(.plain)
+                }.buttonStyle(.plain).accessibilityIdentifier("porch.openCheckIn")
                 Text("These tools work offline. No account needed.")
                     .font(.footnote).padding(.top, 4)
             }

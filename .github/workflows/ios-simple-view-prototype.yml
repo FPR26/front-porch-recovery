@@ -9,7 +9,7 @@ jobs:
   simulator:
     if: github.ref == 'refs/heads/ios/simple-view-prototype'
     runs-on: macos-26
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,3 +37,12 @@ jobs:
           path: ${{ runner.temp }}/front-porch-simulator.png
           if-no-files-found: error
           retention-days: 7
+      - name: Exercise native grounding and check-in
+        working-directory: fpr-ios
+        run: |
+          set -euo pipefail
+          device="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; pairs=[(k,v) for k,entries in d.items() if ".iOS-" in k for v in entries if v["name"].startswith("iPhone") and v.get("isAvailable",False)]; assert pairs,"No iPhone simulator is installed"; print(pairs[-1][1]["udid"])')"
+          xcodebuild -project FrontPorch.xcodeproj -scheme FrontPorch \
+            -configuration Debug -destination "platform=iOS Simulator,id=$device" \
+            -derivedDataPath build-ui -resultBundlePath "$RUNNER_TEMP/PorchFlows.xcresult" \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test

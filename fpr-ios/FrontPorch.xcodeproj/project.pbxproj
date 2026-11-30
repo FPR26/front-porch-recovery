@@ -18,6 +18,7 @@
 			<array>
 				<string>000000000000000000000005</string>
 				<string>000000000000000000000006</string>
+				<string>000000000000000000000066</string>
 			</array>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
@@ -44,6 +45,7 @@
 			<key>children</key>
 			<array>
 				<string>000000000000000000000003</string>
+				<string>000000000000000000000065</string>
 			</array>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
@@ -329,6 +331,13 @@
 						<key>CreatedOnToolsVersion</key>
 						<string>26.0</string>
 					</dict>
+					<key>000000000000000000000064</key>
+					<dict>
+						<key>CreatedOnToolsVersion</key>
+						<string>26.0</string>
+						<key>TestTargetID</key>
+						<string>000000000000000000000002</string>
+					</dict>
 				</dict>
 			</dict>
 			<key>buildConfigurationList</key>
@@ -355,6 +364,197 @@
 			<key>targets</key>
 			<array>
 				<string>000000000000000000000002</string>
+				<string>000000000000000000000064</string>
+			</array>
+		</dict>
+		<key>000000000000000000000067</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>path</key>
+			<string>PorchFlows.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+		</dict>
+		<key>000000000000000000000068</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+			<key>fileRef</key>
+			<string>000000000000000000000067</string>
+		</dict>
+		<key>000000000000000000000066</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>FrontPorchUITests</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+			<key>children</key>
+			<array>
+				<string>000000000000000000000067</string>
+			</array>
+		</dict>
+		<key>000000000000000000000065</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>path</key>
+			<string>FrontPorchUITests.xctest</string>
+			<key>sourceTree</key>
+			<string>BUILT_PRODUCTS_DIR</string>
+			<key>explicitFileType</key>
+			<string>wrapper.cfbundle</string>
+			<key>includeInIndex</key>
+			<integer>0</integer>
+		</dict>
+		<key>000000000000000000000069</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXSourcesBuildPhase</string>
+			<key>buildActionMask</key>
+			<integer>2147483647</integer>
+			<key>files</key>
+			<array>
+				<string>000000000000000000000068</string>
+			</array>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<integer>0</integer>
+		</dict>
+		<key>00000000000000000000006A</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFrameworksBuildPhase</string>
+			<key>buildActionMask</key>
+			<integer>2147483647</integer>
+			<key>files</key>
+			<array/>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<integer>0</integer>
+		</dict>
+		<key>00000000000000000000006B</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXResourcesBuildPhase</string>
+			<key>buildActionMask</key>
+			<integer>2147483647</integer>
+			<key>files</key>
+			<array/>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<integer>0</integer>
+		</dict>
+		<key>00000000000000000000006D</key>
+		<dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+			<key>buildSettings</key>
+			<dict>
+				<key>GENERATE_INFOPLIST_FILE</key>
+				<string>YES</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>com.frontporchrecovery.app.uitests</string>
+				<key>PRODUCT_NAME</key>
+				<string>$(TARGET_NAME)</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.0</string>
+				<key>TEST_TARGET_NAME</key>
+				<string>FrontPorch</string>
+				<key>SUPPORTED_PLATFORMS</key>
+				<string>iphoneos iphonesimulator</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1</string>
+			</dict>
+		</dict>
+		<key>00000000000000000000006E</key>
+		<dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+			<key>buildSettings</key>
+			<dict>
+				<key>GENERATE_INFOPLIST_FILE</key>
+				<string>YES</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>com.frontporchrecovery.app.uitests</string>
+				<key>PRODUCT_NAME</key>
+				<string>$(TARGET_NAME)</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.0</string>
+				<key>TEST_TARGET_NAME</key>
+				<string>FrontPorch</string>
+				<key>SUPPORTED_PLATFORMS</key>
+				<string>iphoneos iphonesimulator</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1</string>
+			</dict>
+		</dict>
+		<key>00000000000000000000006C</key>
+		<dict>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+			<key>defaultConfigurationName</key>
+			<string>Release</string>
+			<key>defaultConfigurationIsVisible</key>
+			<integer>0</integer>
+			<key>buildConfigurations</key>
+			<array>
+				<string>00000000000000000000006D</string>
+				<string>00000000000000000000006E</string>
+			</array>
+		</dict>
+		<key>000000000000000000000070</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXContainerItemProxy</string>
+			<key>containerPortal</key>
+			<string>000000000000000000000001</string>
+			<key>proxyType</key>
+			<integer>1</integer>
+			<key>remoteGlobalIDString</key>
+			<string>000000000000000000000002</string>
+			<key>remoteInfo</key>
+			<string>FrontPorch</string>
+		</dict>
+		<key>00000000000000000000006F</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXTargetDependency</string>
+			<key>target</key>
+			<string>000000000000000000000002</string>
+			<key>targetProxy</key>
+			<string>000000000000000000000070</string>
+		</dict>
+		<key>000000000000000000000064</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>FrontPorchUITests</string>
+			<key>productName</key>
+			<string>FrontPorchUITests</string>
+			<key>productType</key>
+			<string>com.apple.product-type.bundle.ui-testing</string>
+			<key>productReference</key>
+			<string>000000000000000000000065</string>
+			<key>buildConfigurationList</key>
+			<string>00000000000000000000006C</string>
+			<key>buildPhases</key>
+			<array>
+				<string>000000000000000000000069</string>
+				<string>00000000000000000000006A</string>
+				<string>00000000000000000000006B</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array>
+				<string>00000000000000000000006F</string>
 			</array>
 		</dict>
 	</dict>
