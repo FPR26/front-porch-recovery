@@ -5,14 +5,16 @@ const html = fs.readFileSync('index.html','utf8');
 const home = html.slice(html.indexOf('id="page-home">'), html.indexOf('id="page-checkin">'));
 const launch = home.match(/<section class="home-launch"[\s\S]*?<\/section>/)[0];
 
-test('the existing wordmark backgrounds the primary shortcuts before the counter', () => {
+test('the wordmark precedes shortcuts and Daily Check-In within one panel', () => {
   assert.ok(home.indexOf('class="home-launch"') < home.indexOf('id="home-counter"'));
   assert.equal((home.match(/id="hero-logo-image"/g) || []).length, 1);
   assert.match(launch, /<h1 id="home-brand-title" class="sr-only">Front Porch Recovery<\/h1>/);
   assert.match(launch, /id="hero-logo-image"[^>]*alt="" aria-hidden="true"/);
-  assert.match(html, /\.home-launch-art\{[^}]*position:absolute;z-index:-1/);
+  assert.match(html, /\.home-launch-art\{display:block;[^}]*height:auto/);
+  assert.doesNotMatch(html, /\.home-launch-art\{[^}]*position:absolute/);
+  assert.ok(launch.indexOf('id="hero-logo-image"') < launch.indexOf('class="home-quick-tabs"'));
+  assert.ok(launch.indexOf('class="home-quick-tabs"') < launch.indexOf('class="home-checkin-link"'));
   assert.doesNotMatch(html, /\.home-launch::after/);
-  assert.match(html, /\.home-launch-art\{[^}]*height:calc\(100% - 56px\)/);
   assert.match(html, /heroImg\.src = CONFIG\.brand\.heroImageUrl/);
   const links = [...launch.matchAll(/href="#([a-z]+)" data-nav="\1"/g)].map(x => x[1]);
   assert.deepEqual(links,['today','myrecovery','workbook','community','meetings','checkin']);
