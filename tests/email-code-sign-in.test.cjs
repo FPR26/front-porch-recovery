@@ -79,7 +79,7 @@ test('invalid, expired, offline and valid code; verified session restores and ca
  await send(h);
  await verify(h,'abc');
  assert.equal(h.data.verifications.length,0);
- assert.match(h.key('status').textContent,/six-digit/);
+ assert.match(h.key('status').textContent,/full sign-in code/);
  h.data.codeError={code:'otp_expired'};
  await verify(h,'654321');
  assert.match(h.key('status').textContent,/didn’t work/);
@@ -99,4 +99,16 @@ test('invalid, expired, offline and valid code; verified session restores and ca
  assert.equal(reopened.data.requests.length,0);
  await reopened.create('[data-account-action="signout"]').fire('click');
  assert.ok(reopened.signedIn.hidden);
+});
+
+test('accepts the full eight-digit email code without dropping its leading zero',async()=>{
+ const h=harness();
+ await h.create('mobile-account-btn').fire('click');
+ await send(h);
+ await verify(h,'12345');
+ await verify(h,'12345678901');
+ assert.equal(h.data.verifications.length,0);
+ await verify(h,'0123-4567');
+ assert.deepEqual(plain(h.data.verifications.at(-1)),{email:'fictional@example.test',token:'01234567',type:'email'});
+ assert.ok(!h.signedIn.hidden);
 });
