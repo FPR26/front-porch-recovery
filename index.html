@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.12.01.daily-ready">
-<meta name="fpr-app-build" content="2026102824">
+<meta name="fpr-app-version" content="2026.12.01.phone-and-pc">
+<meta name="fpr-app-build" content="2026102825">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -1298,6 +1298,50 @@
 #ci-result-title{margin:0;scroll-margin-top:125px}
 #ci-result-title:focus-visible,.ci-disclosure>summary:focus-visible{outline:2px solid #86641e;outline-offset:3px}
 </style>
+<style id="fpr-responsive-rhythm">
+/* Same tools in the same order; allow the viewport to set their spacing. */
+.header-inner .brand,.header-account-btn,nav.desktop-nav button{min-height:44px}
+#menuOpenBtn{display:inline-flex;gap:8px;padding-inline:10px;min-width:44px;width:auto;font-size:.88rem;font-weight:700;color:var(--charcoal)}
+#menuOpenBtn b{font:inherit}
+.header-actions .header-cta{display:none}
+#mobile-nav .links button{min-height:44px;line-height:1.25}
+#mobile-nav .links button:focus-visible,#mobile-nav .foot button:focus-visible{outline-offset:-2px}
+.home-quick-tabs{max-width:860px}
+#page-checkin .scale-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));max-width:580px}
+#page-checkin .scale-btn{width:100%;min-width:44px;height:44px}
+#td-porch,#page-today .area-links{max-width:760px}
+#td-porch{padding:clamp(16px,3vw,24px)}
+#td-porch .td-body p{max-width:62ch}
+#roughday-fab{min-height:44px;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+#page-roughday,#page-checkin{padding-bottom:64px}
+#roughday-reach-title,#roughday-grounding{scroll-margin-top:110px}
+@media(max-width:479px){
+ .header-inner .brand-name{white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance}
+ .header-inner .brand-sub{display:none}
+ #page-today .area-links,#page-roughday .roughday-quick-links{display:grid;grid-template-columns:minmax(0,1fr)}
+ #page-today .area-links .btn,#page-roughday .roughday-quick-links .btn{text-align:center}
+ .fpr-result-nav .btn{flex:1 1 115px}
+}
+@media(max-width:374px){
+ #menuOpenBtn b{display:none}
+ .header-inner .brand-sub{display:none}
+ .header-account-btn{max-width:82px}
+}
+@media(min-width:1240px){
+ .header-inner{max-width:1440px;gap:10px}
+ .header-inner .brand{flex:none}
+ .header-inner .brand-name,.header-inner .brand-sub,nav.desktop-nav button{white-space:nowrap}
+ nav.desktop-nav{display:flex;flex:1 1 auto;min-width:0;justify-content:center;flex-wrap:wrap}
+ nav.desktop-nav button{padding-inline:7px;font-size:.85rem}
+ .header-actions .header-cta{display:inline-flex;padding-inline:12px;white-space:nowrap}
+ .header-account-btn{max-width:148px}
+}
+@media(min-width:760px){
+ #mobile-nav{left:auto;width:min(440px,100%);box-shadow:0 0 0 100vmax rgba(19,24,21,.56)}
+ #mobile-nav .links{margin-top:6px}
+ #mobile-nav .links button{font-size:1rem;padding-block:11px}
+}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -1314,9 +1358,9 @@
     <nav class="desktop-nav" aria-label="Primary"><button data-nav="home">Home</button><button data-nav="today">Today</button><button data-nav="myrecovery">My Recovery</button><button data-nav="workbook">Pull Up a Chair Workbook</button><button data-nav="community">Community</button><button data-nav="meetings">Find Support</button></nav>
     <div class="header-actions">
       <button class="header-account-btn" id="header-account-btn" type="button" data-account-action="open">Sign In</button>
-      <button class="btn btn-primary header-cta" data-nav="checkin">Check In</button>
-      <button class="menu-toggle" id="menuOpenBtn" aria-label="Open menu" aria-expanded="false">
-        <span></span>
+      <button class="btn btn-primary header-cta" data-nav="checkin">Daily Check-In</button>
+      <button class="menu-toggle" id="menuOpenBtn" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+        <span aria-hidden="true"></span><b aria-hidden="true">Menu</b>
       </button>
     </div>
   </div>
@@ -1332,7 +1376,7 @@
 <p class="menu-group-label">About &amp; account</p><button data-nav="supporter">Porch Supporter · Access &amp; benefits</button><button data-nav="about">Our Story</button><button data-nav="contact">Contact</button><button data-nav="app">Get the App</button><button type="button" id="mobile-account-btn" data-account-action="open">Account / Sign In</button></div>
   <div class="foot">
     <button class="btn btn-amber btn-block" data-nav="roughday">I'm having a rough day</button>
-    <button class="btn btn-outline-light btn-block" data-nav="checkin">Go to Check In</button>
+    <button class="btn btn-outline-light btn-block" data-nav="checkin">Daily Check-In</button>
   </div>
 </div>
 
