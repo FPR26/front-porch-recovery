@@ -16,7 +16,7 @@ test('one Check-In notice before the fields and shortcuts only after the result'
   assert.ok(checkIn.indexOf('data-storage="device"') < checkIn.indexOf('data-group="mood"'));
   assert.match(checkIn, /Front Porch Recovery doesn’t receive them\. Anything you type here isn’t saved\./);
   assert.doesNotMatch(checkIn, /Your Privacy Matters|ci-(?:need|commit)-other-note/);
-  assert.match(checkIn, /id="checkin-reflection-echo"><\/div>\s*<\/div>\s*<nav[^>]*fpr-result-nav/);
+  assert.match(checkIn, /id="checkin-reflection-echo"><\/div>\s*<p id="streak-note"><\/p>\s*<\/details>\s*<\/section>\s*<nav[^>]*fpr-result-nav/);
   assert.match(checkIn, /<a[^>]*href="#today" data-nav="today" data-scroll-target="today-start-title">Back to Today/);
   assert.match(html, /\.fpr-result-nav\{display:none\}#checkin-result\.show \+ \.fpr-result-nav\{display:flex\}/);
   assert.match(checkIn, /class="crisis-box"/);
