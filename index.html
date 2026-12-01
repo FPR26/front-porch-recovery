@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.12.01.phone-and-pc">
-<meta name="fpr-app-build" content="2026102825">
+<meta name="fpr-app-version" content="2026.12.01.first-steps-and-small-wins">
+<meta name="fpr-app-build" content="2026102826">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -1342,6 +1342,33 @@
  #mobile-nav .links button{font-size:1rem;padding-block:11px}
 }
 </style>
+<style>
+.fpr-smallwins-entry{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;color:var(--charcoal-soft);font-size:.88rem;margin-top:5px}
+.fpr-smallwins-entry a{display:inline-flex;align-items:center;min-height:44px;color:var(--charcoal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#smallwins-title{scroll-margin-top:110px}
+#page-smallwins .form-card > p{margin-top:10px}
+.smallwins-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#page-smallwins .btn{min-height:44px;white-space:normal}
+#page-smallwins [hidden]{display:none!important}
+.smallwins-list{list-style:none;margin:8px 0;padding:0}
+.smallwins-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.smallwins-list time{display:block;font-size:.84rem;color:var(--charcoal-soft)}
+.smallwins-retention{font-size:.86rem;color:var(--charcoal-soft)}
+#smallwins-status:not(:empty){font-weight:700}
+#smallwins-confirm{margin-top:12px}
+#smallwins-confirm p{margin-bottom:8px}
+</style>
+<style>
+.eg-wrap{max-width:760px}
+#early-guide-title{scroll-margin-top:110px}
+.eg-day{margin-top:10px;border:1px solid var(--border, #d7d0bf);border-radius:12px;background:#fff;color:var(--charcoal)}
+.eg-day summary{min-height:44px;padding:12px 16px;font-weight:700;cursor:pointer;line-height:1.5}
+.eg-day summary:focus-visible{outline:2px solid var(--sage-deep, #395447);outline-offset:3px;border-radius:12px}
+.eg-kicker{margin-inline:7px 9px;font-size:.8rem;color:#465b4b}
+.eg-copy{padding:0 16px 14px;max-width:66ch}
+.eg-copy p+p,.eg-footer{margin-top:10px}
+.eg-today{margin-top:12px}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -2076,6 +2103,8 @@
 <section class="page" id="page-today">
 <section class="block bg-cream tight"><div class="wrap"><h2 id="today-start-title" tabindex="-1">Start with today</h2><nav class="area-links" aria-label="Start with today"><button class="btn btn-outline" type="button" data-nav="checkin">Daily Check-In</button><button class="btn btn-outline" type="button" data-nav="myrecovery">Save a recovery log</button></nav>
 <section class="td-card" id="td-porch" aria-labelledby="td-porch-title"><h2 id="td-porch-title">Daily Porch</h2><div class="td-body"></div></section>
+<div class="area-links eg-today"><a class="btn btn-outline" href="#toolbox" data-nav="toolbox" data-scroll-target="early-guide-title">Early recovery: seven short readings</a></div>
+<p class="fpr-smallwins-entry"><a href="#smallwins" data-nav="smallwins" data-scroll-target="smallwins-title">Small Wins</a><span>Free · saved on this device only</span></p>
 </div></section>  <section class="block bg-charcoal tight">
     <div class="wrap td-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;" id="td-greeting">Today</p>
@@ -2116,6 +2145,43 @@
     </div>
   </section>
   <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
+</section>
+
+<section class="page" id="page-smallwins" aria-labelledby="smallwins-title">
+  <section class="block bg-charcoal tight"><div class="wrap mr-wrap">
+    <h1 id="smallwins-title" tabindex="-1" style="color:#fff;">Small Wins</h1>
+    <p style="color:var(--gray);margin-top:10px;">Small things count. Pick one if you want to remember it.</p>
+  </div></section>
+  <section class="block bg-cream"><div class="wrap mr-wrap">
+    <div class="form-card" id="smallwins-tool">
+      <h2>What felt like a small win?</h2>
+      <p id="smallwins-privacy">No account needed. Wins stay in this browser, are not sent or synced, and won’t appear in Community or your account. Anyone using the same browser could see them.</p>
+      <div class="smallwins-choices" aria-label="Small wins to save" role="group" aria-describedby="smallwins-privacy">
+        <button class="btn btn-outline" type="button" data-smallwin="reach">I reached out</button>
+        <button class="btn btn-outline" type="button" data-smallwin="pause">I took a pause</button>
+        <button class="btn btn-outline" type="button" data-smallwin="care">I took care of a basic need</button>
+        <button class="btn btn-outline" type="button" data-smallwin="boundary">I set a boundary</button>
+        <button class="btn btn-outline" type="button" data-smallwin="showed-up">I showed up</button>
+        <button class="btn btn-outline" type="button" data-smallwin="meeting">I went to a meeting</button>
+        <button class="btn btn-outline" type="button" data-smallwin="start-again">I started again</button>
+      </div>
+      <p id="smallwins-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="form-card" aria-labelledby="smallwins-history-title">
+      <h2 id="smallwins-history-title" tabindex="-1">Saved here</h2>
+      <p id="smallwins-empty">Nothing saved yet. There’s no streak to keep.</p>
+      <p id="smallwins-storage-warning" hidden>This browser isn’t allowing the tool to read or save wins. You can still use the rest of the Porch.</p>
+      <ul class="smallwins-list" id="smallwins-list" aria-label="Your saved small wins"></ul>
+      <button class="btn btn-outline" type="button" id="smallwins-clear" hidden>Clear all wins on this device</button>
+      <div id="smallwins-confirm" hidden>
+        <p>This removes all Small Wins saved in this browser. It won’t change your Recovery Counter or account.</p>
+        <button class="btn btn-outline" type="button" id="smallwins-cancel">Keep my wins</button>
+        <button class="btn btn-outline" type="button" id="smallwins-confirm-delete">Yes, clear all wins</button>
+      </div>
+      <p class="smallwins-retention">This tool keeps up to 50 recent wins. Clearing this site’s browser data also removes them.</p>
+    </div>
+    <a class="btn btn-outline" href="#today" data-nav="today" data-scroll-target="today-start-title">Back to Today</a>
+  </div></section>
 </section>
 
 <!-- ================= MY RECOVERY (Phase 11A) =================
@@ -2782,6 +2848,47 @@
     </div>
   </section>
 
+  <section class="block bg-cream tight" aria-labelledby="early-guide-title">
+    <div class="wrap eg-wrap">
+      <h2 id="early-guide-title" tabindex="-1">Getting through early recovery</h2>
+      <p>Seven short readings inspired by Justin Whetstone’s <em>Early Sobriety Survival Guide</em>. Start anywhere, read at your own pace, and come back as needed. All seven are free. No account needed.</p>
+      <nav class="area-links" aria-label="Support if you need it now">
+        <a class="btn btn-primary" href="#roughday" data-nav="roughday">Rough Day</a>
+        <a class="btn btn-outline" href="#meetings" data-nav="meetings">Find Support</a>
+      </nav>
+      <details class="eg-day">
+        <summary><span class="eg-kicker">Day 1</span>Make today smaller</summary>
+        <div class="eg-copy"><p>Early recovery can feel like somebody turned the volume up on ordinary life. You don’t have to straighten out every relationship or make a five-year plan today. You can be unsure and still do one useful thing.</p><p><strong>One small move:</strong> Pick one thing you can do in the next hour. Make it small enough that you can actually start.</p></div>
+      </details>
+      <details class="eg-day">
+        <summary><span class="eg-kicker">Day 2</span>An urge isn’t an order</summary>
+        <div class="eg-copy"><p>An urge can make one choice feel like the only choice. You don’t need to argue with it or prove how strong you are. You can take a pause and put another person or place between you and the next move.</p><p><strong>One small move:</strong> Pick a person to contact or open Rough Day for a quiet minute. You can do both.</p></div>
+      </details>
+      <details class="eg-day">
+        <summary><span class="eg-kicker">Day 3</span>Tell one person the truth</summary>
+        <div class="eg-copy"><p>You don’t owe everyone the whole story. Start with someone who can hear what’s happening without making it about them. A clumsy, honest text is good enough. You can ask them to listen without asking them to fix it.</p><p><strong>One small move:</strong> Try: “Today’s rough. Do you have a few minutes to talk?”</p></div>
+      </details>
+      <details class="eg-day">
+        <summary><span class="eg-kicker">Day 4</span>Let the feeling have a name</summary>
+        <div class="eg-copy"><p>Something can hurt without needing to be solved this minute. Being angry, lonely, scared, or worn out doesn’t mean you’re failing. Giving a feeling a name can leave a little space between having it and acting on it.</p><p><strong>One small move:</strong> Finish one sentence for yourself: “Right now I feel ____, and what I need is ____.”</p></div>
+      </details>
+      <details class="eg-day">
+        <summary><span class="eg-kicker">Day 5</span>Give the day one anchor</summary>
+        <div class="eg-copy"><p>A routine doesn’t have to turn you into a different person. On a messy day, one predictable thing can give you somewhere to start. Pick an anchor you won’t have to be in a great mood to do.</p><p><strong>One small move:</strong> Choose one repeatable moment: an evening call, lunch away from your phone, or a meeting you can get to.</p></div>
+      </details>
+      <details class="eg-day">
+        <summary><span class="eg-kicker">Day 6</span>Come back without a speech</summary>
+        <div class="eg-copy"><p>If you used again or didn’t do what you meant to do, you don’t have to make a case for why you still belong. Staying quiet may feel easier, but you can tell someone what happened before you have it sorted out.</p><p><strong>One small move:</strong> Reach out to someone you trust or choose a meeting through Find Support.</p></div>
+      </details>
+      <details class="eg-day">
+        <summary><span class="eg-kicker">Day 7</span>Notice a win nobody saw</summary>
+        <div class="eg-copy"><p>Some wins don’t look like milestones. You left before things got worse. You answered a call. You kept one promise to yourself. Those things tell you more about what’s working than a perfect-looking day ever could.</p><p><strong>One small move:</strong> Name one thing you did differently and one person or tool that helped. Keep it for the next hard day.</p></div>
+      </details>
+      <p class="mr-muted eg-footer">These companion readings offer peer support, not medical advice or emergency care. The full guide and printable tools are available separately.</p>
+      <a class="btn btn-outline" href="#books" data-nav="books">Find the full guide in Books</a>
+    </div>
+  </section>
+
   <!-- Recovery Toolbox v1 (Phase 11D). Tool cards are built by the Toolbox
        script from a fixed list of built-in tools (textContent only). -->
   <section class="block bg-cream tb-tools">
@@ -3440,7 +3547,7 @@
       </div>
 
       <section class="legal-summary" aria-labelledby="privacy-storage-title"><h2 id="privacy-storage-title" tabindex="-1">Where your information is saved</h2>
-<dl class="storage-summary"><dt>On your device only</dt><dd>Recovery Counter start date, Daily Check-In selections and recent history, and local tool preferences. These do not automatically become account records.</dd>
+<dl class="storage-summary"><dt>On your device only</dt><dd>Recovery Counter start date, Daily Check-In selections and recent history, Small Wins selections and dates, and local tool preferences. These do not automatically become account records.</dd>
 <dt>Not saved</dt><dd>The Daily Check-In’s “honest thing” and “grateful for” text. Seeing your reflection on screen does not mean it was saved.</dd>
 <dt>Privately online with your account</dt><dd>Email and sign-in records, account/profile settings, supporter claims and access dates. If you use and save them: My Recovery logs and goals, Journal, recovery plan and support contacts, Weekly Review, wins, support plans/check-ins, Daily Porch reflections/bookmarks, Toolbox pins, and workbook answers. Supabase stores these for FPR so they can follow your account across devices.</dd>
 <dt>Shared with others</dt><dd>Community posts, comments and replies, published Porch Stories, and profile fields according to the visibility shown in the app. Your account email and private recovery entries are not displayed to other members. Reports and block/mute lists are private, not public Community content.</dd></dl>
@@ -3452,6 +3559,7 @@
 
       <h2>Information saved in your browser (not sent to us)</h2>
       <p>Some tools on this site remember things using your browser's built-in storage (called “local storage”). This information stays on the device and browser you used. It is not sent to Front Porch Recovery or anyone else, and we have no way to see it.</p>
+      <p><strong>Small Wins.</strong> If you tap a win in the free Small Wins tool, this browser keeps only the selected option and the date, up to 50 recent wins. These entries are not sent, posted, or synced across devices and are separate from account wins. Anyone using the same browser can see them until you remove them in Small Wins or clear this site’s browser data.</p>
       <p><strong>Daily Check-In.</strong> When you submit a check-in, your browser saves:</p>
       <ul>
         <li>your total number of check-ins, the date of your last check-in, and your current streak; and</li>
@@ -20050,6 +20158,85 @@ NOT BUILT (intentionally out of scope for this phase)
   });
   ['fpr:planchange','fpr:weeklyreviewchange'].forEach(event=>document.addEventListener(event,()=>{if(active())load();}));
   if(active())load();
+})();
+</script>
+<script>
+/* Small Wins stays wholly in this browser and does not use FPR account or analytics code. */
+(() => {
+  const page=document.getElementById('page-smallwins');
+  if(!page)return;
+  const key='fpr-small-wins-local-v1', max=50;
+  const byId=id=>document.getElementById(id);
+  const choices=[...page.querySelectorAll('[data-smallwin]')];
+  const labels=new Map(choices.map(b=>[b.dataset.smallwin,b.textContent.trim()]));
+  const list=byId('smallwins-list'), empty=byId('smallwins-empty');
+  const warning=byId('smallwins-storage-warning'), status=byId('smallwins-status');
+  const clear=byId('smallwins-clear'), confirm=byId('smallwins-confirm');
+  const cancel=byId('smallwins-cancel'), confirmDelete=byId('smallwins-confirm-delete');
+  const historyTitle=byId('smallwins-history-title');
+  const dates=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeZone:'UTC'});
+  function today(){
+    const d=new Date();
+    return [d.getFullYear(),d.getMonth()+1,d.getDate()].map((n,i)=>String(n).padStart(i?2:4,'0')).join('-');
+  }
+  function read(){
+    try {
+      const raw=localStorage.getItem(key);
+      if(!raw)return [];
+      const value=JSON.parse(raw);
+      return Array.isArray(value)?value.filter(x=>x&&labels.has(x.type)&&typeof x.date==='string'&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(x.date)&&Number.isFinite(Date.parse(x.date))).slice(0,max):null;
+    } catch(_){return null;}
+  }
+  function write(items){
+    try {
+      if(items.length)localStorage.setItem(key,JSON.stringify(items));
+      else localStorage.removeItem(key);
+      return true;
+    } catch(_){status.textContent='Couldn’t update wins in this browser.';return false;}
+  }
+  function render(){
+    const items=read();
+    warning.hidden=items!==null;
+    empty.hidden=items===null || items.length>0;
+    clear.hidden=items===null || !items.length || !confirm.hidden;
+    for(const choice of choices)choice.disabled=items===null;
+    list.replaceChildren();
+    (items||[]).forEach((item,i)=>{
+      const li=document.createElement('li'), text=document.createElement('span');
+      const date=document.createElement('time'), button=document.createElement('button');
+      text.textContent=labels.get(item.type);
+      date.dateTime=item.date;date.textContent=dates.format(Date.parse(item.date));
+      text.append(date);
+      button.type='button';button.className='btn btn-outline';button.textContent='Remove';
+      button.dataset.removeSmallWin=String(i);
+      button.setAttribute('aria-label','Remove win: '+labels.get(item.type)+' ('+date.textContent+')');
+      li.append(text,button);list.append(li);
+    });
+  }
+  function dismiss(){confirm.hidden=true;render();}
+  for(const choice of choices)choice.addEventListener('click',()=>{
+    const items=read();
+    if(!items || !write([{type:choice.dataset.smallwin,date:today()},...items].slice(0,max)))return;
+    dismiss();status.textContent='Saved on this device: '+labels.get(choice.dataset.smallwin)+'.';
+  });
+  list.addEventListener('click',event=>{
+    const button=event.target.closest('[data-remove-small-win]');
+    if(!button)return;
+    const items=read(), i=Number(button.dataset.removeSmallWin);
+    if(!items || !items[i] || !write(items.filter((_,idx)=>idx!==i)))return;
+    dismiss();status.textContent='Win removed from this device.';
+    const buttons=list.querySelectorAll('button');
+    (buttons[Math.min(i,buttons.length-1)]||historyTitle).focus();
+  });
+  clear.addEventListener('click',()=>{confirm.hidden=false;clear.hidden=true;cancel.focus();});
+  cancel.addEventListener('click',()=>{dismiss();clear.focus();});
+  confirmDelete.addEventListener('click',()=>{
+    if(!write([]))return;
+    dismiss();status.textContent='Small Wins cleared from this device.';historyTitle.focus();
+  });
+  document.addEventListener('fpr:pagechange',()=>{status.textContent='';dismiss();});
+  window.addEventListener('storage',event=>{if(event.key===key||event.key===null){status.textContent='';dismiss();}});
+  render();
 })();
 </script>
 </body>
