@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.12.01.home-shortcut-order">
-<meta name="fpr-app-build" content="2026102823">
+<meta name="fpr-app-version" content="2026.12.01.daily-ready">
+<meta name="fpr-app-build" content="2026102824">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -1272,11 +1272,32 @@
 .home-quick-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px auto 0;max-width:650px;}
 .home-quick-tabs a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:9px 15px;border:1px solid #f2d8a0;border-radius:999px;background:#f8efd9;color:#23362b;font:inherit;font-size:.9rem;font-weight:700;text-decoration:none;line-height:1.25;}
 .home-quick-tabs a:hover{background:#fff8e7;}
+.home-now-actions{display:flex;justify-content:center;align-items:center;padding:6px 14px;background:#e5eddf;}
+.home-rough-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border-radius:999px;background:#f6c76e;color:#23362b;font-weight:750;text-decoration:none;}
+.home-rough-link:hover{background:#ffdb91;}
+.home-rough-link:focus-visible{outline:3px solid #fff8e7;outline-offset:3px;}
+#roughday-quick-support,#roughday-reach-out{scroll-margin-top:110px;}
+.roughday-quick-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+.roughday-quick-links .btn{min-height:44px;white-space:normal;}
 .home-quick-tabs a:focus-visible,.home-checkin-link:focus-visible{outline:3px solid #f6c76e;outline-offset:3px;}
 .home-checkin-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 10px;color:#ffe4a9;font-weight:700;text-underline-offset:4px;}
 @media(max-width:400px){.home-launch{padding-inline:14px}.home-quick-tabs a{padding-inline:12px}}
 </style>
 <style>.fpr-result-nav,.fpr-page-end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px}.fpr-result-nav{display:none}#checkin-result.show + .fpr-result-nav{display:flex}.fpr-result-nav .btn,.fpr-page-end .btn{min-height:44px}#today-start-title{scroll-margin-top:110px}.storage-notice{font-size:.9rem;line-height:1.6;margin:16px 0;padding:14px 16px;background:#f1f3ef;color:var(--charcoal);border-left:3px solid var(--sage-deep);border-radius:4px}.storage-notice strong{display:block}.storage-summary dt{font-weight:700;margin:16px 0 4px}.storage-summary dd{margin:0;line-height:1.65}.storage-notice .mr-link{white-space:normal;text-decoration:underline}</style>
+<style id="fpr-quick-checkin-style">
+#page-checkin .block.bg-cream{padding-block:clamp(14px,3vw,32px)}
+#page-checkin .form-card{padding:clamp(16px,4vw,30px)}
+#page-checkin .storage-notice{margin:0 0 16px}
+.ci-field-label{font-weight:700;color:var(--charcoal);margin-bottom:8px}
+.ci-field-label span,.ci-disclosure summary span{font-weight:400;color:var(--charcoal-soft)}
+#checkin-form .choice,#checkin-form .scale-btn{min-height:44px}
+.ci-disclosure{margin-block:10px;border:1px solid #c6c7b6;border-radius:8px;padding-inline:12px;background:#faf9f3;color:var(--charcoal)}
+.ci-disclosure>summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:10px}
+.ci-disclosure[open]{padding-bottom:10px}
+.ci-step-button{margin-block:12px 4px;min-height:44px}
+#ci-result-title{margin:0;scroll-margin-top:125px}
+#ci-result-title:focus-visible,.ci-disclosure>summary:focus-visible{outline:2px solid #86641e;outline-offset:3px}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -1326,6 +1347,9 @@
 
 <!-- ================= HOME ================= -->
 <section class="page active" id="page-home">
+  <div class="home-now-actions">
+    <a class="home-rough-link" href="#roughday" data-nav="roughday" data-scroll-target="roughday-quick-support">I need support now</a>
+  </div>
   <section class="home-launch" aria-labelledby="home-brand-title">
     <h1 id="home-brand-title" class="sr-only">Front Porch Recovery</h1>
     <img id="hero-logo-image" class="home-launch-art" width="900" height="559" alt="" aria-hidden="true" fetchpriority="high">
@@ -1344,29 +1368,6 @@
   <section class="block bg-cream tight" id="fpr-onboard-wrap" hidden>
     <div class="wrap">
       <div class="onboard-card" id="fpr-onboard" tabindex="-1" aria-labelledby="fpr-onboard-title"></div>
-    </div>
-  </section>
-
-  <section class="block bg-sage" aria-labelledby="home-support-title">
-    <div class="wrap">
-      <h2 id="home-support-title">Help keep the porch light on</h2>
-      <div class="grid grid-2" style="margin-top:20px;align-items:start;">
-        <div class="card">
-  <div class="wrap" data-founding-offer hidden style="padding:24px;">
-<h2>Claim Your Free Supporter Year</h2><p>No card. No automatic charges. Your recovery tools stay free.</p>
-<p data-founding-status role="status"></p><button hidden type="button" class="btn btn-primary" data-founding-claim>Claim Your Free Supporter Year</button>
-<button class="btn btn-outline" data-nav="supporter" type="button">View membership and benefits</button>
-</div>
-          <p>Explore Porch Supporter membership and the extras included with your access.</p>
-          <a class="btn btn-outline" href="#supporter" data-nav="supporter">Porch Supporter Membership</a>
-        </div>
-        <div class="card">
-          <h3>Make a Contribution</h3>
-          <p style="margin-top:12px;">Help fund the app, its tools, and the community. Contributions are optional and open to everyone.</p>
-          <a class="btn btn-amber" style="margin-top:16px;" href="https://cash.app/$FPR2026" target="_blank" rel="noopener noreferrer">Make a Contribution</a>
-          <p class="support-fpr-helper">Opens Cash App ($FPR2026). Check that the recipient is Front Porch Recovery before sending.</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1393,20 +1394,6 @@
       </div>
     </div>
     <div class="wrap"><div class="milestone-panel" id="home-ms-milestones" aria-live="polite"></div></div>
-  </section>
-
-  <!-- Rough day teaser -->
-  <section class="block bg-amber-soft" style="background:var(--amber-soft); padding:44px 0;">
-    <div class="wrap grid grid-2" style="align-items:center;">
-      <div>
-        <p class="kicker" style="color:#7a5a1e;">Rough day?</p>
-        <h2 style="font-size:1.5rem; margin-top:8px;">Come as you are.</h2>
-        <p style="margin-top:12px; color:#5c4319; max-width:52ch;">Whether you’re in recovery, just getting started, or supporting someone you love, there’s a seat for you.</p>
-      </div>
-      <div>
-        <button class="btn btn-primary" data-nav="checkin">Check In</button>
-      </div>
-    </div>
   </section>
 
   <!-- Mission -->
@@ -1438,19 +1425,13 @@
     <div class="wrap">
       <div class="block-head">
         <h2>From the porch</h2>
-        <p>A daily reflection, books, and music for life in recovery.</p>
+        <p>A daily reflection and music for life in recovery.</p>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-2">
         <div class="card">
           <h3>Today’s Daily Porch</h3>
           <p id="home-daily-title">A short reflection for today.</p>
           <button class="card-link" data-nav="daily" style="background:none; border:none; padding:0; cursor:pointer; text-align:left;">Read today’s reflection →</button>
-        </div>
-        <div class="card">
-          <span class="tag amber">Featured book</span>
-          <h3>Front Porch Recovery</h3>
-          <p>Simple wisdom for addiction recovery, written for people actually living this stuff.</p>
-          <button class="card-link" data-nav="books" style="background:none; border:none; padding:0; cursor:pointer; text-align:left;">See the books</button>
         </div>
         <div class="card">
           <h3>Music from the porch</h3>
@@ -1465,19 +1446,6 @@
     <p><strong id="porch-visits-count"></strong> Porch visits</p>
     <p style="margin-top:6px; font-size:.92rem;">Thanks for pulling up a chair.</p>
   </div>
-
-  <!-- Shop teaser -->
-  <section class="block bg-sage">
-    <div class="wrap grid grid-2" style="align-items:center;">
-      <div>
-        <h2 style="font-size:1.5rem;">The Porch Shop</h2>
-        <p style="margin-top:10px; color:var(--charcoal); opacity:.82; max-width:52ch;">Books, shirts, mugs, and other recovery gear from the Porch.</p>
-      </div>
-      <div>
-        <button class="btn btn-primary" data-nav="shop">Visit the Porch Shop</button>
-      </div>
-    </div>
-  </section>
 
   <!-- Recovery doesn't sound like a meeting -->
   <section class="block bg-charcoal">
@@ -1525,7 +1493,7 @@
     <div class="wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">The Daily Porch Check-In</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">How are you doing today?</h1>
-      <p style="color:var(--gray); margin-top:10px; max-width:56ch;">Takes about a minute. This is a peer-support check-in, not emergency or clinical care — see the note below if you need help right now.</p>
+      <p style="color:var(--gray); margin-top:10px; max-width:56ch;">Pick your mood and urge level. No typing needed.</p>
     </div>
   </section>
 
@@ -1535,8 +1503,8 @@
 <p class="storage-notice" data-storage="device"><strong>Saved on this device only.</strong> Your selections and recent Check-In history stay in this browser. Front Porch Recovery doesn’t receive them. Anything you type here isn’t saved.</p>
 
         <div class="field">
-          <label>Mood</label>
-          <div class="choice-group" data-group="mood">
+          <div id="ci-mood-label" class="ci-field-label">Mood</div>
+          <div class="choice-group" data-group="mood" role="group" aria-labelledby="ci-mood-label">
             <button type="button" class="choice" data-value="Great" aria-pressed="false">Great</button>
             <button type="button" class="choice" data-value="Good" aria-pressed="false">Good</button>
             <button type="button" class="choice" data-value="Okay" aria-pressed="false">Okay</button>
@@ -1546,10 +1514,12 @@
         </div>
 
         <div class="field">
-          <label>How strong are cravings or urges today? <span style="font-weight:400; opacity:.65;">(0 = none, 10 = intense)</span></label>
-          <div class="scale-row" data-group="craving"></div>
+          <div id="ci-craving-label" class="ci-field-label">Cravings or urges <span>(0 = none, 10 = intense)</span></div>
+          <div class="scale-row" data-group="craving" role="group" aria-labelledby="ci-craving-label"></div>
         </div>
 
+        <details class="ci-disclosure" id="ci-reflect-more">
+          <summary>Reflect more <span>(optional)</span></summary>
         <div class="field">
           <label>What do you need most right now?</label>
           <div class="choice-group" data-group="need">
@@ -1598,19 +1568,25 @@
           </div>
         </div>
 
+        </details>
+
         <p class="field-error" id="checkin-required-error" role="alert"></p>
-        <button type="submit" class="btn btn-primary btn-block">Check In</button>
+        <button type="submit" class="btn btn-primary btn-block">See my next step</button>
 
       </form>
 
-      <div class="checkin-result-card" id="checkin-result" role="status" aria-live="polite">
-        <p class="checkin-result-heading" style="font-weight:800; margin:0;">Here's what the porch has for you today.</p>
-        <p class="checkin-result-subheading">You checked in. That matters.</p>
-        <p id="checkin-encouragement"></p>
-        <p id="streak-note" style="margin-top:10px; font-weight:600; color:var(--charcoal);"></p>
-        <div id="checkin-response"></div>
-        <div id="checkin-reflection-echo"></div>
-      </div>
+      <section class="checkin-result-card" id="checkin-result" aria-labelledby="ci-result-title">
+        <h2 class="checkin-result-heading" id="ci-result-title" tabindex="-1">Your next step</h2>
+        <p id="ci-step-copy"></p>
+        <a class="btn btn-primary ci-step-button" id="ci-step-link" href="#roughday" data-nav="roughday">Open Rough Day support</a>
+        <details class="ci-disclosure" id="ci-response-more">
+          <summary>Read the full Porch Response</summary>
+          <p id="checkin-encouragement"></p>
+          <div id="checkin-response"></div>
+          <div id="checkin-reflection-echo"></div>
+          <p id="streak-note"></p>
+        </details>
+      </section>
       <nav class="fpr-result-nav" aria-label="After your Check-In">
         <button type="button" class="btn btn-outline" data-back-to-top>Back to top</button>
         <a class="btn btn-outline" href="#today" data-nav="today" data-scroll-target="today-start-title">Back to Today</a>
@@ -2054,7 +2030,9 @@
      Signed-in daily dashboard. Aggregates existing private data only
      (no storage of its own). Built by the Today script (textContent only). -->
 <section class="page" id="page-today">
-<section class="block bg-cream tight"><div class="wrap"><h2 id="today-start-title" tabindex="-1">Start with today</h2><nav class="area-links" aria-label="Start with today"><button class="btn btn-outline" type="button" data-nav="checkin">Daily Check-In</button><button class="btn btn-outline" type="button" data-nav="daily">Daily Porch</button><button class="btn btn-outline" type="button" data-nav="myrecovery">Save a recovery log</button></nav></div></section>  <section class="block bg-charcoal tight">
+<section class="block bg-cream tight"><div class="wrap"><h2 id="today-start-title" tabindex="-1">Start with today</h2><nav class="area-links" aria-label="Start with today"><button class="btn btn-outline" type="button" data-nav="checkin">Daily Check-In</button><button class="btn btn-outline" type="button" data-nav="myrecovery">Save a recovery log</button></nav>
+<section class="td-card" id="td-porch" aria-labelledby="td-porch-title"><h2 id="td-porch-title">Daily Porch</h2><div class="td-body"></div></section>
+</div></section>  <section class="block bg-charcoal tight">
     <div class="wrap td-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;" id="td-greeting">Today</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;" id="td-date">Today</h1>
@@ -2078,7 +2056,6 @@
         <div class="status-msg status-error" id="td-load-error" role="alert"><span id="td-load-error-text"></span> <button type="button" class="mr-link" id="td-retry">Try again</button></div>
         <div class="td-grid">
           <section class="td-card td-milestone" id="td-milestone" aria-labelledby="td-milestone-title" hidden><h2 id="td-milestone-title">Milestone today</h2><div class="td-body"></div></section>
-          <section class="td-card" id="td-porch" aria-labelledby="td-porch-title"><h2 id="td-porch-title">Daily Porch</h2><div class="td-body"></div></section>
           <section class="td-card" id="td-recovery" aria-labelledby="td-recovery-title"><h2 id="td-recovery-title">My Recovery</h2><div class="td-body"></div></section>
           <section class="td-card" id="td-goal" aria-labelledby="td-goal-title"><h2 id="td-goal-title">My Goal</h2><div class="td-body"></div></section>
           <section class="td-card" id="td-support" aria-labelledby="td-support-title"><h2 id="td-support-title">Support Today</h2><div class="td-body"></div></section>
@@ -3196,8 +3173,13 @@
 <section class="page" id="page-roughday">
   <section class="block bg-charcoal tight">
     <div class="wrap">
-      <h1 style="font-size:1.9rem; color:#fff;">Okay. Today sucks.<br>Let's get through the next few minutes first.</h1>
-      <p style="color:var(--gray); margin-top:12px; max-width:56ch;">You don't need to fix everything right now. Just the next hour.</p>
+      <h1 id="roughday-quick-support" tabindex="-1" style="font-size:1.9rem; color:#fff;">Let’s get through the next few minutes.</h1>
+      <p style="color:var(--gray); margin-top:12px; max-width:56ch;">Pick what feels doable. You don’t need to sign in or pay.</p>
+      <nav class="roughday-quick-links" aria-label="Rough Day support shortcuts">
+        <a class="btn btn-amber" href="#roughday" data-nav="roughday" data-scroll-target="roughday-reach-out">Reach out to someone</a>
+        <a class="btn btn-outline-light" href="#roughday" data-nav="roughday" data-scroll-target="roughday-grounding">Try grounding</a>
+        <a class="btn btn-outline-light" href="#roughday" data-nav="roughday" data-scroll-target="roughday-crisis-options">Crisis and emergency options</a>
+      </nav>
     </div>
   </section>
 
@@ -3214,7 +3196,7 @@
       </div>
 
       <div class="form-card">
-        <h3>Get grounded</h3>
+        <h3 id="roughday-grounding" tabindex="-1">Get grounded</h3>
         <p style="margin-top:6px; color:var(--charcoal-soft);">Name, out loud or in your head:</p>
         <ul style="margin-top:12px; display:flex; flex-direction:column; gap:8px; color:var(--charcoal-soft);">
           <li>• 5 things you can see</li>
@@ -3237,9 +3219,9 @@
       </div>
 
       <div class="form-card" style="background:var(--charcoal); border-color:var(--charcoal);">
-        <h3 style="color:#fff;">Reach out</h3>
+        <h3 id="roughday-reach-title" tabindex="-1" style="color:#fff;">Reach out</h3>
         <p style="margin-top:6px; color:var(--gray);">You don't have to do this part alone.</p>
-        <div id="roughday-reach-out" style="margin-top:14px;"></div>
+        <div id="roughday-reach-out" tabindex="-1" style="margin-top:14px;"></div>
         <div style="margin-top:10px;">
           <button class="btn btn-outline-light btn-block" data-nav="porch">Go sit on the Porch</button>
         </div>
@@ -3249,7 +3231,7 @@
         </div>
       </div>
 
-      <div class="crisis-box light">
+      <div class="crisis-box light" id="roughday-crisis-options" tabindex="-1" style="scroll-margin-top:110px;">
         <p><strong>In an emergency, call <a class="crisis-num" href="tel:911"><strong>911</strong></a>.</strong> If you're in immediate danger, having a medical emergency, or at risk of harming yourself or someone else, call 911 or go to the nearest emergency room — emergency responders can get help to you fastest.</p>
         <p>If you need to talk to someone right now, call or text <a class="crisis-num" href="tel:988"><strong>988</strong></a> (Suicide &amp; Crisis Lifeline) — free, confidential, and available 24/7 in the U.S.</p>
         <p>This page offers peer support, not emergency or clinical care.</p>
@@ -3987,6 +3969,7 @@
           <li><a href="#" data-nav="books">Books</a></li>
           <li><a href="#" data-nav="shop">Porch Shop</a></li>
           <li><a href="#shop" data-nav="shop" data-scroll-target="support-fpr">Support FPR</a></li>
+          <li><a href="#supporter" data-nav="supporter">Porch Supporter membership</a></li>
           <li><a href="#" data-nav="music">Music</a></li>
           <li><a href="#" data-nav="stories">Porch Stories</a></li>
         </ul>
@@ -9835,6 +9818,25 @@ window.addEventListener('hashchange', () => {
     };
     const kind = craving >= 7 || mood === 'Rough day' || mood === 'Struggling'
       ? 'hard' : ((mood === 'Great' || mood === 'Good') && craving <= 3 ? 'positive' : 'mixed');
+    // Simple action guidance only. Do not send messages, save text, or infer a diagnosis.
+    let step = { label:'Read today’s Daily Porch', route:'daily', note:'A steady day is worth noticing. Take a minute for today’s reflection.' };
+    if (craving >= 9) {
+      step = { label:'Open Rough Day support', route:'roughday', note:'You don’t have to handle this alone. Open the support tools and get someone you trust involved.' };
+    } else if (needs.includes('A meeting or community') || commitments.includes('Attend a meeting')) {
+      step = { label:'Find a meeting', route:'meetings', note:'Look for an online or local meeting you can join today.' };
+    } else if (kind === 'hard' || needs.includes('Someone to listen') || commitments.includes('Call someone') || commitments.includes('Ask for help')) {
+      step = { label:'Reach out to someone', route:'roughday', target:'roughday-reach-title', note:'Think of one person you trust. A simple “Could you talk for a minute?” is enough to start.' };
+    } else if (kind === 'mixed') {
+      step = { label:'Take a quiet minute', route:'roughday', target:'roughday-grounding', note:'Pause and notice what’s around you. You don’t have to sort everything out right now.' };
+    }
+    const stepLink = document.getElementById('ci-step-link');
+    document.getElementById('ci-step-copy').textContent = step.note;
+    stepLink.textContent = step.label;
+    stepLink.href = '#' + step.route;
+    stepLink.dataset.nav = step.route;
+    if (step.target) stepLink.dataset.scrollTarget = step.target;
+    else delete stepLink.dataset.scrollTarget;
+    document.getElementById('ci-response-more').open = false;
     const now = new Date();
     const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
     document.getElementById('checkin-encouragement').textContent = messages[kind][dayIndex % messages[kind].length];
@@ -9954,7 +9956,9 @@ window.addEventListener('hashchange', () => {
     /* ---- honest/gratitude echo: session-only, never stored, DOM-safe rendering ---- */
     renderEcho(document.getElementById('checkin-reflection-echo'), honestText, gratefulText, needs.includes('Other') ? document.getElementById('ci-need-other').value.trim() : '', commitments.includes('Other') ? document.getElementById('ci-commit-other').value.trim() : '');
 
-    try { document.getElementById('checkin-result').scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'center'}); } catch(err){}
+    const resultTitle = document.getElementById('ci-result-title');
+    resultTitle.focus({preventScroll:true});
+    resultTitle.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'start'});
   });
 })();
 
@@ -10572,12 +10576,12 @@ const FPRBadge = (function(){
    When the popup appears: the person's most recent badge milestone was
    reached in the last 14 days, they haven't created a badge for it or said
    "Don't ask again", and they didn't tap "Maybe later" earlier today.
-   It never pops up on the Rough Day, Check-In, or Contact pages — it waits
+   It never pops up on Home, Rough Day, Check-In, or Contact — it waits
    until they're somewhere else in the app. */
 (function(){
   const M = FPRMilestones, P = FPRBadgePrefs, N = FPRNotify, B = FPRBadge;
   const ASK_WINDOW_DAYS = 14;
-  const QUIET_PAGES = ['roughday', 'checkin', 'contact'];
+  const QUIET_PAGES = ['home', 'roughday', 'checkin', 'contact'];
 
   const modal = document.getElementById('ms-modal');
   if(!modal) return;
@@ -17143,15 +17147,15 @@ const FPRBadge = (function(){
     $('td-signedin').hidden = !signedIn;
     if (homeCard) homeCard.hidden = !signedIn;
     renderMilestoneToday();
+    renderPorch();
     if (!signedIn || !loaded) {
-      ['td-porch', 'td-recovery', 'td-goal', 'td-support', 'td-toolbox', 'td-plan'].forEach(function(id){
-        if (id === 'td-porch' && signedIn) return renderPorch();
+      ['td-recovery', 'td-goal', 'td-support', 'td-toolbox', 'td-plan'].forEach(function(id){
         const b = body(id);
         if (signedIn) b.appendChild(el('p', null, 'Loading…'));
       });
       return;
     }
-    renderPorch(); renderRecovery(); renderGoal(); renderSupport(); renderToolbox(); renderPlan();
+    renderRecovery(); renderGoal(); renderSupport(); renderToolbox(); renderPlan();
   }
 
   // ---- Loading (one parallel batch) ----
@@ -17198,7 +17202,7 @@ const FPRBadge = (function(){
 
   function pageActive(){ return page.classList.contains('active'); }
   function refreshIfNeeded(){
-    if (!signedIn) return;
+    if (!signedIn) { renderPorch(); return; }
     if (!loaded || stale || loadedFor !== todayStr()) load();
     else renderAll();
   }
@@ -17225,7 +17229,7 @@ const FPRBadge = (function(){
   });
   // Coming back to the app after midnight (or later in the day): fresh header, and new data if the date changed.
   document.addEventListener('visibilitychange', function(){
-    if (document.visibilityState === 'visible' && pageActive()) { renderHeader(); if (signedIn && loadedFor !== todayStr()) load(); }
+    if (document.visibilityState === 'visible' && pageActive()) { renderHeader(); renderPorch(); if (signedIn && loadedFor !== todayStr()) load(); }
   });
   renderAll();
   if (client && client.auth && typeof client.auth.onAuthStateChange === 'function') {
