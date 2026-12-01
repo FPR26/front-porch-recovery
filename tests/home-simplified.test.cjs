@@ -11,6 +11,8 @@ test('the existing wordmark backgrounds the primary shortcuts before the counter
   assert.match(launch, /<h1 id="home-brand-title" class="sr-only">Front Porch Recovery<\/h1>/);
   assert.match(launch, /id="hero-logo-image"[^>]*alt="" aria-hidden="true"/);
   assert.match(html, /\.home-launch-art\{[^}]*position:absolute;z-index:-1/);
+  assert.doesNotMatch(html, /\.home-launch::after/);
+  assert.match(html, /\.home-launch-art\{[^}]*height:calc\(100% - 56px\)/);
   assert.match(html, /heroImg\.src = CONFIG\.brand\.heroImageUrl/);
   const links = [...launch.matchAll(/href="#([a-z]+)" data-nav="\1"/g)].map(x => x[1]);
   assert.deepEqual(links,['today','myrecovery','workbook','community','meetings','checkin']);
