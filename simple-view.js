@@ -13,13 +13,13 @@
  host.className='fpr-simple-host';
  // Fixed markup only. No user details, credentials or private plan data go here.
  host.innerHTML=`
-  <div class="fpr-simple-launch"><button type="button" data-porch-action="simple"><span aria-hidden="true">✦</span> Open Simple view</button><span>Three choices, no digging.</span></div>
+  <div class="fpr-simple-launch"><button type="button" data-porch-action="simple"><span aria-hidden="true">✦</span> Open Simple view</button><span>Three choices. No searching through menus.</span></div>
   <div class="fpr-simple-shell" hidden>
    <div class="fpr-simple-brand"><img src="icon-192.png" alt="" width="43" height="43"><div><strong>Front Porch Recovery</strong><span>One Honest Day at a Time</span></div></div>
    <section data-porch-screen="home" aria-labelledby="fpr-simple-title">
     <div class="fpr-simple-hero"><span class="fpr-simple-kicker">Simple view</span><h1 tabindex="-1" id="fpr-simple-title">What do you<br>need right now?</h1><p>Pick one thing. That’s enough.</p></div>
     <div class="fpr-simple-actions">
-     <button type="button" class="fpr-simple-choice fpr-simple-main" data-porch-action="support"><span class="fpr-simple-icon" aria-hidden="true">✦</span><span><strong>I need support now</strong><small>Find a person, a meeting, or a pause.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
+     <button type="button" class="fpr-simple-choice fpr-simple-main" data-porch-action="support"><span class="fpr-simple-icon" aria-hidden="true">✦</span><span><strong>I need support now</strong><small>Reach someone, find a meeting, or take a pause.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
      <button type="button" class="fpr-simple-choice" data-porch-action="checkin"><span class="fpr-simple-icon" aria-hidden="true">✓</span><span><strong>Check in</strong><small>Notice how you’re doing. No pressure.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
      <button type="button" class="fpr-simple-choice" data-porch-action="next"><span class="fpr-simple-icon" aria-hidden="true">→</span><span><strong>Find my next step</strong><small>Open my plan or start with one small step.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
     </div>
@@ -27,7 +27,7 @@
    </section>
    <section data-porch-screen="support" aria-labelledby="fpr-simple-support-title" hidden>
     <button type="button" class="fpr-simple-link fpr-simple-back" data-porch-action="home">‹ Back to Simple view</button>
-    <div class="fpr-simple-hero"><span class="fpr-simple-kicker">Support now</span><h1 tabindex="-1" id="fpr-simple-support-title">You don’t have to<br>do this alone.</h1><p>Choose what feels doable right now.</p></div>
+    <div class="fpr-simple-hero"><span class="fpr-simple-kicker">Support now</span><h1 tabindex="-1" id="fpr-simple-support-title">You don’t have to<br>do this alone.</h1><p>Choose what feels doable right now. No sign-in or payment needed.</p></div>
     <div class="fpr-simple-actions">
      <button type="button" class="fpr-simple-choice fpr-simple-main" data-porch-action="reach"><span class="fpr-simple-icon" aria-hidden="true">✦</span><span><strong>Reach out to someone</strong><small>Pick a trusted person to call or text.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
      <button type="button" class="fpr-simple-choice" data-porch-action="meetings"><span class="fpr-simple-icon" aria-hidden="true">≈</span><span><strong>Find a meeting</strong><small>See online and local options.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
@@ -104,7 +104,8 @@
   ['ground', [...(rough?.querySelectorAll('.form-card') || [])].find(n=>n.querySelector('h3')?.textContent.trim()==='Get grounded')],
   ['crisis', rough?.querySelector('.crisis-box')]
  ];
- for(const [name,node] of anchors){if(node){node.id='fpr-simple-'+name;node.tabIndex=-1;}}
+ const supportTargets={reach:'roughday-reach-out',ground:'roughday-grounding',crisis:'roughday-crisis-options'};
+ for(const [name,node] of anchors){if(node && !document.getElementById(supportTargets[name])){node.id=node.id || 'fpr-simple-'+name;supportTargets[name]=node.id;node.tabIndex=-1;}}
 
  function repaint(){
   const active=simple && onHome;
@@ -160,7 +161,7 @@
   if(action==='simple'){simple=true;savePref(true);repaint();screen('home');}
   else if(action==='full')toFull();
   else if(['support','home','next'].includes(action))screen(action);
-  else if(['reach','ground','crisis'].includes(action))go('roughday','fpr-simple-'+action);
+  else if(['reach','ground','crisis'].includes(action))go('roughday',supportTargets[action]);
   else if(action==='plan' && !plan.hidden)go('recoveryplan');
   else if(action==='checkin' || action==='meetings')go(action);
  });
