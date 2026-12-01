@@ -1,0 +1,32 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html','utf8');
+const home = html.slice(html.indexOf('id="page-home">'), html.indexOf('id="page-checkin">'));
+const launch = home.match(/<section class="home-launch"[\s\S]*?<\/section>/)[0];
+
+test('the existing wordmark backgrounds the primary shortcuts before the counter', () => {
+  assert.ok(home.indexOf('class="home-launch"') < home.indexOf('id="home-counter"'));
+  assert.equal((home.match(/id="hero-logo-image"/g) || []).length, 1);
+  assert.match(launch, /<h1 id="home-brand-title" class="sr-only">Front Porch Recovery<\/h1>/);
+  assert.match(launch, /id="hero-logo-image"[^>]*alt="" aria-hidden="true"/);
+  assert.match(html, /\.home-launch-art\{[^}]*position:absolute;z-index:-1/);
+  assert.match(html, /heroImg\.src = CONFIG\.brand\.heroImageUrl/);
+  const links = [...launch.matchAll(/href="#([a-z]+)" data-nav="\1"/g)].map(x => x[1]);
+  assert.deepEqual(links,['today','myrecovery','workbook','community','meetings','checkin']);
+  assert.doesNotMatch(home,/home-recovery-title|hero-progress|<!-- Final CTA -->/);
+});
+
+test('redundant entry points are trimmed without dropping tools', () => {
+  const list = html.match(/homeNav:\s*\[([\s\S]*?)\],/)[1];
+  assert.deepEqual([...list.matchAll(/page:'([^']+)'/g)].map(x => x[1]),['toolbox','porch']);
+  for (const route of ['daily','books','music','shop','about','supporter']) assert.ok(home.includes('data-nav="'+route+'"'),route);
+  assert.match(home,/id="home-milestone-date"/);
+  assert.match(home,/id="home-ms-days"/);
+  assert.match(home,/Your Recovery Counter information stays on your device/);
+  assert.match(html,/id="jr-workbook-title"[^>]*>Workbook reflections<\/h2><p>These are the answers you saved/);
+  assert.match(html,/id="supporter-workbook-title"[^>]*>Choose a reflection<\/h2>/);
+  const todayOut = html.slice(html.indexOf('id="td-signedout"'),html.indexOf('id="td-signedin"'));
+  assert.doesNotMatch(todayOut,/data-nav="(?:checkin|daily)"/);
+  assert.match(todayOut,/data-nav="roughday"/);
+});
