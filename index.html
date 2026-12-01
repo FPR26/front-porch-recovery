@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.12.01.email-code-fix">
-<meta name="fpr-app-build" content="2026102819">
+<meta name="fpr-app-version" content="2026.12.01.checkin-navigation">
+<meta name="fpr-app-build" content="2026102820">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -1311,7 +1311,7 @@
 <style>[data-founding-offer][hidden]{display:none!important}</style>
 <style>.area-links{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.recovery-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.menu-group-label{color:var(--amber);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin:20px 0 6px}.access-summary{padding:16px;border-left:4px solid var(--amber);background:var(--cream);color:var(--charcoal);font-weight:600;margin:16px 0}#workbook-continue{margin:8px 0 16px}#page-workbook h1{margin-top:20px}@media(max-width:640px){.recovery-hub{grid-template-columns:1fr}.area-links .btn{min-height:48px;white-space:normal}.desktop-nav{display:none}}</style>
 <style>.home-quick-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;background:var(--cream);justify-content:center}.home-quick-tabs button{border:1px solid var(--line);border-radius:24px;padding:10px 16px;min-height:44px;background:#fff;color:var(--charcoal);font:inherit;font-weight:600;cursor:pointer}.home-quick-tabs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}.home-quick-tabs button:hover{background:var(--sage)}</style>
-<style>.storage-notice{font-size:.9rem;line-height:1.6;margin:16px 0;padding:14px 16px;background:#f1f3ef;color:var(--charcoal);border-left:3px solid var(--sage-deep);border-radius:4px}.storage-notice strong{display:block}.storage-summary dt{font-weight:700;margin:16px 0 4px}.storage-summary dd{margin:0;line-height:1.65}.storage-notice .mr-link{white-space:normal;text-decoration:underline}</style>
+<style>.fpr-result-nav,.fpr-page-end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px}.fpr-result-nav{display:none}#checkin-result.show + .fpr-result-nav{display:flex}.fpr-result-nav .btn,.fpr-page-end .btn{min-height:44px}#today-start-title{scroll-margin-top:110px}.storage-notice{font-size:.9rem;line-height:1.6;margin:16px 0;padding:14px 16px;background:#f1f3ef;color:var(--charcoal);border-left:3px solid var(--sage-deep);border-radius:4px}.storage-notice strong{display:block}.storage-summary dt{font-weight:700;margin:16px 0 4px}.storage-summary dd{margin:0;line-height:1.65}.storage-notice .mr-link{white-space:normal;text-decoration:underline}</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -1401,7 +1401,7 @@
       <p>Pull up a chair. Take a moment for yourself, or pick up where you left off.</p>
       <nav class="recovery-shortcuts" aria-label="Start here"><a class="recovery-shortcut" href="#today" data-nav="today"><strong>Today</strong><span>Check in, read Daily Porch, and choose one useful step.</span></a><a class="recovery-shortcut" href="#myrecovery" data-nav="myrecovery"><strong>My Recovery</strong><span>Your counter, logs, progress, milestones, Journal, and plan.</span></a><a class="recovery-shortcut" id="home-workbook-link" href="#workbook" data-nav="workbook"><strong>Pull Up a Chair Workbook</strong><span>Continue your reflections. Find all questions and saved answers here.</span></a><a class="recovery-shortcut" href="#community" data-nav="community"><strong>Community</strong><span>Talk, listen, and connect with other members.</span></a><a class="recovery-shortcut" href="#meetings" data-nav="meetings"><strong>Find Support</strong><span>Meetings, practical resources, and help for harder moments.</span></a></nav>
       <p style="margin-top:20px;"><strong>Where your information lives:</strong> When signed in, My Recovery logs, Journal entries, and saved wins stay in your account. Progress and <a href="#history" data-nav="history">Recovery History</a> help you find your saved activity.</p>
-      <p>Daily Check-In selections and your Recovery Counter stay in this browser on this device. Check-In reflection text is not saved. To keep a reflection, write and save it in your Journal.</p>
+      <p>Daily Check-In selections stay in this browser. To keep a reflection, write and save it in your Journal.</p>
     </div>
   </section>
 
@@ -1615,7 +1615,7 @@
   <section class="block bg-cream">
     <div class="wrap" style="max-width:640px;">
       <form class="form-card" id="checkin-form">
-<p class="storage-notice" data-storage="device"><strong>Saved on this device only.</strong> Your selections and recent Check-In history stay in this browser; they are not saved to your FPR account. Text in the “honest thing” and “grateful for” boxes is <strong>not saved</strong>. To keep writing, use and save it in your Journal.</p>
+<p class="storage-notice" data-storage="device"><strong>Saved on this device only.</strong> Your selections and recent Check-In history stay in this browser. Front Porch Recovery doesn’t receive them. Anything you type here isn’t saved.</p>
 
         <div class="field">
           <label>Mood</label>
@@ -1648,20 +1648,7 @@
           </div>
           <div id="ci-need-other-wrap" hidden>
             <label for="ci-need-other">What else do you need right now?</label>
-            <textarea id="ci-need-other" maxlength="2000" aria-describedby="ci-need-other-note"></textarea>
-            <p id="ci-need-other-note" class="support-fpr-helper">Optional. This text stays on this screen and is not saved.</p>
-          </div>
-        </div>
-
-        <div class="privacy-note" role="note" aria-labelledby="checkin-privacy-title">
-          <span class="privacy-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
-          <div>
-            <h3 id="checkin-privacy-title">Your Privacy Matters</h3>
-            <ul>
-              <li>Your check-ins and Recovery Counter data stay on your device and are not sent to Front Porch Recovery.</li>
-              <li>Reflection text is not saved.</li>
-              <li>No account is required for this Check-In or the device-only Recovery Counter. Account-based tools have separate saving notices.</li>
-            </ul>
+            <textarea id="ci-need-other" maxlength="2000"></textarea>
           </div>
         </div>
 
@@ -1690,8 +1677,7 @@
           </div>
           <div id="ci-commit-other-wrap" hidden>
             <label for="ci-commit-other">What else are you committing to?</label>
-            <textarea id="ci-commit-other" maxlength="2000" aria-describedby="ci-commit-other-note"></textarea>
-            <p id="ci-commit-other-note" class="support-fpr-helper">Optional. This text stays on this screen and is not saved.</p>
+            <textarea id="ci-commit-other" maxlength="2000"></textarea>
           </div>
         </div>
 
@@ -1708,6 +1694,10 @@
         <div id="checkin-response"></div>
         <div id="checkin-reflection-echo"></div>
       </div>
+      <nav class="fpr-result-nav" aria-label="After your Check-In">
+        <button type="button" class="btn btn-outline" data-back-to-top>Back to top</button>
+        <a class="btn btn-outline" href="#today" data-nav="today" data-scroll-target="today-start-title">Back to Today</a>
+      </nav>
 
       <div class="crisis-box">
         <p><strong>In an emergency, call <a class="crisis-num" href="tel:911"><strong>911</strong></a>.</strong> If you're in immediate danger, having a medical emergency, or at risk of harming yourself or someone else, call 911 or go to the nearest emergency room — emergency responders can get help to you fastest.</p>
@@ -1729,8 +1719,7 @@
     <div class="wrap rh-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">Over the long run</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">Recovery History</h1>
-      <p class="mr-private-pill" id="rh-private" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Private to your account</p>
-      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="rh-helper" hidden>Your Recovery History is not public and does not appear in Community.</p>
+      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="rh-helper" hidden>Your Recovery History is private to your account.</p>
     </div>
   </section>
 
@@ -1787,6 +1776,7 @@
       </div>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= JOURNAL (Phase 11J) =================
@@ -1794,13 +1784,12 @@
      entry loads only when opened; search runs in the database. Built by
      the Journal script (textContent only; line breaks via CSS). -->
 <section class="page" id="page-journal">
-<div class="wrap td-wrap jr-wrap"><p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p></div>
+<div class="wrap td-wrap jr-wrap"><p class="storage-notice" data-storage="account"><strong>Saved privately to your account.</strong> Saved entries are available on other devices and aren’t public. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
+</div>
   <section class="block bg-charcoal tight">
     <div class="wrap td-wrap jr-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">What do I need to get out of my head?</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">Journal</h1>
-      <p class="mr-private-pill" id="jr-private" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Private to your account</p>
-      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="jr-helper" hidden>Your journal entries are not public and do not appear in Community.</p>
     </div>
   </section>
 
@@ -1808,7 +1797,7 @@
     <div class="wrap td-wrap jr-wrap">
       <div class="form-card mr-card" id="jr-signedout">
         <h2>A private place to write</h2>
-        <p>Sign in to keep private journal entries with your account.</p>
+        <p>Sign in to start writing.</p>
         <button type="button" class="btn btn-primary" id="jr-signin">Sign in</button>
         <div class="td-links">
           <button type="button" class="btn btn-outline" data-nav="daily">Daily Porch</button>
@@ -1899,6 +1888,7 @@
       </div>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= WEEKLY REVIEW (Phase 11I) =================
@@ -1912,8 +1902,7 @@
       <p class="hero-eyebrow" style="color:#A7B8A8;">Monday to Sunday</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">Weekly Review</h1>
       <p style="color:var(--gray); margin-top:6px; font-weight:600;" id="wr-heading-range"></p>
-      <p class="mr-private-pill" id="wr-private" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Private to your account</p>
-      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="wr-helper" hidden>Your Weekly Review is not public and does not appear in Community.</p>
+      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="wr-helper" hidden>Your saved review is private to your account and available on other devices.</p>
     </div>
   </section>
 
@@ -1951,9 +1940,8 @@
           <button type="button" class="btn btn-outline" data-nav="recoveryplan">Adjust my recovery plan</button>
         </section>
         <form class="td-card wr-card" id="wr-form" novalidate aria-labelledby="wr-form-title">
-<p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
           <h2 id="wr-form-title">My reflection</h2>
-          <p class="pg-legend">Private. Write as much or as little as you like.</p>
+          <p class="pg-legend">Write as much or as little as you like.</p>
           <div class="wr-field">
             <label for="wr-well"><span class="wr-kicker">What went well?</span>What is one thing from this week I want to remember?</label>
             <textarea id="wr-well" maxlength="750" rows="3" aria-describedby="wr-well-count"></textarea>
@@ -1992,6 +1980,7 @@
       </div>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= MILESTONES & WINS (Phase 11H) =================
@@ -2004,8 +1993,7 @@
     <div class="wrap td-wrap mw-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">Milestones recognize time. Wins recognize life.</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">Milestones &amp; Wins</h1>
-      <p class="mr-private-pill" id="mw-private" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Private to your account</p>
-      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="mw-helper" hidden>Your wins and milestone timeline do not appear in Community.</p>
+      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="mw-helper" hidden>Your wins and timeline are private. Your profile recovery date uses the visibility you select.</p>
     </div>
   </section>
 
@@ -2052,7 +2040,6 @@
         <div class="ms-add-row" id="mw-add-row" hidden><button type="button" class="btn btn-primary" data-mw="add">Add a win</button></div>
 
         <form class="td-card mw-card" id="mw-win-form" novalidate hidden aria-labelledby="mw-win-title">
-<p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
           <h2 id="mw-win-title">Add a win</h2>
           <div class="field">
             <label for="mw-win-name">What happened?</label>
@@ -2087,6 +2074,7 @@
       </div>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= PROGRESS (Phase 11G) =================
@@ -2098,8 +2086,7 @@
     <div class="wrap td-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">Over time</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">Progress</h1>
-      <p class="mr-private-pill" id="pg-private" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Private to your account</p>
-      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="pg-helper" hidden>Your progress is not public and does not appear in Community.</p>
+      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="pg-helper" hidden>Your progress is private to your account.</p>
     </div>
   </section>
 
@@ -2144,18 +2131,18 @@
       </div>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= TODAY (Phase 11F) =================
      Signed-in daily dashboard. Aggregates existing private data only
      (no storage of its own). Built by the Today script (textContent only). -->
 <section class="page" id="page-today">
-<section class="block bg-cream tight"><div class="wrap"><h2>Start with today</h2><nav class="area-links" aria-label="Start with today"><button class="btn btn-outline" type="button" data-nav="checkin">Daily Check-In</button><button class="btn btn-outline" type="button" data-nav="daily">Daily Porch</button><button class="btn btn-outline" type="button" data-nav="myrecovery">Save a recovery log</button></nav></div></section>  <section class="block bg-charcoal tight">
+<section class="block bg-cream tight"><div class="wrap"><h2 id="today-start-title" tabindex="-1">Start with today</h2><nav class="area-links" aria-label="Start with today"><button class="btn btn-outline" type="button" data-nav="checkin">Daily Check-In</button><button class="btn btn-outline" type="button" data-nav="daily">Daily Porch</button><button class="btn btn-outline" type="button" data-nav="myrecovery">Save a recovery log</button></nav></div></section>  <section class="block bg-charcoal tight">
     <div class="wrap td-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;" id="td-greeting">Today</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;" id="td-date">Today</h1>
-      <p class="mr-private-pill" id="td-private" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Private to your account</p>
-      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="td-helper" hidden>Your Today dashboard is not public and does not appear in Community.</p>
+      <p style="color:var(--gray); margin-top:10px; max-width:58ch;" id="td-helper" hidden>Your Today dashboard is private to your account.</p>
     </div>
   </section>
 
@@ -2193,6 +2180,7 @@
       </div>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= MY RECOVERY (Phase 11A) =================
@@ -2204,14 +2192,12 @@
     <div class="wrap mr-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">Your private space</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">My Recovery</h1>
-      <p class="mr-private-pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Private to your account.</p>
-      <p style="color:var(--gray); margin-top:10px; max-width:58ch;">My Recovery entries are not public and do not appear in Community.</p>
     </div>
   </section>
 
   <section class="block bg-cream">
     <div class="wrap mr-wrap">
-      <p class="mr-distinction">My Recovery logs and goals are stored privately online with your account, so they follow you across devices. Check-In history and the Recovery Counter remain separate and stay in this browser; using My Recovery does not upload them. <button type="button" class="mr-link" data-nav="privacy">Privacy</button></p>
+      <p class="mr-distinction">My Recovery logs and goals are private to your account and available on your other devices. Check-In history and the Recovery Counter remain separate and stay in this browser; using My Recovery does not upload them. <button type="button" class="mr-link" data-nav="privacy">Privacy</button></p>
       <p class="mr-plan-link">For harder moments: <button type="button" class="mr-link" data-nav="recoveryplan">My Recovery Plan</button>. For this week’s support: <button type="button" class="mr-link" data-nav="meetings">Meetings &amp; Support</button>.</p>
 
       <div class="form-card mr-card" id="mr-signedout">
@@ -2231,7 +2217,6 @@
           </div>
           <p class="mr-state" id="mr-today-state" role="status" aria-live="polite">Nothing logged today yet.</p>
           <form id="mr-log-form" novalidate>
-<p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
             <fieldset class="mr-fieldset">
               <legend>Mood</legend>
               <div class="mr-mood" id="mr-mood"></div>
@@ -2250,7 +2235,7 @@
               <textarea id="mr-need" maxlength="300" rows="2"></textarea>
               <p class="mr-count" id="mr-need-count" aria-live="polite"></p>
             </div>
-            <p class="mr-muted">Press Save to keep this daily log privately in your account. Find saved logs here, in Progress, and in Recovery History. This is separate from Daily Check-In.</p>
+            <p class="mr-muted">Find saved logs here, in Progress, and in Recovery History. This is separate from Daily Check-In.</p>
             <p class="field-error" id="mr-log-error" role="alert"></p>
             <div class="mr-actions">
               <button type="submit" class="btn btn-primary" id="mr-save">Save today</button>
@@ -2302,6 +2287,7 @@
       </div>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= RESOURCES v2 =================
@@ -2371,8 +2357,7 @@
     <div class="wrap mr-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">For when things get hard</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">My Recovery Plan</h1>
-      <p class="mr-private-pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Private to your account</p>
-      <p style="color:var(--gray); margin-top:10px; max-width:58ch;">Your Recovery Plan is not public and does not appear in Community.</p>
+      <p style="color:var(--gray); margin-top:10px; max-width:58ch;">When saved, your Recovery Plan is private to your account and available on your other devices.</p>
     </div>
   </section>
 
@@ -2427,7 +2412,6 @@
         </div>
 
         <form class="form-card mr-card" id="rp-form" novalidate hidden aria-labelledby="rp-form-title">
-<p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
           <h2 id="rp-form-title">Edit my plan</h2>
           <p class="mr-muted">Everything is optional. Fill in what’s useful and leave the rest blank.</p>
 
@@ -2476,6 +2460,7 @@
       <p class="mr-muted rp-disclaimer">This is your own plan. It isn’t medical care, therapy, or an emergency service. In an emergency, call <a class="crisis-num" href="tel:911">911</a>. For crisis support, call or text <a class="crisis-num" href="tel:988">988</a>.</p>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= MEETINGS & SUPPORT (Phase 11E) =================
@@ -2500,7 +2485,7 @@
       </div>
 
       <div id="ms-signedin" hidden>
-        <p class="ms-private"><span class="dp-private">Private to your account</span> Your meeting and support plan is not public and does not appear in Community.</p>
+        <p class="ms-private">Your saved meeting and support plan is private to your account and available on your other devices.</p>
         <div class="status-msg status-error" id="ms-load-error" role="alert"><span id="ms-load-error-text"></span> <button type="button" class="mr-link" id="ms-retry">Try again</button></div>
 
         <section class="form-card mr-card" id="ms-week" aria-labelledby="ms-week-title">
@@ -2520,7 +2505,6 @@
         </div>
 
         <form class="form-card mr-card" id="ms-form" novalidate hidden aria-labelledby="ms-form-title">
-<p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
           <h2 id="ms-form-title">Add support</h2>
           <div class="field">
             <label for="ms-f-type">Type <span class="mr-hint">(optional)</span></label>
@@ -2585,6 +2569,7 @@
       </section>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= THE PORCH ================= -->
@@ -2744,13 +2729,13 @@
         </div>
         <button type="button" class="btn btn-outline" id="supporter-workbook-signin" hidden>Sign in to try saving answers</button>
         <form id="supporter-workbook-form" hidden>
-<p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
+<p class="storage-notice" data-storage="account"><strong>Saved privately to your account.</strong> Saved entries are available on other devices and aren’t public. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
           <div id="supporter-answer-fields"></div>
           <label style="display:flex;gap:10px;align-items:center;margin-top:16px;"><input type="checkbox" id="supporter-workbook-complete"> Mark this reflection complete</label>
           <div class="supporter-actions"><button type="submit" class="btn btn-primary" id="supporter-workbook-save">Save reflection</button><button type="button" class="btn btn-outline" id="supporter-workbook-reload">Reload saved reflection</button><button type="button" class="btn btn-outline" id="supporter-workbook-clear">Clear saved reflection</button></div>
           <p id="supporter-save-state" role="status" aria-live="polite" data-state="empty">No saved answers for this reflection.</p>
           <div class="supporter-actions"><a class="btn btn-outline" id="workbook-journal-link" href="#journal" data-nav="journal" data-scroll-target="jr-workbook-title">View saved workbook reflections in Journal</a></div>
-          <p class="supporter-preview-note">Stored privately online with your account, through Supabase, only when you press Save reflection. The same saved reflection appears in Journal under Workbook reflections. Admins manage access but cannot read these answers through the app. You can read or clear your saved reflections after access ends.</p>
+          <p class="supporter-preview-note">The same saved reflection appears in Journal under Workbook reflections. Admins manage access but cannot read these answers through the app. You can read or clear your saved reflections after access ends.</p>
         </form>
       </section>
       <div class="supporter-actions"><button type="button" class="btn btn-outline" data-nav="journal">Write in your free Journal</button></div>
@@ -2759,7 +2744,8 @@
       <p class="supporter-preview-note">Like the workbook? See what Porch Supporter includes. Paid signup is not open yet. Your trial will not become a paid subscription.</p>
 
     </section>
-</div></section></section>
+</div></section>  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
+</section>
 <!-- ================= PORCH SUPPORTER PREVIEW ================= -->
 <section class="page" id="page-supporter">
   <section class="block bg-charcoal tight"><div class="wrap">
@@ -2888,7 +2874,7 @@
   </section>
 
   <section class="block bg-sage" id="tb-counter" tabindex="-1">
-<div class="wrap"><p class="storage-notice" data-storage="device"><strong>This Recovery Counter stays on this device.</strong> Its start date is saved in this browser. A recovery date you separately add to your account profile is stored online and uses the visibility you choose.</p></div>
+<div class="wrap"><p class="storage-notice" data-storage="device"><strong>This Recovery Counter stays on this device.</strong> Its start date stays in this browser and is not sent to Front Porch Recovery. A recovery date you separately add to your account profile is stored online and uses the visibility you choose.</p></div>
     <div class="wrap grid grid-2" style="align-items:center;">
       <div class="milestone-box">
         <h2 style="font-size:1.5rem;">Your recovery counter</h2>
@@ -2898,7 +2884,6 @@
           <input type="date" id="milestone-date" aria-describedby="milestone-error">
           <p class="field-error" id="milestone-error" role="alert"></p>
         </div>
-        <p class="privacy-note-short" role="note"><span class="privacy-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span><span><strong>Private by design:</strong> Your Recovery Counter information stays on your device and is not sent to Front Porch Recovery.</span></p>
       </div>
       <div class="milestone-nums" id="milestone-nums">
         <div class="milestone-num"><div class="n" id="ms-days">–</div><div class="l">Total Days</div></div>
@@ -2909,6 +2894,7 @@
     </div>
     <div class="wrap"><div class="milestone-panel" id="ms-milestones" aria-live="polite"></div></div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= TOOLBOX RESOURCE DETAIL ================= -->
@@ -2945,9 +2931,9 @@
            Private parts below are filled by the Daily Porch private script. -->
       <article class="form-card" id="daily-entry" aria-live="polite"></article>
 
+      <p class="storage-notice" data-storage="account"><strong>Your reflections are private.</strong> Morning and evening reflections are saved to your account only when you press Save. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
       <section class="form-card dp-card" id="dp-morning" aria-labelledby="dp-morning-title">
-<p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
-        <div class="dp-card-head"><h2 id="dp-morning-title">Morning Reflection</h2><span class="dp-private">Private to you</span></div>
+        <div class="dp-card-head"><h2 id="dp-morning-title">Morning Reflection</h2></div>
         <div class="dp-write" data-part="morning">
           <label for="dp-morning-text">What do I want to carry into today?</label>
           <textarea id="dp-morning-text" maxlength="500" rows="3"></textarea>
@@ -2955,17 +2941,15 @@
           <p class="field-error" id="dp-morning-error" role="alert"></p>
           <button type="button" class="btn btn-primary" id="dp-morning-save">Save morning reflection</button>
         </div>
-        <p class="mr-muted dp-privacy-line">Saved privately to your account.</p>
         <div class="dp-signin" hidden>
-          <p>Sign in to write a private morning reflection. It’s saved privately to your account, so you can read it on any device.</p>
+          <p>Sign in to write a morning reflection.</p>
           <button type="button" class="btn btn-outline dp-signin-btn">Sign in</button>
         </div>
         <p class="mr-empty dp-readonly" hidden></p>
       </section>
 
       <section class="form-card dp-card" id="dp-evening" aria-labelledby="dp-evening-title">
-<p class="storage-notice" data-storage="account"><strong>Saved privately online with your account.</strong> When you press Save, this information is stored by FPR’s database provider, Supabase, so you can return to it on another device. It is not public in Community. <button type="button" class="mr-link" data-nav="privacy" data-scroll-target="privacy-storage-title">How saving works</button></p>
-        <div class="dp-card-head"><h2 id="dp-evening-title">Evening Reflection</h2><span class="dp-private">Private to you</span></div>
+        <div class="dp-card-head"><h2 id="dp-evening-title">Evening Reflection</h2></div>
         <div id="dp-evening-porch"></div>
         <div class="dp-write" data-part="evening">
           <label for="dp-evening-text">What did today teach me?</label>
@@ -2974,9 +2958,8 @@
           <p class="field-error" id="dp-evening-error" role="alert"></p>
           <button type="button" class="btn btn-primary" id="dp-evening-save">Save evening reflection</button>
         </div>
-        <p class="mr-muted dp-privacy-line">Saved privately to your account.</p>
         <div class="dp-signin" hidden>
-          <p>Sign in to write a private evening reflection. It’s saved privately to your account.</p>
+          <p>Sign in to write an evening reflection.</p>
           <button type="button" class="btn btn-outline dp-signin-btn">Sign in</button>
         </div>
         <p class="mr-empty dp-readonly" hidden></p>
@@ -3016,6 +2999,7 @@
       </section>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= MUSIC ================= -->
@@ -3200,9 +3184,10 @@
         <button type="button" class="btn btn-outline" id="community-growth-preview-btn" style="margin-top:12px;">Preview celebration card</button>
       </details>
 
+      <p class="storage-notice" data-storage="public"><strong>Public Community content.</strong> Posting shares this text with other people; it is not a private recovery note. Do not include information you want to keep private. Your email address is not displayed with posts.</p>
       <!-- Signed-in: post form (hidden until a session is confirmed). -->
       <form class="form-card" id="community-post-form" style="display:none;" novalidate>
-<p class="storage-notice" data-storage="public"><strong>Public Community content.</strong> Posting shares this text with other people; it is not a private recovery note. Do not include information you want to keep private. Your email address is not displayed with posts.</p>
+
         <div class="field">
           <label for="community-post-body">Share something with the porch</label>
           <textarea id="community-post-body" name="body" maxlength="2000" required style="min-height:120px;" placeholder="What's on your mind today?"></textarea>
@@ -3215,7 +3200,7 @@
 
       <!-- Edit form for a member's own post, shown only when Edit is clicked. -->
       <form class="form-card" id="community-edit-form" style="display:none; margin-top:16px;" novalidate>
-<p class="storage-notice" data-storage="public"><strong>Public Community content.</strong> Posting shares this text with other people; it is not a private recovery note. Do not include information you want to keep private. Your email address is not displayed with posts.</p>
+
         <div class="field">
           <label for="community-edit-body">Edit your post</label>
           <textarea id="community-edit-body" name="body" maxlength="2000" required style="min-height:120px;"></textarea>
@@ -3263,6 +3248,7 @@
       <div id="community-feed" style="display:flex; flex-direction:column; gap:16px;"></div>
     </div>
   </section>
+  <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
 <!-- ================= ABOUT ================= -->
@@ -9674,6 +9660,15 @@ function goTo(pageId, opts){
   try { document.dispatchEvent(new CustomEvent('fpr:pagechange', { detail: { page: pageId } })); } catch(err){}
 }
 document.body.addEventListener('click', (e) => {
+  if (e.target.closest('[data-back-to-top]')) {
+    const heading = document.querySelector('.page.active h1');
+    if (heading) {
+      if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+    window.scrollTo({top:0, behavior:reduceMotion() ? 'auto' : 'smooth'});
+    return;
+  }
   const navBtn = e.target.closest('[data-nav]');
   if(navBtn){ e.preventDefault(); goTo(navBtn.dataset.nav, { scrollTarget: navBtn.dataset.scrollTarget }); return; }
 });
@@ -9852,10 +9847,6 @@ window.addEventListener('hashchange', () => {
       const answer = document.createElement('p'); answer.textContent = value;
       wrap.appendChild(label); wrap.appendChild(answer);
     });
-    const note = document.createElement('p');
-    note.style.marginTop = '10px'; note.style.fontSize = '.78rem'; note.style.opacity = '.65';
-    note.textContent = "This stays on this screen only — it isn't saved or sent anywhere.";
-    wrap.appendChild(note);
     container.appendChild(wrap);
   }
 
@@ -15923,13 +15914,12 @@ const FPRBadge = (function(){
   function renderPart(part){
     const card = $('dp-' + part);
     const write = card.querySelector('.dp-write'), signin = card.querySelector('.dp-signin');
-    const readonly = card.querySelector('.dp-readonly'), privacy = card.querySelector('.dp-privacy-line');
+    const readonly = card.querySelector('.dp-readonly');
     const ta = $('dp-' + part + '-text'), status = $('dp-' + part + '-status'), btn = $('dp-' + part + '-save');
     const label = card.querySelector('label');
     signin.hidden = signedIn;
     const canWrite = signedIn && editableDate(view.date);
     write.hidden = !canWrite;
-    privacy.hidden = !canWrite;
     readonly.hidden = !(signedIn && !canWrite);
     if (signedIn && !canWrite) readonly.textContent = 'Private reflections are for today and the past 7 days. Pick a day under Recent Daily Porch to look back.';
     if (!canWrite) return;
@@ -17132,7 +17122,6 @@ const FPRBadge = (function(){
     const part = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
     const name = signedIn && d.name && d.name !== 'New member' ? d.name : '';
     $('td-greeting').textContent = signedIn ? part + (name ? ', ' + name + '.' : '.') : 'Today';
-    $('td-private').hidden = !signedIn;
     $('td-helper').hidden = !signedIn;
     const wl = $('td-weekly-link');
     if (wl) wl.classList.toggle('td-strong', now.getDay() === 0); // a little more visible on Sundays; no prompts
@@ -17556,7 +17545,6 @@ const FPRBadge = (function(){
   function render(){
     $('pg-signedout').hidden = signedIn;
     $('pg-signedin').hidden = !signedIn;
-    $('pg-private').hidden = !signedIn;
     $('pg-helper').hidden = !signedIn;
     page.querySelectorAll('.pg-range-btn').forEach(function(btn){ btn.setAttribute('aria-pressed', String(Number(btn.dataset.range) === range)); });
     $('pg-loading').hidden = !signedIn || loaded || $('pg-load-error').classList.contains('show');
@@ -17805,7 +17793,6 @@ const FPRBadge = (function(){
   function render(){
     $('mw-signedout').hidden = signedIn;
     $('mw-signedin').hidden = !signedIn;
-    $('mw-private').hidden = !signedIn;
     $('mw-helper').hidden = !signedIn;
     $('mw-loading').hidden = !signedIn || loaded || $('mw-load-error').classList.contains('show');
     $('mw-add-row').hidden = !(signedIn && loaded) || !$('mw-win-form').hidden;
@@ -18135,7 +18122,6 @@ const FPRBadge = (function(){
   function render(){
     $('wr-signedout').hidden = signedIn;
     $('wr-signedin').hidden = !signedIn;
-    $('wr-private').hidden = !signedIn;
     $('wr-helper').hidden = !signedIn;
     const mon = weekMonday(offset);
     $('wr-heading-range').textContent = rangeLabel(mon, false);
@@ -18595,8 +18581,6 @@ const FPRBadge = (function(){
   function render(){
     $('jr-signedout').hidden = signedIn;
     $('jr-signedin').hidden = !signedIn;
-    $('jr-private').hidden = !signedIn;
-    $('jr-helper').hidden = !signedIn;
   }
   function pageActive(){ return page.classList.contains('active'); }
   function reset(){
@@ -18962,7 +18946,6 @@ const FPRBadge = (function(){
   function render(){
     $('rh-signedout').hidden = signedIn;
     $('rh-signedin').hidden = !signedIn;
-    $('rh-private').hidden = !signedIn;
     $('rh-helper').hidden = !signedIn;
     $('rh-year').textContent = String(year);
     const cy = new Date().getFullYear();
