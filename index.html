@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.11.27.newsletter-signup">
-<meta name="fpr-app-build" content="2026102817">
+<meta name="fpr-app-version" content="2026.12.01.email-code">
+<meta name="fpr-app-build" content="2026102818">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -3875,8 +3875,8 @@
 
 <!-- ================= ACCOUNT (Phase 1: optional sign-in) =================
      Fully optional. Visiting, checking in, and using the Recovery Counter
-     never require an account. No password: a one-time email link
-     (Supabase magic link) is the only sign-in method. Signing in does not
+     never require an account. No password: sign in with a one-time email
+     code or link. Signing in does not
      upload or sync Recovery Counter or Daily Check-In data — those stay
      on this device exactly as before. -->
 <!-- Phase 7C: read-only member profile panel, opened from a Community
@@ -3930,7 +3930,7 @@
     <div data-account-view="signed-out">
       <h2 id="account-modal-title" class="ms-modal-title">Sign in to Front Porch Recovery</h2>
       <p class="ms-modal-text">Browse public content and use Check In and the Recovery Counter without an account. A free account lets you save private recovery logs, Journal entries, plans, and wins across devices, and join in Community. No paid membership is required for those tools. Your Recovery Counter and Daily Check-In stay on this device; signing in does not sync them.</p>
-      <p class="ms-modal-text">No password: enter your email and we'll send a one-time sign-in link. The display name below (optional — leave it blank to use "New member") is only saved the first time you sign in; after that you can change it in your profile.</p>
+      <p class="ms-modal-text">No password. We’ll email you a one-time code. Enter it here on the device you want to stay signed in on. Your optional display name is only saved when you first join; you can change it later in your profile.</p>
 
       <form id="account-signin-form" novalidate>
         <div class="field" style="text-align:left; margin-top:16px;">
@@ -3943,14 +3943,24 @@
           <input type="email" id="account-email" autocomplete="email" required aria-describedby="account-email-error">
           <p class="field-error" id="account-email-error" role="alert"></p>
         </div>
-        <button type="submit" class="btn btn-primary btn-block" id="account-signin-submit">Send sign-in link</button>
+        <button type="submit" class="btn btn-primary btn-block" id="account-signin-submit">Send sign-in email</button>
+      </form>
+      <form id="account-code-form" novalidate hidden>
+        <p class="ms-modal-text">Check your email at <strong id="account-code-address"></strong>. Enter the six-digit code here to sign in. If you received only a link, you can use it to sign in in your browser.</p>
+        <div class="field" style="text-align:left;">
+          <label for="account-code">Six-digit sign-in code</label>
+          <input type="text" id="account-code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="account-status" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="account-code-submit">Verify and sign in</button>
+        <button type="button" class="btn btn-secondary btn-block" id="account-code-resend">Resend email</button>
+        <button type="button" class="btn btn-secondary btn-block" id="account-code-back">Use a different email</button>
       </form>
       <p class="status-msg" id="account-status" role="status" aria-live="polite"></p>
       <p class="account-inactive-notice" id="account-inactive-notice" hidden>Account sign-in is not connected right now. Public resources, Check In, and the Recovery Counter are still available without an account.</p>
     </div>
 
     <div data-account-view="signed-in" hidden>
-      <h2 class="ms-modal-title">You're signed in</h2>
+      <h2 class="ms-modal-title" tabindex="-1">You're signed in</h2>
       <p class="ms-modal-text">Signed in as <span id="account-email-display"></span>.</p>
       <p class="ms-modal-text">Your email, profile, and supporter-access records are stored online with FPR’s account provider, Supabase. Recovery logs, Journal entries, plans, reviews, wins, and workbook answers also save privately online when you use their Save controls. They are not just stored on this device. Your Recovery Counter and Daily Check-In history stay in this browser. Check-In reflection text is not saved.</p>
 
@@ -11465,6 +11475,39 @@ const FPRBadge = (function(){
   const inactiveNotice = document.getElementById('account-inactive-notice');
   const submitBtn = document.getElementById('account-signin-submit');
   const emailDisplay = document.getElementById('account-email-display');
+  const codeForm = document.getElementById('account-code-form');
+  const codeAddress = document.getElementById('account-code-address');
+  const codeInput = document.getElementById('account-code');
+  const codeSubmit = document.getElementById('account-code-submit');
+  const codeResend = document.getElementById('account-code-resend');
+  const codeBack = document.getElementById('account-code-back');
+
+  // Keep this pending email and code only in the current page. The shared
+  // Supabase client persists and refreshes the verified session as before.
+  let pendingSignIn = null;
+  let signInBusy = false;
+  let lastCodeRequestedAt = null;
+  function setSignInBusy(busy) {
+    signInBusy = busy;
+    [submitBtn, codeSubmit, codeResend, codeBack].forEach(button => button.disabled = busy);
+    form.setAttribute('aria-busy', String(busy && !form.hidden));
+    codeForm.setAttribute('aria-busy', String(busy && !codeForm.hidden));
+  }
+  function showSignInStep(focus) {
+    const awaitingCode = !!pendingSignIn;
+    form.hidden = awaitingCode;
+    codeForm.hidden = !awaitingCode;
+    codeAddress.textContent = awaitingCode ? pendingSignIn.email : '';
+    if (focus && !modal.hidden && !signedOutView.hidden) {
+      (awaitingCode ? codeInput : emailInput).focus();
+    }
+  }
+  function resetCodeStep() {
+    pendingSignIn = null;
+    codeForm.reset();
+    codeInput.removeAttribute('aria-invalid');
+    showSignInStep(false);
+  }
 
   function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
   function setStatus(kind, text){
@@ -11508,7 +11551,7 @@ const FPRBadge = (function(){
   function openModal(){
     modal.hidden = false;
     document.documentElement.classList.add('ms-modal-open');
-    if (client) emailInput.focus();
+    if (client) showSignInStep(true);
     if (profileUserId) loadProfile(); // Phase 7B: always show the current saved profile
     if (profileUserId) loadFollowing(); // Phase 8A
     if (profileUserId) { loadBlocked(); loadMuted(); }
@@ -11589,7 +11632,15 @@ const FPRBadge = (function(){
       // Defer database reads until the auth callback has released its session lock.
       if (signedIn) setTimeout(refreshAccountLabel, 0);
     }
-    if (signedIn) emailDisplay.textContent = session.user.email || '';
+    if (signedIn) {
+      emailDisplay.textContent = session.user.email || '';
+      if (pendingSignIn) {
+        resetCodeStep();
+        form.reset();
+        setStatus('', '');
+        if (!modal.hidden) signedInView.querySelector('h2').focus();
+      }
+    }
 
     // Phase 7B: reset the profile editor whenever the signed-in member
     // changes (sign-in, sign-out, different account) — but not on routine
@@ -12421,8 +12472,38 @@ const FPRBadge = (function(){
     client.auth.onAuthStateChange((_event, session) => renderSession(session));
     handleAuthCallback();
 
-    form.addEventListener('submit', async function(e){
+    async function sendSignInEmail(details) {
+      if (signInBusy) return;
+      setSignInBusy(true);
+      setStatus('info', 'Sending your sign-in email...');
+      try {
+        // Keep the established browser fallback and the first-time profile
+        // display-name metadata. The same email can contain code and link.
+        const callbackUrl = window.location.origin +
+          window.location.pathname.replace(/[^/]*$/, '') + 'auth-callback.html';
+        const options = { emailRedirectTo: callbackUrl };
+        if (details.displayName) options.data = { display_name: details.displayName };
+        const { error } = await client.auth.signInWithOtp({ email: details.email, options });
+        if (error) throw error;
+        // Another open view may have completed sign-in while we waited.
+        if (!signedOutView.hidden) {
+          pendingSignIn = details;
+          lastCodeRequestedAt = Date.now();
+          codeForm.reset();
+          codeInput.removeAttribute('aria-invalid');
+          showSignInStep(true);
+          setStatus('success', 'Email sent. Check your inbox or spam folder.');
+        }
+      } catch (_) {
+        setStatus('error', 'Could not send a sign-in email. Check your connection, then try again in a moment.');
+      } finally {
+        setSignInBusy(false);
+      }
+    }
+
+    form.addEventListener('submit', function(e){
       e.preventDefault();
+      if (signInBusy || pendingSignIn || signedOutView.hidden) return;
       emailErr.textContent = '';
       emailErr.classList.remove('show');
       emailInput.classList.remove('invalid');
@@ -12435,49 +12516,64 @@ const FPRBadge = (function(){
         emailErr.textContent = 'Please enter a valid email address.';
         emailErr.classList.add('show');
         emailInput.classList.add('invalid');
+        emailInput.focus();
         return;
       }
       if (displayName.length > 80) {
         displayNameErr.textContent = 'Display name must be 80 characters or fewer.';
         displayNameErr.classList.add('show');
         displayNameInput.classList.add('invalid');
+        displayNameInput.focus();
         return;
       }
-      submitBtn.disabled = true;
-      const originalLabel = submitBtn.textContent;
-      submitBtn.textContent = 'Sending...';
-      setStatus('info', 'Sending your sign-in link...');
+      sendSignInEmail({ email, displayName });
+    });
+
+    codeBack.addEventListener('click', function(){
+      if (signInBusy) return;
+      resetCodeStep();
+      setStatus('', '');
+      showSignInStep(true);
+    });
+    codeResend.addEventListener('click', function(){
+      if (!pendingSignIn || signInBusy) return;
+      if (lastCodeRequestedAt !== null && Date.now() - lastCodeRequestedAt < 60000) {
+        setStatus('info', 'Please wait a minute after your last request before resending.');
+        return;
+      }
+      sendSignInEmail(pendingSignIn);
+    });
+    codeInput.addEventListener('input', function(){
+      codeInput.removeAttribute('aria-invalid');
+    });
+    codeForm.addEventListener('submit', async function(e){
+      e.preventDefault();
+      if (!pendingSignIn || signInBusy || signedOutView.hidden) return;
+      const token = codeInput.value.replace(/[\s-]/g, '');
+      if (!/^\d{6}$/.test(token)) {
+        codeInput.setAttribute('aria-invalid', 'true');
+        setStatus('error', 'Enter the six-digit code from your email.');
+        codeInput.focus();
+        return;
+      }
+      const { email } = pendingSignIn;
+      setSignInBusy(true);
+      setStatus('info', 'Checking your code...');
       try {
-        // display_name only takes effect the moment this account is first
-        // created — it becomes raw_user_meta_data.display_name, which the
-        // on_auth_user_created trigger in schema.sql reads into profiles
-        // on insert only. It has no effect, and is not re-sent, on a
-        // returning user's sign-in link. Leaving it blank keeps the
-        // trigger's own "New member" default.
-        // Routed through the dedicated auth-callback.html page (same
-        // origin), which processes the sign-in link exactly once and then
-        // returns the user here already signed in. That page's URL must
-        // be added to Supabase's Auth → URL Configuration → Redirect URLs
-        // allow list for this to work (see the project README/notes).
-        const callbackUrl = window.location.origin +
-          window.location.pathname.replace(/[^/]*$/, '') + 'auth-callback.html';
-        const otpOptions = { emailRedirectTo: callbackUrl };
-        if (displayName) otpOptions.data = { display_name: displayName };
-        const { error } = await client.auth.signInWithOtp({
-          email,
-          options: otpOptions
-        });
-        if (error) {
-          setStatus('error', 'Could not send a sign-in link right now. Please try again in a moment.');
-        } else {
-          setStatus('success', 'Check your email for a sign-in link. You can close this window.');
-          form.reset();
+        const { data, error } = await client.auth.verifyOtp({ email, token, type: 'email' });
+        if (error || !data?.session) throw error || new Error('Missing session');
+        renderSession(data.session);
+      } catch (error) {
+        if (!signedOutView.hidden) {
+          const codeRejected = ['otp_expired', 'otp_disabled', 'validation_failed'].includes(error?.code);
+          setStatus('error', codeRejected
+            ? 'That code didn’t work. Check your latest email or request a new code.'
+            : 'Could not verify your code. Check your connection and try again.');
+          if (codeRejected) codeInput.setAttribute('aria-invalid', 'true');
+          showSignInStep(true);
         }
-      } catch(err){
-        setStatus('error', 'Could not send a sign-in link right now. Please try again in a moment.');
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
+        setSignInBusy(false);
       }
     });
 
