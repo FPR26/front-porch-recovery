@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.12.01.email-code">
-<meta name="fpr-app-build" content="2026102818">
+<meta name="fpr-app-version" content="2026.12.01.email-code-fix">
+<meta name="fpr-app-build" content="2026102819">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -3946,9 +3946,9 @@
         <button type="submit" class="btn btn-primary btn-block" id="account-signin-submit">Send sign-in email</button>
       </form>
       <form id="account-code-form" novalidate hidden>
-        <p class="ms-modal-text">Check your email at <strong id="account-code-address"></strong>. Enter the six-digit code here to sign in. If you received only a link, you can use it to sign in in your browser.</p>
+        <p class="ms-modal-text">Check your email at <strong id="account-code-address"></strong>. Enter the full code from the email here to sign in. If you received only a link, you can use it to sign in in your browser.</p>
         <div class="field" style="text-align:left;">
-          <label for="account-code">Six-digit sign-in code</label>
+          <label for="account-code">Sign-in code</label>
           <input type="text" id="account-code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="account-status" required>
         </div>
         <button type="submit" class="btn btn-primary btn-block" id="account-code-submit">Verify and sign in</button>
@@ -12550,9 +12550,11 @@ const FPRBadge = (function(){
       e.preventDefault();
       if (!pendingSignIn || signInBusy || signedOutView.hidden) return;
       const token = codeInput.value.replace(/[\s-]/g, '');
-      if (!/^\d{6}$/.test(token)) {
+      // Supabase projects can issue numeric email codes from 6 to 10 digits.
+      // Keep the full code; Supabase verifies it against this email address.
+      if (!/^[0-9]{6,10}$/.test(token)) {
         codeInput.setAttribute('aria-invalid', 'true');
-        setStatus('error', 'Enter the six-digit code from your email.');
+        setStatus('error', 'Enter the full sign-in code from your email.');
         codeInput.focus();
         return;
       }
