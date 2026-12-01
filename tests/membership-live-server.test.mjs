@@ -101,3 +101,16 @@ test('billing-address preparation leaves sandbox checkout settings unchanged',as
  assert.equal(f.sessions[0].billing_address_collection,undefined);
  assert.equal(f.sessions[0].customer_update,undefined);
 });
+
+test('only matched paid live price records the verified annual plan, and unpaid or monthly sync clears it',async()=>{
+ const f=fixture();await f.api(f.req({action:'checkout',plan:'yearly'}));
+ const s=paid(),price=s.items.data[0].price,line=s.latest_invoice.lines.data[0];
+ Object.assign(price,{id:'price_year',unit_amount:2500});price.recurring.interval='year';line.pricing.price_details.price='price_year';line.amount=2500;
+ f.subs.push(s);
+ await f.api(f.req({action:'sync'}));assert.equal(f.rows.get('A').verified_plan,'yearly');
+ s.latest_invoice.status='open';
+ await f.webhook(f.event({customer:'cus_A'}));assert.equal(f.rows.get('A').verified_plan,null);
+ s.latest_invoice.status='paid';
+ Object.assign(price,{id:'price_month',unit_amount:300});price.recurring.interval='month';line.pricing.price_details.price='price_month';line.amount=300;
+ await f.api(f.req({action:'sync',plan:'yearly'}));assert.equal(f.rows.get('A').verified_plan,'monthly');
+});

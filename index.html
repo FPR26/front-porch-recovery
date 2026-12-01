@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="fpr-app-version" content="2026.12.01.first-steps-and-small-wins">
-<meta name="fpr-app-build" content="2026102826">
+<meta name="fpr-app-build" content="2026102827">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -2789,6 +2789,12 @@
       <p>Includes the seven-reflection Pull Up a Chair workbook and six clean celebration-card designs.</p>
       <p>Optional recurring membership: $3 per month or $25 per year, billed in USD. Cancel future renewals in Stripe’s customer portal. Scheduled cancellation keeps paid access through its end date.</p>
       <p>Your existing recovery tools and Community stay free. No-charge workbook and collection access remains available through an admin.</p>
+      <p id="annual-guide-offer" hidden><strong>Annual membership includes a digital copy of the Early Sobriety Survival Guide.</strong></p>
+      <div id="annual-guide-supporter" hidden>
+        <p>Your copy of the <em>Early Sobriety Survival Guide</em> is ready to keep.</p>
+        <button type="button" class="btn btn-outline" data-annual-guide-download>Download your guide (PDF)</button>
+        <p data-annual-guide-status role="status" aria-live="polite"></p>
+      </div>
       <p id="supporter-live-status" role="status" aria-live="polite"></p>
       <div class="supporter-actions">
         <button type="button" class="btn btn-primary" data-live-action="checkout" data-live-plan="monthly" hidden>Subscribe — $3/month</button>
@@ -4004,6 +4010,10 @@
         <button type="button" class="btn btn-outline btn-block" id="account-workbook-open">Open Pull Up a Chair Workbook</button>
         <button type="button" class="btn btn-outline btn-block" id="account-collection-open" style="margin-top:10px;">Open my card collection</button>
         <button type="button" class="btn btn-outline btn-block" id="account-paid-membership-open" style="margin-top:10px;" hidden>Manage my paid membership</button>
+        <div id="annual-guide-account" style="margin-top:10px;" hidden>
+          <button type="button" class="btn btn-outline btn-block" data-annual-guide-download>Download my Early Sobriety Survival Guide (PDF)</button>
+          <p data-annual-guide-status role="status" aria-live="polite"></p>
+        </div>
       </section>
 
       <!-- Phase 7B: the signed-in member's own profile. Loaded and saved
@@ -19564,8 +19574,40 @@ function drawCommunityCelebration(ctx, logo, count, isPreview){
  const status=document.getElementById('supporter-live-status'),signin=document.getElementById('supporter-live-signin'),account=document.getElementById('account-paid-membership-open');
  const buttons=[...panel.querySelectorAll('[data-live-action]')];
  let revision=0,identity=null,busy=false;
+ const guideOffer=document.getElementById('annual-guide-offer');
+ const guideBoxes=[document.getElementById('annual-guide-supporter'),document.getElementById('annual-guide-account')];
+ const guideButtons=[...document.querySelectorAll('[data-annual-guide-download]')];
+ const guideStatuses=[...document.querySelectorAll('[data-annual-guide-status]')];
+ let guideAllowed=false, guideBusy=false;
+ function setGuide(offer,allowed){
+  guideAllowed=allowed;guideBusy=false;guideOffer.hidden=!offer;
+  guideBoxes.forEach(box=>box.hidden=!allowed);
+  guideButtons.forEach(button=>button.disabled=false);
+  guideStatuses.forEach(el=>el.textContent='');
+ }
+ guideButtons.forEach(button=>button.addEventListener('click',async()=>{
+  if(!identity || !guideAllowed || guideBusy)return;
+  const seq=revision;guideBusy=true;
+  guideButtons.forEach(el=>el.disabled=true);
+  guideStatuses.forEach(el=>el.textContent='Preparing your PDF…');
+  try{
+   const result=await client.functions.invoke('annual-survival-guide',{body:{}});
+   if(seq!==revision)return;
+   if(result.error || !(result.data instanceof Blob) || !result.data.size)throw Error('Download unavailable');
+   const url=URL.createObjectURL(new Blob([result.data],{type:'application/pdf'}));
+   const link=document.createElement('a');link.href=url;link.download='Early-Sobriety-Survival-Guide.pdf';
+   document.body.append(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   guideStatuses.forEach(el=>el.textContent='Download started.');
+  }catch(_){
+   if(seq===revision)guideStatuses.forEach(el=>el.textContent='Could not download your guide. Try again or reopen Porch Supporter to refresh your access.');
+  }finally{
+   if(seq===revision){guideBusy=false;guideButtons.forEach(el=>el.disabled=false);}
+  }
+ }));
  function disable(value){buttons.forEach(button=>button.disabled=value);}
  function closed(keepPanel=false){
+  setGuide(false,false);
   panel.hidden=!keepPanel;account.hidden=true;buttons.forEach(button=>button.hidden=true);signin.hidden=true;
   document.getElementById('supporter-payment-state').textContent='Membership preview · payments are not open';
   document.getElementById('supporter-price-label').textContent='Planned membership: $3/month or $25/year.';
@@ -19598,6 +19640,10 @@ function drawCommunityCelebration(ctx, logo, count, isPreview){
    const existing=member && !['none','canceled','incomplete_expired'].includes(member.status);
    buttons.forEach(button=>{button.hidden=button.dataset.liveAction==='checkout'?(!open || !!existing):!member?.has_customer;});
    account.hidden=!member?.has_customer;
+   try{
+    const guide=await client.rpc('get_annual_guide_status');if(seq!==revision)return;
+    if(!guide.error && guide.data?.available===true)setGuide(open,!!identity && guide.data.eligible===true);
+   }catch(_){if(seq!==revision)return;}
    if(!identity)status.textContent='Sign in with your FPR account to choose a membership. No payment is collected by this page.';
    else if(member.has_access)status.textContent='Paid subscription verified. Access ends '+new Date(member.access_until).toLocaleDateString()+'. '+(member.cancel_at_period_end?'Cancellation is scheduled.':'');
    else if(existing)status.textContent='Billing status: '+String(member.status)+'. Paid benefits are not currently verified. Manage your membership in Stripe or refresh status.';

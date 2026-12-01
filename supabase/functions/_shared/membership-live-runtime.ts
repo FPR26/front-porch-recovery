@@ -19,8 +19,8 @@ export function membershipLiveRuntime() {
     async get(id:string){return checked(await db.from('membership_live_billing').select('*').eq('user_id',id).single());},
     async byCustomer(id:string){return checked(await db.from('membership_live_billing').select('*').eq('customer_id',id).maybeSingle());},
     async setCustomer(id:string,token:string,customer:string){checked(await db.from('membership_live_billing').update({customer_id:customer}).eq('user_id',id).eq('lock_token',token).gt('lock_until',new Date().toISOString()).select('user_id').single());},
-    async snapshot(id:string,token:string,value:{subscription_id:string|null,status:string,access_until:string|null,cancel_at_period_end:boolean}){
-      checked(await db.rpc('save_membership_live_snapshot',{p_user_id:id,p_token:token,p_subscription_id:value.subscription_id,p_status:value.status,p_access_until:value.access_until,p_cancel_at_period_end:value.cancel_at_period_end}));
+    async snapshot(id:string,token:string,value:{subscription_id:string|null,status:string,access_until:string|null,cancel_at_period_end:boolean,verified_plan:string|null}){
+      checked(await db.rpc('save_membership_live_plan_snapshot',{p_user_id:id,p_token:token,p_subscription_id:value.subscription_id,p_status:value.status,p_access_until:value.access_until,p_cancel_at_period_end:value.cancel_at_period_end,p_verified_plan:value.verified_plan}));
     }
   };
   return makeMembershipHandlers({stripe,store,config:{enabled:true,liveMode:true,product:settings.product,prices:settings.prices,portalConfiguration:settings.portalConfiguration},

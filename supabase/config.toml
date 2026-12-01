@@ -21,3 +21,7 @@ verify_jwt = false
 [functions.supporter-medallions]
 # Keep the platform JWT check on; the handler also verifies identity and current entitlement.
 verify_jwt = true
+
+[functions.annual-survival-guide]
+# Validate the caller against Supabase Auth and the annual eligibility rule on every request.
+verify_jwt = false
