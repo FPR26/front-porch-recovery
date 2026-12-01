@@ -86,6 +86,7 @@ export function makeMembershipHandlers({stripe,store,verifyUser,verifyEvent,conf
     await stage('snapshot_save',()=>store.snapshot(row.user_id,token,{
       subscription_id:latest?.id || null,status:paid?'active':(latest?.status==='active'?'payment_pending':latest?.status || 'none'),
       access_until:paid?new Date(accessEnd(paid)*1000).toISOString():null,
+      ...(liveMode?{verified_plan:paid?(paid.items.data[0].price.id===config.prices.yearly?'yearly':'monthly'):null}:{}),
       // Normalize classic's boolean and flexible billing's cancel_at date
       // into the existing scheduled-cancellation field used by the UI.
       cancel_at_period_end:!!paid && (paid.cancel_at_period_end===true || cancellationTime(paid)!==null)
