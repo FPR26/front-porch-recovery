@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Admin — Front Porch Recovery</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1A1A1A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FPR Admin">
 <meta name="description" content="Front Porch Recovery — Porch Stories and Community Posts moderation dashboard (admin access required).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -278,14 +284,23 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
       </div>
       <h2>Admin sign-in required</h2>
-      <p>This page is for Front Porch Recovery admins only. Sign in with the same email you use for your admin account — a one-time link will be emailed to you, same as on the main site.</p>
+      <p>This page is for Front Porch Recovery admins only. Enter your admin account email. We’ll send a sign-in code you can enter right here.</p>
       <form id="signin-form" novalidate>
         <div class="field">
           <label for="admin-email">Email</label>
           <input type="email" id="admin-email" autocomplete="email" required>
           <p class="status-msg" id="field-error" role="alert"></p>
         </div>
-        <button type="submit" class="btn btn-amber btn-block" id="signin-submit" style="width:100%; margin-top:16px;">Send sign-in link</button>
+        <button type="submit" class="btn btn-amber btn-block" id="signin-submit" style="width:100%; margin-top:16px;">Send sign-in code</button>
+      </form>
+      <form id="admin-code-form" hidden novalidate>
+        <div class="field">
+          <label for="admin-code">Sign-in code</label>
+          <input id="admin-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="24" required>
+        </div>
+        <button type="submit" class="btn btn-amber" id="admin-code-submit" style="width:100%; margin-top:16px;">Verify and sign in</button>
+        <button type="button" class="btn btn-outline" id="admin-code-back" style="margin-top:12px;">Use a different email</button>
+        <button type="button" class="btn btn-outline" id="admin-code-resend" style="margin-top:12px;">Resend code</button>
       </form>
       <p class="status-msg" id="signin-status" role="status" aria-live="polite"></p>
       <p class="status-msg" id="supabase-inactive-notice" hidden>Supabase sign-in isn't connected right now.</p>
@@ -543,7 +558,7 @@
    actions, and storage.from('avatars').remove([...]) to delete a
    moderated avatar file. See the Member Profiles section below.
 
-   Every Supabase call in this file is one of: auth.signInWithOtp,
+   Every Supabase call in this file is one of: auth.signInWithOtp, auth.verifyOtp,
    auth.getSession, auth.onAuthStateChange, auth.signOut,
    rpc('is_admin'), .from('porch_stories').select(...) (read-only),
    .from('community_posts').select(...) (read-only, Phase 6A), or one
@@ -691,40 +706,117 @@
     return window.location.origin + path + 'auth-callback.html';
   }
 
-  els.signinForm.addEventListener('submit', async function(e){
+  const codeForm = document.getElementById('admin-code-form');
+  const codeInput = document.getElementById('admin-code');
+  const codeSubmit = document.getElementById('admin-code-submit');
+  const codeBack = document.getElementById('admin-code-back');
+  const codeResend = document.getElementById('admin-code-resend');
+  let pendingEmail = '';
+  let lastSentAt = null;
+  let busy = false;
+
+  function setAuthBusy(value) {
+    busy = value;
+    [els.signinSubmit, els.adminEmail, codeInput, codeSubmit, codeBack, codeResend].forEach(el => el.disabled = value);
+  }
+
+  function resetCodeForm() {
+    pendingEmail = '';
+    codeForm.reset();
+    codeInput.removeAttribute('aria-invalid');
+    codeForm.hidden = true;
+    els.signinForm.hidden = false;
+  }
+
+  async function requestCode(email) {
+    if (busy) return;
+    if (lastSentAt !== null && Date.now() - lastSentAt < 60000) {
+      setSigninStatus('info', 'Please wait a minute after your last request before resending.');
+      return;
+    }
+    setAuthBusy(true);
+    setSigninStatus('info', 'Sending your sign-in code…');
+    let focusCode = false;
+    try {
+      const { error } = await client.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: false, emailRedirectTo: callbackUrl() }
+      });
+      if (error) throw error;
+      lastSentAt = Date.now();
+      if (els.stateSignedOut.hidden) return;
+      pendingEmail = email;
+      els.signinForm.hidden = true;
+      codeForm.hidden = false;
+      codeForm.reset();
+      codeInput.removeAttribute('aria-invalid');
+      setSigninStatus('success', 'Check your email or spam folder. Enter the full code here rather than tapping the email link.');
+      focusCode = true;
+    } catch (_) {
+      if (!els.stateSignedOut.hidden) setSigninStatus('error', 'Could not send a sign-in code. Check your admin email and try again in a moment.');
+    } finally {
+      setAuthBusy(false);
+      if (focusCode && !els.stateSignedOut.hidden) codeInput.focus();
+    }
+  }
+
+  els.signinForm.addEventListener('submit', function(e){
     e.preventDefault();
+    if (busy || pendingEmail || els.stateSignedOut.hidden) return;
     els.fieldError.textContent = '';
     els.fieldError.classList.remove('show');
     const email = els.adminEmail.value.trim();
     if (!email || !isValidEmail(email)) {
       els.fieldError.textContent = 'Please enter a valid email address.';
       els.fieldError.classList.add('show');
+      els.adminEmail.focus();
       return;
     }
-    els.signinSubmit.disabled = true;
-    const original = els.signinSubmit.textContent;
-    els.signinSubmit.textContent = 'Sending...';
-    setSigninStatus('info', 'Sending your sign-in link...');
+    requestCode(email);
+  });
+  codeBack.addEventListener('click', () => {
+    if (busy) return;
+    resetCodeForm();
+    setSigninStatus('', '');
+    els.adminEmail.focus();
+  });
+  codeResend.addEventListener('click', () => {
+    if (pendingEmail && !els.stateSignedOut.hidden) requestCode(pendingEmail);
+  });
+  codeInput.addEventListener('input', () => codeInput.removeAttribute('aria-invalid'));
+  codeForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (busy || !pendingEmail || els.stateSignedOut.hidden) return;
+    const token = codeInput.value.replace(/[\s-]/g, '');
+    if (!/^[0-9]{6,10}$/.test(token)) {
+      codeInput.setAttribute('aria-invalid', 'true');
+      setSigninStatus('error', 'Enter the full sign-in code from your email.');
+      codeInput.focus();
+      return;
+    }
+    const email = pendingEmail;
+    setAuthBusy(true);
+    setSigninStatus('info', 'Checking your code…');
     try {
-      const { error } = await client.auth.signInWithOtp({
-        email,
-        options: { emailRedirectTo: callbackUrl() }
-      });
-      if (error) {
-        setSigninStatus('error', 'Could not send a sign-in link right now. Please try again in a moment.');
-      } else {
-        setSigninStatus('success', 'Check your email for a sign-in link. It will open the main site, already signed in — come back to this page afterward.');
-        els.signinForm.reset();
+      const { data, error } = await client.auth.verifyOtp({ email, token, type: 'email' });
+      if (error || !data?.session) throw error || new Error('Missing session');
+      resetCodeForm();
+      setSigninStatus('', '');
+      await evaluateSession(data.session);
+    } catch (_) {
+      if (!els.stateSignedOut.hidden) {
+        codeInput.setAttribute('aria-invalid', 'true');
+        setSigninStatus('error', 'Could not verify that code. Check your latest email or request a new code.');
       }
-    } catch(err) {
-      setSigninStatus('error', 'Could not send a sign-in link right now. Please try again in a moment.');
     } finally {
-      els.signinSubmit.disabled = false;
-      els.signinSubmit.textContent = original;
+      setAuthBusy(false);
+      if (!els.stateSignedOut.hidden && !codeForm.hidden && codeInput.hasAttribute('aria-invalid')) codeInput.focus();
     }
   });
 
   async function handleSignOut(){
+    resetCodeForm();
+    setSigninStatus('', '');
     try { await client.auth.signOut(); } catch(err){}
   }
   els.signoutBtn.addEventListener('click', handleSignOut);
