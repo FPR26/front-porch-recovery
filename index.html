@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="fpr-app-version" content="2026.12.02.support-meeting-shortcut">
-<meta name="fpr-app-build" content="2026102828">
+<meta name="fpr-app-version" content="2026.12.06.badge-share">
+<meta name="fpr-app-build" content="2026102829">
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -3905,8 +3905,8 @@
       <img class="ms-preview-img" alt="" hidden>
       <p class="ms-preview-status" role="status" aria-live="polite"></p>
       <div class="ms-preview-actions" hidden>
-        <button type="button" class="btn btn-primary btn-block" data-ms-action="share">Share</button>
-        <button type="button" class="btn btn-sage btn-block" data-ms-action="save">Save / Download</button>
+        <button type="button" class="btn btn-primary btn-block" data-ms-action="share">Share Badge</button>
+        <button type="button" class="btn btn-sage btn-block" data-ms-action="save">Download Badge Image</button>
         <button type="button" class="btn btn-outline btn-block" data-ms-action="back">Choose Another Background</button>
         <p class="ms-preview-hint"></p>
         <p class="ms-preview-privacy">Made on your device. Nothing is uploaded — it only goes where you choose to send it.</p>
@@ -10331,7 +10331,7 @@ const FPRMilestones = (function(){
     }
     if(last){
       // Manual entry point: opens on the latest milestone; any reached one can be chosen inside.
-      html += `<button type="button" class="btn btn-sage ms-badge-btn" data-badge-ms="${(lastBadge || last).id}">Create a Milestone Badge</button>`;
+      html += `<button type="button" class="btn btn-sage ms-badge-btn" data-badge-ms="${(lastBadge || last).id}">Create or Share a Badge</button>`;
     }
     html += `</div>`;
 
@@ -10956,10 +10956,11 @@ const FPRBadge = (function(){
       views.preview.querySelector('[data-ms-action="save"]').hidden = false;
       status.textContent = '';
       const shareBtn = views.preview.querySelector('[data-ms-action="share"]');
-      shareBtn.hidden = !canShareFile();
-      views.preview.querySelector('.ms-preview-hint').textContent = canShareFile()
-        ? 'Tip: tap Share, then “Save Image” to keep it in your photos.'
-        : 'Sharing straight from the app isn’t available on this device. Tap Save / Download, then share the picture from your Photos or Files.';
+      const directSharing = canShareFile();
+      shareBtn.hidden = !directSharing;
+      views.preview.querySelector('.ms-preview-hint').textContent = directSharing
+        ? 'Choose who to send it to, or download the image to keep it.'
+        : 'Download the badge image to share it from Photos or Files.';
     } catch(err){
       if(seq!==previewEpoch || !isOpen() || views.preview.hidden)return;
       status.textContent = 'Sorry — the badge couldn’t be made right now. Check your connection and try again, or pick a different background.';
@@ -10986,7 +10987,7 @@ const FPRBadge = (function(){
       flash('Shared. Proud of you.');
     } catch(err){
       if(err && err.name === 'AbortError') return; // they closed the share sheet
-      saveBadge('Sharing didn’t work here, so your badge was saved instead. You can share it from your Photos or Files.');
+      flash('Sharing didn’t open. You can try again or tap Download Badge Image.');
     }
   }
   function saveBadge(message){
