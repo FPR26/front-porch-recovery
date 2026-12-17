@@ -3999,6 +3999,22 @@
         <button type="button" class="btn btn-secondary btn-block" id="account-code-resend">Resend email</button>
         <button type="button" class="btn btn-secondary btn-block" id="account-code-back">Use a different email</button>
       </form>
+      <details class="account-profile" id="account-review-details" hidden>
+        <summary>Google Play reviewer sign-in</summary>
+        <form id="account-review-form">
+          <p class="ms-modal-text">Use the demo account provided in Play Console. Regular members should use the email code above.</p>
+          <div class="field" style="text-align:left;">
+            <label for="account-review-email">Reviewer email</label>
+            <input type="email" id="account-review-email" autocomplete="username" required>
+          </div>
+          <div class="field" style="text-align:left;">
+            <label for="account-review-password">Reviewer password</label>
+            <input type="password" id="account-review-password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-outline btn-block" id="account-review-submit">Sign in as reviewer</button>
+          <p class="status-msg" id="account-review-status" role="status" aria-live="polite"></p>
+        </form>
+      </details>
       <p class="status-msg" id="account-status" role="status" aria-live="polite"></p>
       <p class="account-inactive-notice" id="account-inactive-notice" hidden>Account sign-in is not connected right now. Public resources, Check In, and the Recovery Counter are still available without an account.</p>
     </div>
@@ -11486,7 +11502,7 @@ const FPRBadge = (function(){
   });
 })();
 /* ---------- Optional account sign-in (Phase 1) ----------
-   Supabase magic-link auth only. This never touches the Recovery Counter
+   Supabase email-code sign-in for members; separate password sign-in for the review demo account. Neither touches the Recovery Counter
    or Daily Check-In — those remain on-device-only, exactly as documented
    in the Privacy page. Signing in has no effect anywhere else on the
    site yet; this is only the account shell Phase 1 adds. */
@@ -11514,6 +11530,19 @@ const FPRBadge = (function(){
   const codeSubmit = document.getElementById('account-code-submit');
   const codeResend = document.getElementById('account-code-resend');
   const codeBack = document.getElementById('account-code-back');
+  const reviewDetails = document.getElementById('account-review-details');
+  const reviewForm = document.getElementById('account-review-form');
+  const reviewEmail = document.getElementById('account-review-email');
+  const reviewPassword = document.getElementById('account-review-password');
+  const reviewSubmit = document.getElementById('account-review-submit');
+  const reviewStatus = document.getElementById('account-review-status');
+  // This public identifier selects the demo account, not its privileges.
+  // Supabase Auth verifies the password; database policies enforce access.
+  const reviewAccountEmail = 'frontporchrecovery+play-review@gmail.com';
+  function setReviewStatus(message, error) {
+    reviewStatus.className = 'status-msg' + (message ? ' show ' + (error ? 'status-error' : 'status-info') : '');
+    reviewStatus.textContent = message;
+  }
 
   // Keep this pending email and code only in the current page. The shared
   // Supabase client persists and refreshes the verified session as before.
@@ -11522,7 +11551,7 @@ const FPRBadge = (function(){
   let lastCodeRequestedAt = null;
   function setSignInBusy(busy) {
     signInBusy = busy;
-    [submitBtn, codeSubmit, codeResend, codeBack].forEach(button => button.disabled = busy);
+    [submitBtn, codeSubmit, codeResend, codeBack, reviewSubmit].forEach(button => button.disabled = busy);
     form.setAttribute('aria-busy', String(busy && !form.hidden));
     codeForm.setAttribute('aria-busy', String(busy && !codeForm.hidden));
   }
@@ -11531,6 +11560,12 @@ const FPRBadge = (function(){
     form.hidden = awaitingCode;
     codeForm.hidden = !awaitingCode;
     codeAddress.textContent = awaitingCode ? pendingSignIn.email : '';
+    reviewDetails.hidden = awaitingCode || !client || typeof client.auth.signInWithPassword !== 'function';
+    if (awaitingCode) {
+      reviewDetails.open = false;
+      reviewPassword.value = '';
+      setReviewStatus('');
+    }
     if (focus && !modal.hidden && !signedOutView.hidden) {
       (awaitingCode ? codeInput : emailInput).focus();
     }
@@ -11591,6 +11626,9 @@ const FPRBadge = (function(){
   }
   function closeModal(){
     modal.hidden = true;
+    reviewDetails.open = false;
+    reviewPassword.value = '';
+    setReviewStatus('');
     document.documentElement.classList.remove('ms-modal-open');
   }
 
@@ -12504,6 +12542,36 @@ const FPRBadge = (function(){
     client.auth.getSession().then(({ data }) => renderSession(data.session));
     client.auth.onAuthStateChange((_event, session) => renderSession(session));
     handleAuthCallback();
+
+    reviewForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (signInBusy || pendingSignIn || signedOutView.hidden || reviewDetails.hidden || !reviewDetails.open) return;
+      const email = reviewEmail.value.trim().toLowerCase();
+      const password = reviewPassword.value;
+      reviewPassword.value = '';
+      if (email !== reviewAccountEmail || !password) {
+        setReviewStatus('Use the demo credentials provided in Play Console.', true);
+        return;
+      }
+      setSignInBusy(true);
+      reviewForm.setAttribute('aria-busy', 'true');
+      setReviewStatus('Signing in…');
+      try {
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        if (error || !data || !data.session) throw new Error('Reviewer sign-in failed');
+        // The standard auth listener renders the session, exactly as for email-code sign-in.
+        reviewForm.reset();
+        reviewDetails.open = false;
+        setReviewStatus('');
+        if (!modal.hidden) signedInView.querySelector('h2').focus();
+      } catch (_) {
+        setReviewStatus('Could not sign in. Check the demo credentials and try again.', true);
+        if (!modal.hidden && reviewDetails.open) reviewPassword.focus();
+      } finally {
+        reviewForm.removeAttribute('aria-busy');
+        setSignInBusy(false);
+      }
+    });
 
     async function sendSignInEmail(details) {
       if (signInBusy) return;
