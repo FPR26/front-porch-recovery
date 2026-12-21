@@ -1485,7 +1485,8 @@
     .home-launch .home-quick-tabs{width:min(100%,420px);margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
     .home-launch .home-quick-tabs a{min-width:0;padding-inline:6px;text-align:center;border-radius:12px;border-color:#e7d7ab;background:transparent;color:#fff7e2;}
     .home-launch .home-quick-tabs a:hover{background:#3b4c3d;}
-    body.fpr-home-urgent-visible #roughday-fab,body:has(#page-checkin.active) #roughday-fab{display:none;}
+    body.fpr-inline-urgent-visible #roughday-fab{display:none;}
+    #page-checkin{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px));}
     body:has(#page-checkin.active) .mobile-checkin-support{display:flex;justify-content:center;padding:3px 12px;background:#e5eddf;border-top:1px solid #cbd8ca;}
     .mobile-checkin-support .home-rough-link{min-height:44px;}
     .meeting-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
@@ -1514,7 +1515,7 @@
       </button>
     </div>
   </div>
-  <div class="mobile-checkin-support"><a class="home-rough-link" href="#roughday" data-nav="roughday" data-scroll-target="roughday-quick-support">I need support now</a></div>
+  <div class="mobile-checkin-support"><a class="home-rough-link" id="checkin-urgent-link" href="#roughday" data-nav="roughday" data-scroll-target="roughday-quick-support">I need support now</a></div>
 </header>
 
 <div id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu">
@@ -10006,23 +10007,31 @@ try{
 window.addEventListener('popstate', () => restoreAppLocation(false));
 window.addEventListener('hashchange', () => restoreAppLocation(false));
 
-/* On phone Home, don't cover the first choices with a second urgent button.
-   Fail open: when visibility is uncertain, leave the floating action available. */
+/* Keep an urgent action visible without covering the first phone controls.
+   If neither inline link is fully on screen, the floating action stays available. */
 (function(){
-  const link = document.getElementById('home-urgent-link');
+  const homeLink = document.getElementById('home-urgent-link');
+  const checkinLink = document.getElementById('checkin-urgent-link');
   const home = document.getElementById('page-home');
+  const checkin = document.getElementById('page-checkin');
   const header = document.querySelector('header.site');
   const fab = document.getElementById('roughday-fab');
-  if(!link || !home || !fab || typeof window.requestAnimationFrame !== 'function') return;
+  if(!homeLink || !checkinLink || !home || !checkin || !fab || typeof window.requestAnimationFrame !== 'function') return;
   let pending = false;
   function check(){
     pending = false;
-    const target = link.getBoundingClientRect();
-    const stickyBottom = header?.getBoundingClientRect().bottom || 0;
-    const visible = home.classList.contains('active') && target.width > 0 && target.height > 0 &&
-      target.top >= Math.max(0, stickyBottom) - 1 && target.bottom <= window.innerHeight &&
+    const onHome = home.classList.contains('active');
+    const onCheckin = checkin.classList.contains('active');
+    const link = onHome ? homeLink : (onCheckin ? checkinLink : null);
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop || 0;
+    const height = viewport?.height || window.innerHeight;
+    const blockedTop = onHome ? Math.max(top, header?.getBoundingClientRect().bottom || 0) : top;
+    const target = link?.getBoundingClientRect();
+    const visible = target && target.width > 0 && target.height > 0 &&
+      target.top >= blockedTop - 1 && target.bottom <= top + height &&
       document.activeElement !== fab;
-    document.body.classList.toggle('fpr-home-urgent-visible', visible);
+    document.body.classList.toggle('fpr-inline-urgent-visible', Boolean(visible));
   }
   function queue(){
     if(!pending){pending = true;window.requestAnimationFrame(check);}
@@ -10030,9 +10039,15 @@ window.addEventListener('hashchange', () => restoreAppLocation(false));
   window.addEventListener('scroll',queue,{passive:true});
   window.addEventListener('resize',queue,{passive:true});
   window.addEventListener('pageshow',queue);
+  window.visualViewport?.addEventListener('resize',queue,{passive:true});
+  window.visualViewport?.addEventListener('scroll',queue,{passive:true});
   document.addEventListener('fpr:pagechange',queue);
   fab.addEventListener('blur',queue);
-  if('IntersectionObserver' in window) new IntersectionObserver(queue,{threshold:[0,1]}).observe(link);
+  if('IntersectionObserver' in window){
+    const observer = new IntersectionObserver(queue,{threshold:[0,1]});
+    observer.observe(homeLink);
+    observer.observe(checkinLink);
+  }
   queue();
 })();
 
