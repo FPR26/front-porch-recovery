@@ -144,6 +144,10 @@
 
   /* Support FPR: a quiet, optional section within the Porch Shop. */
   #support-fpr-title{scroll-margin-top:110px;}
+  .home-porch-support{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;}
+  .home-porch-support>div{flex:1 1 19rem;min-width:0;}
+  .home-porch-support p{margin-top:6px;max-width:54ch;}
+  @media(max-width:479px){.home-porch-support>.btn{width:100%;}}
   .support-fpr-panel{background:var(--white); border:1px solid var(--line); border-top:4px solid var(--amber); border-radius:var(--radius-l); padding:clamp(24px,5vw,44px);}
   .support-fpr-panel h1{font-size:clamp(1.5rem,4vw,2rem); line-height:1.2; max-width:22ch;}
   .support-fpr-free{color:var(--charcoal); font-weight:600; max-width:65ch; margin-top:16px; line-height:1.6;}
@@ -1512,6 +1516,13 @@
           <button class="card-link" data-nav="music" style="background:none; border:none; padding:0; cursor:pointer; text-align:left;">Listen now</button>
         </div>
       </div>
+      <aside class="card home-porch-support" aria-labelledby="home-porch-support-title">
+        <div>
+          <h3 id="home-porch-support-title">Help keep the porch light on</h3>
+          <p>If the Porch has helped you and you’d like to give back, your support helps keep the recovery tools free. It’s always optional.</p>
+        </div>
+        <a class="btn btn-outline" href="#support-fpr" data-nav="support-fpr" data-scroll-target="support-fpr-title">Support the Porch</a>
+      </aside>
     </div>
   </section>
 
