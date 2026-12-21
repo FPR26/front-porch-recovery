@@ -190,7 +190,7 @@
   const para = text => make('p', {class:'mr-muted'}, text);
   const block = (id, heading) => {
     const section = make('section', {class:'ms-finder-group', 'aria-labelledby':id});
-    section.append(make('h3', {id}, heading));
+    section.append(make('h3', {id,tabindex:'-1'}, heading));
     return section;
   };
   function list(links){
@@ -318,14 +318,11 @@
   renderLocation();
 
   // Keep the original directory if the enhancement cannot initialize.
-  title.textContent = 'Find a Meeting';
-  const intro = title.nextElementSibling;
-  if (intro) intro.textContent = 'Find online and in-person recovery meetings. Links open each organization’s own site in a new tab.';
   const emergency = box.querySelector('.ms-crisis')?.parentElement;
   if (emergency) emergency.insertBefore(document.createTextNode('U.S. crisis and emergency numbers: '),emergency.firstChild);
   legacy.before(layout);
   legacy.hidden = true;
-  // Keep the public finder ahead of the optional account/planner.
-  const planner = document.getElementById('ms-signedout');
-  if (planner && planner.parentElement === box.parentElement) planner.before(box);
+  // Reveal shortcuts only when both focusable destinations are present.
+  const jumpNav = document.getElementById('ms-meeting-jumps');
+  if(jumpNav) jumpNav.hidden = false;
 })();
