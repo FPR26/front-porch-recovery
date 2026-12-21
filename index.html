@@ -1440,6 +1440,17 @@
   #porch-topics-grid .porch-topic-card{padding-right:clamp(18px,3.6vw,36px);}
   #home-nav-grid .home-nav-card:focus-visible,#porch-topics-grid .porch-topic-card:focus-visible{outline:3px solid #805c2e;outline-offset:2px;}
   #home-nav-grid .home-nav-card:hover,#porch-topics-grid .porch-topic-card:hover{border-color:var(--sage-dark);}
+  #home-nav-grid .home-nav-card,
+  #page-checkin .choice[aria-pressed="false"]:not(.active):not(.selected),
+  #mr-mood .choice[aria-pressed="false"]:not(.active):not(.selected){background-size:cover;background-position:center;}
+  #porch-topics-grid a.porch-topic-card{text-decoration:none;}
+  #tb-counter{scroll-margin-top:110px;}
+  .video-frame .btn-outline-light:focus-visible{outline:3px solid #f6c76e;outline-offset:3px;}
+  @media(max-width:360px){
+    #porch-topics-grid .porch-topic-card,#toolbox-grid .card,#music-grid .card,
+    #rs-results .rs-card:not(.emergency),.eg-day{background-size:40px auto,cover;background-position:right 8px bottom 8px,center;}
+    #porch-topics-grid .porch-topic-card{padding-right:54px;}
+  }
   #page-home [data-porch-feature]{border-radius:18px;padding-right:clamp(22px,7vw,94px);}
   #page-home [data-porch-feature] .card-link,#toolbox-grid .card-link{min-height:44px;align-self:flex-start;margin-block:-4px -6px;}
   #page-home [data-porch-feature] .card-link:focus-visible,#toolbox-grid .card-link:focus-visible{outline:2px solid #805c2e;outline-offset:3px;}
@@ -1572,7 +1583,7 @@
       <div class="block-head">
         <h2>More recovery tools</h2>
       </div>
-      <div class="grid grid-4" id="home-nav-grid"></div>
+      <div class="grid grid-2" id="home-nav-grid"></div>
     </div>
   </section>
 
@@ -2286,7 +2297,7 @@
      Check-In and Recovery Counter: nothing local is uploaded or copied.
      Built by the My Recovery script (textContent only). -->
 <section class="page" id="page-myrecovery">
-<section class="block bg-cream tight"><div class="wrap"><h2>Your recovery tools</h2><p>Choose what you need. Each tool keeps the information you already saved.</p><nav class="recovery-hub" aria-label="My Recovery tools"><a class="recovery-shortcut" href="#toolbox" data-nav="toolbox" data-scroll-target="tb-counter"><strong>Recovery Counter</strong><span>Your recovery date and birthday counter on this device.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26h56v49H20zM20 38h56M32 19v14m32-14v14"/><path d="M36 56h24m-12-10v20"/></g></svg></a><a class="recovery-shortcut" href="#progress" data-nav="progress"><strong>Progress &amp; History</strong><span>See patterns and find saved recovery activity.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 75c-12-8-8-17 11-18l20-1c19-1 25-11 19-23"/><path d="m18 79 9-4-6-8"/><path d="M82 21c0 6-8 15-8 15s-8-9-8-15a8 8 0 1 1 16 0Z"/><circle cx="74" cy="21" r="1.5"/></g></svg></a><a class="recovery-shortcut" href="#milestones" data-nav="milestones"><strong>Milestones &amp; Wins</strong><span>Recovery birthdays, celebrations, and saved wins.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 23h28v24a14 14 0 0 1-28 0V23ZM34 29H22v8a13 13 0 0 0 13 13m27-21h12v8a13 13 0 0 1-13 13M48 61v13M34 78h28M40 74h16"/><path d="M48 30v12m-6-6h12"/></g></svg></a><a class="recovery-shortcut" href="#journal" data-nav="journal"><strong>Journal</strong><span>Write privately and revisit your entries.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M48 31c-9-8-22-10-34-7v46c13-4 25-1 34 6 9-7 21-10 34-6V24c-12-3-25-1-34 7v45ZM23 36c6 0 11 2 16 5m-16 6c6 0 11 2 16 5m18-11c5-3 10-5 16-5m-16 16c5-3 10-5 16-5"/></g></svg></a><a class="recovery-shortcut" href="#recoveryplan" data-nav="recoveryplan"><strong>My Recovery Plan</strong><span>Keep your personal plan and supports close.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="29"/><path d="m59 36-6 17-16 7 6-17 16-7ZM48 15v8m0 50v8M15 48h8m50 0h8"/></g></svg></a><a class="recovery-shortcut" href="#weekly" data-nav="weekly"><strong>Weekly Review</strong><span>Reflect on the week and your next step.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M29 23h39a5 5 0 0 1 5 5v45H24V28a5 5 0 0 1 5-5Zm-5 14h49M35 18v11m27-11v11M36 55l8 8 17-17"/></g></svg></a></nav><div class="area-links"><button class="btn btn-outline" data-nav="history">Open Recovery History</button><button class="btn btn-outline" data-nav="workbook">Pull Up a Chair Workbook</button></div></div></section>  <section class="block bg-charcoal tight">
+<section class="block bg-cream tight"><div class="wrap"><h2>Your recovery tools</h2><p>Choose what you need. Each tool keeps the information you already saved.</p><nav class="recovery-hub" aria-label="My Recovery tools"><a class="recovery-shortcut" href="#toolbox/tb-counter" data-nav="toolbox" data-scroll-target="tb-counter"><strong>Recovery Counter</strong><span>Your recovery date and birthday counter on this device.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26h56v49H20zM20 38h56M32 19v14m32-14v14"/><path d="M36 56h24m-12-10v20"/></g></svg></a><a class="recovery-shortcut" href="#progress" data-nav="progress"><strong>Progress &amp; History</strong><span>See patterns and find saved recovery activity.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 75c-12-8-8-17 11-18l20-1c19-1 25-11 19-23"/><path d="m18 79 9-4-6-8"/><path d="M82 21c0 6-8 15-8 15s-8-9-8-15a8 8 0 1 1 16 0Z"/><circle cx="74" cy="21" r="1.5"/></g></svg></a><a class="recovery-shortcut" href="#milestones" data-nav="milestones"><strong>Milestones &amp; Wins</strong><span>Recovery birthdays, celebrations, and saved wins.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 23h28v24a14 14 0 0 1-28 0V23ZM34 29H22v8a13 13 0 0 0 13 13m27-21h12v8a13 13 0 0 1-13 13M48 61v13M34 78h28M40 74h16"/><path d="M48 30v12m-6-6h12"/></g></svg></a><a class="recovery-shortcut" href="#journal" data-nav="journal"><strong>Journal</strong><span>Write privately and revisit your entries.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M48 31c-9-8-22-10-34-7v46c13-4 25-1 34 6 9-7 21-10 34-6V24c-12-3-25-1-34 7v45ZM23 36c6 0 11 2 16 5m-16 6c6 0 11 2 16 5m18-11c5-3 10-5 16-5m-16 16c5-3 10-5 16-5"/></g></svg></a><a class="recovery-shortcut" href="#recoveryplan" data-nav="recoveryplan"><strong>My Recovery Plan</strong><span>Keep your personal plan and supports close.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="29"/><path d="m59 36-6 17-16 7 6-17 16-7ZM48 15v8m0 50v8M15 48h8m50 0h8"/></g></svg></a><a class="recovery-shortcut" href="#weekly" data-nav="weekly"><strong>Weekly Review</strong><span>Reflect on the week and your next step.</span><svg class="recovery-card-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle class="recovery-art-disc" cx="48" cy="48" r="46"/><g class="recovery-art-lines" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M29 23h39a5 5 0 0 1 5 5v45H24V28a5 5 0 0 1 5-5Zm-5 14h49M35 18v11m27-11v11M36 55l8 8 17-17"/></g></svg></a></nav><div class="area-links"><button class="btn btn-outline" data-nav="history">Open Recovery History</button><button class="btn btn-outline" data-nav="workbook">Pull Up a Chair Workbook</button></div></div></section>  <section class="block bg-charcoal tight">
     <div class="wrap mr-wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">Your private space</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">My Recovery</h1>
@@ -2676,7 +2687,7 @@
     <div class="wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">The Porch</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">Where the community sits down.</h1>
-      <p style="color:var(--gray); margin-top:10px; max-width:56ch;">This is the heart of Front Porch Recovery — the ongoing conversation. Profiles, comments, and posting are on the way; for now, here's what you'll find and where to join in today.</p>
+      <p style="color:var(--gray); margin-top:10px; max-width:56ch;">Explore the topics people talk about on the porch. Anyone can read the Community feed. Sign in when you’re ready to post or reply.</p>
     </div>
   </section>
 
@@ -4554,7 +4565,8 @@ const CONFIG = {
       {
         "label": "Recovery Counter",
         "type": "nav",
-        "target": "toolbox"
+        "target": "toolbox",
+        "scrollTarget": "tb-counter"
       },
       {
         "label": "Daily Check-In",
@@ -8865,23 +8877,24 @@ function renderPorch(){
   const grid = document.getElementById('porch-topics-grid');
   if(!grid) return;
   grid.innerHTML = CONFIG.porchTopics.map(t => `
-    <button type="button" class="porch-topic-card" data-porchtopic="${t.slug}">
+    <a class="porch-topic-card" href="#porchtopic/${t.slug}" data-porchtopic="${t.slug}">
       <span class="preview-eyebrow">Porch Topic</span>
       <h3>${t.title}</h3>
       <p>${t.desc}</p>
-    </button>`).join('');
+    </a>`).join('');
 }
 
 /* Renders one related-link button for a Porch topic or Toolbox resource
    page, wiring it to the right click-delegated attribute for its type. */
 function relatedLinkHtml(item){
   const attr = item.type === 'nav' ? 'data-nav' : (item.type === 'resource' ? 'data-resource' : 'data-porchtopic');
-  return `<button type="button" class="choice" ${attr}="${item.target}">${item.label}</button>`;
+  const scroll = item.type === 'nav' && item.scrollTarget ? ` data-scroll-target="${item.scrollTarget}"` : '';
+  return `<button type="button" class="choice" ${attr}="${item.target}"${scroll}>${item.label}</button>`;
 }
 
-function openPorchTopic(slug){
+function openPorchTopic(slug, opts){
   const t = findPorchTopic(slug);
-  if(!t){ goTo('porch'); return; }
+  if(!t){ goTo('porch', opts); return; }
 
   const titleEl = document.getElementById('porchtopic-title');
   if(titleEl) titleEl.textContent = t.title;
@@ -8924,7 +8937,7 @@ function openPorchTopic(slug){
   const fbBtn = document.getElementById('porchtopic-fb-btn');
   if(fbBtn) fbBtn.href = CONFIG.links.facebookGroup;
 
-  goTo('porchtopic');
+  goTo('porchtopic', Object.assign({}, opts, { detailSlug: t.slug }));
 }
 
 /* Real cover art if we have it, otherwise an honest, clearly-labeled
@@ -9041,7 +9054,7 @@ function renderToolbox(filter){
     <div class="card" data-porch-guide="${r.slug}">
       <h3>${r.title}</h3>
       <p>${r.subtitle}</p>
-      <button class="card-link" type="button" data-resource="${r.slug}" style="background:none; border:none; padding:0; cursor:pointer; text-align:left;">View resource</button>
+      <a class="card-link" href="#resource/${r.slug}" data-resource="${r.slug}">View resource</a>
     </div>`).join('');
   if(noResults) noResults.style.display = list.length ? 'none' : 'block';
 }
@@ -9050,9 +9063,9 @@ function renderToolbox(filter){
    page) — intro, safety/practical guidance, actionable steps, related
    topics, trusted outside links (clearly marked as leaving the site,
    target="_blank" + rel="noopener noreferrer"), and crisis guidance. */
-function openToolboxResource(slug){
+function openToolboxResource(slug, opts){
   const r = findToolboxResource(slug);
-  if(!r){ goTo('toolbox'); return; }
+  if(!r){ goTo('toolbox', opts); return; }
 
   const titleEl = document.getElementById('resource-title');
   const subEl = document.getElementById('resource-subtitle');
@@ -9127,12 +9140,12 @@ function openToolboxResource(slug){
   const body = document.getElementById('resource-body');
   if(body) body.innerHTML = html; // safe: CONFIG data only, developer-authored, never visitor input
 
-  goTo('resource');
+  goTo('resource', Object.assign({}, opts, { detailSlug: r.slug }));
 }
 
 document.body.addEventListener('click', (e) => {
   const resBtn = e.target.closest('[data-resource]');
-  if(resBtn){ e.preventDefault(); openToolboxResource(resBtn.dataset.resource); }
+  if(resBtn && !useNativeLinkClick(e,resBtn)){ e.preventDefault(); openToolboxResource(resBtn.dataset.resource); }
 });
 
 document.body.addEventListener('click', (e) => {
@@ -9142,7 +9155,7 @@ document.body.addEventListener('click', (e) => {
 
 document.body.addEventListener('click', (e) => {
   const topicBtn = e.target.closest('[data-porchtopic]');
-  if(topicBtn){ e.preventDefault(); openPorchTopic(topicBtn.dataset.porchtopic); }
+  if(topicBtn && !useNativeLinkClick(e,topicBtn)){ e.preventDefault(); openPorchTopic(topicBtn.dataset.porchtopic); }
 });
 
 (function(){
@@ -9361,7 +9374,7 @@ function renderMusic(){
     const vid = youtubeVideoId(m.url);
     let media;
     if(vid){
-      media = `<div class="video-frame video-frame-embed"><button type="button" class="btn btn-outline" data-load-youtube="${vid}">Load video</button></div><p class="supporter-preview-note">Loading connects to YouTube. Google’s privacy policy applies. You can also use Watch on YouTube below.</p>`;
+      media = `<div class="video-frame video-frame-embed"><button type="button" class="btn btn-outline-light" data-load-youtube="${vid}">Load video</button></div><p class="supporter-preview-note">Loading connects to YouTube. Google’s privacy policy applies. You can also use Watch on YouTube below.</p>`;
     } else if(m.url){
       // Has a URL but it's not in a recognized YouTube format — link out safely rather than guess at an embed.
       media = `<a class="video-frame" href="${m.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Watch on YouTube</a>`;
@@ -9541,9 +9554,9 @@ async function loadDbStories(){
   }
 }
 
-function openStory(slug){
+function openStory(slug, opts){
   const s = findStory(slug);
-  if(!s){ goTo('stories'); return; }
+  if(!s){ goTo('stories', opts); return; }
 
   const titleEl = document.getElementById('story-title');
   const catEl = document.getElementById('story-cat');
@@ -9604,7 +9617,7 @@ function openStory(slug){
       body.appendChild(disclaimer);
     }
 
-    goTo('story');
+    goTo('story', Object.assign({}, opts, { storySlug: slug }));
     return;
   }
 
@@ -9621,7 +9634,7 @@ function openStory(slug){
 
   if(body) body.innerHTML = html; // safe: CONFIG data only, developer-authored, never visitor input
 
-  goTo('story');
+  goTo('story', Object.assign({}, opts, { storySlug: slug }));
 }
 
 /* Official FPR Facebook page: rendered only when CONFIG.links.facebookPage
@@ -9791,10 +9804,47 @@ function reduceMotion(){
 }
 const pages = document.querySelectorAll('.page');
 const mobileNav = document.getElementById('mobile-nav');
+const DETAIL_PARENT = { resource: 'toolbox', story: 'stories', porchtopic: 'porch' };
+const routeSegment = /^[a-z0-9-]+$/;
+let lastRouteSignature = '';
+
+function useNativeLinkClick(event, node){
+  return node.tagName === 'A' && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+}
+function simpleSubscreen(value){
+  return value === 'support' || value === 'next' ? value : '';
+}
+function routeSignature(){
+  const stamp = history.state?.fprRoute;
+  return JSON.stringify([location.href, stamp?.scrollTarget || '', stamp?.simpleScreen || '', stamp?.storySlug || '']);
+}
+function updateAppHistory(pageId, opts){
+  if(opts.skipHashUpdate || opts.maintenanceInternal) return;
+  let hash = '#' + pageId;
+  if((pageId === 'porchtopic' || pageId === 'resource') && routeSegment.test(opts.detailSlug || '')) hash += '/' + opts.detailSlug;
+  if(pageId === 'toolbox' && opts.scrollTarget === 'tb-counter') hash += '/tb-counter';
+  const prior = history.state?.fprRoute;
+  const stamp = {
+    hash,
+    scrollTarget: opts.scrollTarget || '',
+    simpleScreen: pageId === 'home' ? simpleSubscreen(opts.simpleScreen) : '',
+    storySlug: pageId === 'story' ? (opts.storySlug || '') : ''
+  };
+  const same = location.hash === hash && (prior?.scrollTarget || '') === stamp.scrollTarget &&
+    (prior?.simpleScreen || '') === stamp.simpleScreen && (prior?.storySlug || '') === stamp.storySlug;
+  try{
+    const method = opts.historyMode === 'replace' || same ? 'replaceState' : 'pushState';
+    if(typeof history[method] === 'function') history[method]({ ...history.state, fprRoute: stamp }, '', hash);
+    else if(typeof history.replaceState === 'function') history.replaceState({ ...history.state, fprRoute: stamp }, '', hash);
+  }catch(_){}
+  lastRouteSignature = routeSignature();
+}
 function goTo(pageId, opts){
   opts = opts || {};
   if(pageId==='supporter' && ['supporter-workbook-title','supporter-answers-title'].includes(opts.scrollTarget))pageId='workbook';
-  if(window.FPRMaintenance && !window.FPRMaintenance.route(pageId, opts)) return;
+  if(!document.getElementById('page-' + pageId)) return;
+  updateAppHistory(pageId, opts);
+  if(window.FPRMaintenance && !window.FPRMaintenance.route(pageId, Object.assign({}, opts, { historyHandled: true }))) return;
   if(pageId === 'daily'){ try { renderDaily(getTodaysPorchDay()); } catch(err){} }
   if(pageId === 'home'){ try { renderHomeDaily(); } catch(err){} }
   try {
@@ -9815,17 +9865,7 @@ function goTo(pageId, opts){
   } else {
     try { window.scrollTo({top:0, behavior: reduceMotion() ? 'auto' : 'smooth'}); } catch(err){ try{ window.scrollTo(0,0); }catch(e2){} }
   }
-  /* skipHashUpdate (Phase 1): a Supabase magic-link redirect lands with
-     #access_token=...&refresh_token=...&type=magiclink in the hash. That
-     is not a page id, so without this guard the line below would
-     immediately overwrite it with '#home' via history.replaceState —
-     destroying the tokens before the Supabase client (initialized later,
-     asynchronously) ever gets to read them from the URL. The one caller
-     that can carry an auth-callback hash (initial page load, below)
-     passes skipHashUpdate so this routes to the home view visually
-     without touching location.hash. */
-  try { if(!opts.skipHashUpdate && history.replaceState){ history.replaceState(null,'','#'+pageId); } } catch(err){ /* sandboxed context: ignore */ }
-  try { document.dispatchEvent(new CustomEvent('fpr:pagechange', { detail: { page: pageId } })); } catch(err){}
+  try { document.dispatchEvent(new CustomEvent('fpr:pagechange', { detail: { page: pageId, simpleScreen: simpleSubscreen(opts.simpleScreen) } })); } catch(err){}
 }
 document.body.addEventListener('click', (e) => {
   if (e.target.closest('[data-back-to-top]')) {
@@ -9838,7 +9878,7 @@ document.body.addEventListener('click', (e) => {
     return;
   }
   const navBtn = e.target.closest('[data-nav]');
-  if(navBtn){ e.preventDefault(); goTo(navBtn.dataset.nav, { scrollTarget: navBtn.dataset.scrollTarget }); return; }
+  if(navBtn && !useNativeLinkClick(e,navBtn)){ e.preventDefault(); goTo(navBtn.dataset.nav, { scrollTarget: navBtn.dataset.scrollTarget }); return; }
 });
 /* ---------- Mobile menu: open/close, focus trap, Escape, scroll lock ---------- */
 (function(){
@@ -9890,42 +9930,42 @@ document.body.addEventListener('click', (e) => {
   window.__fprCloseMobileMenu = closeMenu;
 })();
 
-let initial = 'home';
-/* A Supabase magic-link redirect can arrive two different ways:
-   - implicit flow: #access_token=...&refresh_token=...&type=magiclink
-   - PKCE flow: ?code=...  (and either flow can carry an error instead:
-     error=...&error_description=...)
-   Neither is a page id. The hash case must not let goTo() below rewrite
-   location.hash before the shared Supabase client (created later in
-   this script, in the account sign-in block) gets a chance to read and
-   consume it — history.replaceState('#'+pageId) would otherwise destroy
-   single-use tokens before they're ever processed. window.__fprAuthCallback
-   records what kind of callback (if any) is present so that later block
-   can process it explicitly via exchangeCodeForSession()/setSession()
-   instead of relying on the SDK's own detectSessionInUrl (which is now
-   disabled on every client precisely so only that one block ever touches
-   these params). */
-let isAuthCallbackHash = false;
-try {
+/* Preserve implicit auth hashes until the auth client has consumed them.
+   Query-string auth callbacks are detected separately and never rewritten by routing. */
+function isAuthRouteHash(hash){
+  return /access_token=|error_description=|type=(magiclink|signup|recovery|invite|email_change)/.test(hash);
+}
+function restoreAppLocation(force){
   const rawHash = location.hash || '';
+  if(isAuthRouteHash(rawHash)){
+    if(force) goTo('home', { skipHashUpdate: true });
+    return;
+  }
+  if(!force && lastRouteSignature === routeSignature()) return;
+  const hash = rawHash.slice(1);
+  const match = /^([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/.exec(hash);
+  const page = match?.[1] || 'home';
+  const slug = match?.[2] || '';
+  const saved = history.state?.fprRoute;
+  const state = saved?.hash === rawHash ? saved : {};
+  const opts = { historyMode: 'replace', scrollTarget: state.scrollTarget, simpleScreen: simpleSubscreen(state.simpleScreen) };
+  if(page === 'porchtopic' && slug) return openPorchTopic(slug, opts);
+  if(page === 'resource' && slug) return openToolboxResource(slug, opts);
+  if(page === 'story' && !slug && state.storySlug && findStory(state.storySlug)) return openStory(state.storySlug, opts);
+  if(page === 'toolbox' && slug === 'tb-counter') return goTo('toolbox', Object.assign(opts, { scrollTarget: 'tb-counter' }));
+  if(slug) return goTo(DETAIL_PARENT[page] || 'home', opts);
+  const dest = DETAIL_PARENT[page] || page;
+  goTo(document.getElementById('page-' + dest) && dest !== 'maintenance' ? dest : 'home', opts);
+}
+
+try{
   const rawSearch = location.search || '';
-  isAuthCallbackHash = /access_token=|error_description=|type=(magiclink|signup|recovery|invite|email_change)/.test(rawHash);
-  const isAuthCallbackSearch = /(^|[?&])code=|error_description=|(^|[&])error=/.test(rawSearch);
-  window.__fprAuthCallback = (isAuthCallbackHash || isAuthCallbackSearch);
-  initial = isAuthCallbackHash ? 'home' : rawHash.replace('#','') || 'home';
-} catch(err){ initial = 'home'; window.__fprAuthCallback = false; }
-const DETAIL_PARENT = { resource: 'toolbox', story: 'stories', porchtopic: 'porch' };
-if(DETAIL_PARENT[initial]) initial = DETAIL_PARENT[initial];
-if(document.getElementById('page-' + initial)){ goTo(initial, { skipHashUpdate: isAuthCallbackHash }); } else { goTo('home', { skipHashUpdate: isAuthCallbackHash }); }
-/* Typing a different #page into the address bar (no reload) should switch pages too. */
-window.addEventListener('hashchange', () => {
-  let h = '';
-  try { h = (location.hash || '#home').replace('#',''); } catch(err){ return; }
-  if(DETAIL_PARENT[h]) h = DETAIL_PARENT[h];
-  const active = document.querySelector('.page.active');
-  if(active && active.id === 'page-' + h) return;
-  if(document.getElementById('page-' + h)){ goTo(h); } else { goTo('home'); }
-});
+  window.__fprAuthCallback = isAuthRouteHash(location.hash || '') ||
+    /(^|[?&])code=|error_description=|(^|[&])error=/.test(rawSearch);
+  restoreAppLocation(true);
+}catch(_){window.__fprAuthCallback = false;goTo('home',{skipHashUpdate:true});}
+window.addEventListener('popstate', () => restoreAppLocation(false));
+window.addEventListener('hashchange', () => restoreAppLocation(false));
 
 /* ---------- Check-in form ---------- */
 (function(){
