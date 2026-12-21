@@ -38,7 +38,7 @@
 
    If you ever change this file, bump CACHE_VERSION so old copies are
    cleared out. */
-const CACHE_VERSION = 'v41';
+const CACHE_VERSION = 'v42';
 const CORE_CACHE = 'fpr-core-' + CACHE_VERSION;
 const FONT_CACHE = 'fpr-fonts-' + CACHE_VERSION;
 const CORE_FILES = [
@@ -46,6 +46,7 @@ const CORE_FILES = [
   './index.html',
   './section-maintenance.js',
   './simple-view.js',
+  './meeting-finder.js',
   './app-updates.js',
   './founding-supporters.js',
   './supporter-access-status.js',
