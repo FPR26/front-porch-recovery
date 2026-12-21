@@ -143,10 +143,9 @@
   .community-onboard .btn{margin-top:10px; min-height:44px; width:auto;}
 
   /* Support FPR: a quiet, optional section within the Porch Shop. */
-  .support-fpr{scroll-margin-top:110px;}
-  .support-fpr:focus{outline:none;}
+  #support-fpr-title{scroll-margin-top:110px;}
   .support-fpr-panel{background:var(--white); border:1px solid var(--line); border-top:4px solid var(--amber); border-radius:var(--radius-l); padding:clamp(24px,5vw,44px);}
-  .support-fpr-panel h2{font-size:clamp(1.5rem,4vw,2rem); line-height:1.2; max-width:22ch;}
+  .support-fpr-panel h1{font-size:clamp(1.5rem,4vw,2rem); line-height:1.2; max-width:22ch;}
   .support-fpr-free{color:var(--charcoal); font-weight:600; max-width:65ch; margin-top:16px; line-height:1.6;}
   .support-fpr-intro{color:var(--charcoal-soft); max-width:65ch; margin-top:10px; line-height:1.7;}
   .support-fpr-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;}
@@ -2681,20 +2680,22 @@
       <div class="grid grid-4" id="shop-grid"></div>
     </div>
   </section>
-  <!-- Support FPR: optional, after the products. The footer "Support FPR"
-       link scrolls here via data-scroll-target="support-fpr". -->
-  <section class="block bg-cream tight support-fpr" id="support-fpr" aria-labelledby="support-fpr-title" tabindex="-1">
+</section>
+
+<!-- ================= OPTIONAL SUPPORT ================= -->
+<section class="page" id="page-support-fpr" aria-labelledby="support-fpr-title">
+  <section class="block bg-cream tight support-fpr">
     <div class="wrap">
       <div class="support-fpr-panel">
         <p class="hero-eyebrow" style="color:var(--sage-text);">Support FPR</p>
-        <h2 id="support-fpr-title" style="margin-top:10px;">Help Keep the Porch Light On</h2>
+        <h1 id="support-fpr-title" tabindex="-1" style="margin-top:10px;">Help Keep the Porch Light On</h1>
         <p class="support-fpr-free">Front Porch Recovery is free to use. No payment is ever needed to use the recovery tools or the community.</p>
         <p class="support-fpr-intro">Hosting, tools, development, and keeping the app growing take time and money. If FPR has helped you and you’d like to help keep it going, you can contribute here.</p>
         <div class="support-fpr-actions">
           <a class="btn btn-amber" href="https://cash.app/$FPR2026" target="_blank" rel="noopener noreferrer">Support Front Porch Recovery</a>
         </div>
         <p class="support-fpr-helper">Opens Cash App ($FPR2026).<br>Please check that the recipient is Front Porch Recovery before sending.<br>Contributions are optional and are not tax-deductible charitable donations.</p>
-        <p class="support-fpr-secondary">You can also support FPR through the <a href="#books" data-nav="books">books</a> and the <a href="https://frontporchrecovery.etsy.com" target="_blank" rel="noopener noreferrer">shop</a>.</p>
+        <p class="support-fpr-secondary">You can also support FPR through the <a href="#books" data-nav="books">books</a>.</p>
         <p class="support-fpr-note">Support is always optional. Taking care of yourself comes first.</p>
         <div class="supporter-actions"><button type="button" class="btn btn-outline" data-nav="supporter">Explore the membership preview</button></div>
       </div>
@@ -2843,7 +2844,7 @@
     </div>
     <p id="supporter-card-status" class="supporter-preview-note" role="status"></p>
     <button type="button" class="btn btn-outline" id="supporter-card-retry" hidden>Load card samples again</button>
-    <div class="supporter-actions"><button type="button" class="btn btn-outline" data-nav="shop" data-scroll-target="support-fpr">Back to Support FPR</button></div>
+    <div class="supporter-actions"><button type="button" class="btn btn-outline" data-nav="support-fpr" data-scroll-target="support-fpr-title">Back to Support FPR</button></div>
   </div></section>
 </section>
 
@@ -4151,7 +4152,7 @@
         <ul>
           <li><a href="#" data-nav="books">Books</a></li>
           <li><a href="#" data-nav="shop">Porch Shop</a></li>
-          <li><a href="#shop" data-nav="shop" data-scroll-target="support-fpr">Support FPR</a></li>
+          <li><a href="#support-fpr" data-nav="support-fpr" data-scroll-target="support-fpr-title">Support FPR</a></li>
           <li><a href="#supporter" data-nav="supporter">Porch Supporter membership</a></li>
           <li><a href="#" data-nav="music">Music</a></li>
           <li><a href="#" data-nav="stories">Porch Stories</a></li>
@@ -10764,7 +10765,7 @@ const FPRBadge = (function(){
 (function(){
   const M = FPRMilestones, P = FPRBadgePrefs, N = FPRNotify, B = FPRBadge;
   const ASK_WINDOW_DAYS = 14;
-  const QUIET_PAGES = ['home', 'roughday', 'checkin', 'contact'];
+  const QUIET_PAGES = ['home', 'roughday', 'checkin', 'contact', 'support-fpr'];
 
   const modal = document.getElementById('ms-modal');
   if(!modal) return;
