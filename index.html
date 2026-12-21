@@ -10169,7 +10169,7 @@ window.addEventListener('hashchange', () => restoreAppLocation(false));
     pending = false;
     const height = window.visualViewport?.height || window.innerHeight;
     const distance = Math.max(96,Math.min(144,height * .22));
-    let show = mobile.matches && page && !urgentPages.has(page.id) && !document.body.classList.contains('fpr-simple-active') &&
+    let show = mobile.matches && page && !urgentPages.has(page.id) &&
       window.scrollY >= distance && page.getBoundingClientRect().height > height + distance;
     if(show){
       const area = button.getBoundingClientRect();
