@@ -1477,10 +1477,12 @@
     .home-launch{padding:14px 16px 18px;gap:10px;}
     .home-launch > .home-launch-art,.home-quick-tabs .home-mobile-deferred{display:none;}
     .home-mobile-lockup{display:flex;align-items:center;gap:14px;text-align:left;width:min(100%,420px);min-width:0;}
-    .home-mobile-mark{display:block;flex:0 0 82px;width:82px;height:76px;object-fit:contain;}
+    /* Crop the transparent sides from the existing porch mark, not the roof. */
+    .home-mobile-art{position:relative;flex:0 0 clamp(96px,28.2vw,110px);height:76px;overflow:hidden;}
+    .home-mobile-mark{position:absolute;top:0;left:calc(50% + 9px);display:block;width:138px;height:76px;max-width:none;object-fit:contain;transform:translateX(-50%);}
     .home-mobile-wordmark{font:700 clamp(1.23rem,5.4vw,1.68rem)/1.04 Georgia,serif;letter-spacing:-.018em;color:#fff7e2;display:block;}
     .home-mobile-motto{display:block;margin-top:5px;color:#e4d8ba;font-size:.77rem;line-height:1.3;}
-    .home-launch .home-checkin-link{margin:0;width:min(100%,420px);min-height:46px;padding:9px 14px;border-radius:12px;background:#fbefd6;color:#23362b;text-decoration:none;line-height:1.25;}
+    .home-launch .home-checkin-link{justify-content:center;text-align:center;margin:0;width:min(100%,420px);min-height:46px;padding:9px 14px;border-radius:12px;background:#fbefd6;color:#23362b;text-decoration:none;line-height:1.25;}
     .home-launch .home-checkin-link:hover{background:#fff8e7;}
     .home-launch .home-quick-tabs{width:min(100%,420px);margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
     .home-launch .home-quick-tabs a{min-width:0;padding-inline:6px;text-align:center;border-radius:12px;border-color:#e7d7ab;background:transparent;color:#fff7e2;}
@@ -1523,7 +1525,7 @@
     <span class="brand-name">Front Porch Recovery</span>
     <button class="menu-toggle" id="menuCloseBtn" aria-label="Close menu"><span></span></button>
   </div>
-  <div class="links"><p class="menu-group-label">Your daily tools</p><button data-nav="home">Home</button><button data-nav="today">Today</button><button data-nav="myrecovery">My Recovery</button><button data-nav="workbook">Pull Up a Chair Workbook</button><button data-nav="community">Community</button><button data-nav="meetings">Find Support</button>
+  <div class="links"><p class="menu-group-label">Your daily tools</p><button data-nav="home">Home</button><button data-nav="today">Today</button><button data-nav="myrecovery">My Recovery</button><button data-nav="toolbox">Recovery Toolbox</button><button data-nav="workbook">Pull Up a Chair Workbook</button><button data-nav="community">Community</button><button data-nav="meetings">Find Support</button>
 <p class="menu-group-label">Explore</p><button data-nav="porch">The Porch · Topics &amp; reflections</button><button data-nav="stories">Porch Stories</button><button data-nav="music">Music</button><button data-nav="books">Books</button><button data-nav="shop">Porch Shop</button>
 <p class="menu-group-label">About &amp; account</p><button data-nav="supporter">Porch Supporter · Access &amp; benefits</button><button data-nav="about">Our Story</button><button data-nav="contact">Contact</button><button data-nav="app">Get the App</button><button type="button" id="mobile-account-btn" data-account-action="open">Account / Sign In</button></div>
   <div class="foot">
@@ -1550,7 +1552,7 @@
     <h1 id="home-brand-title" class="sr-only">Front Porch Recovery</h1>
     <img id="hero-logo-image" class="home-launch-art" width="900" height="559" alt="" aria-hidden="true" fetchpriority="high">
     <div class="home-mobile-lockup" aria-hidden="true">
-      <img class="home-mobile-mark" data-brand-mark alt="" width="82" height="76">
+      <span class="home-mobile-art"><img class="home-mobile-mark" data-brand-mark alt="" width="110" height="76"></span>
       <div><strong class="home-mobile-wordmark">Front Porch Recovery</strong><span class="home-mobile-motto">One honest day at a time.</span></div>
     </div>
     <a class="home-checkin-link" href="#checkin" data-nav="checkin">Daily Check-In</a>
@@ -3099,7 +3101,7 @@
 <section class="page" id="page-resource">
   <section class="block bg-charcoal tight">
     <div class="wrap">
-      <button type="button" class="btn btn-outline-light" data-nav="toolbox" style="margin-bottom:18px;">&lsaquo; Back to Toolbox</button>
+      <button type="button" class="btn btn-outline-light" data-guide-back style="margin-bottom:18px;">&lsaquo; Back to Toolbox</button>
       <p class="hero-eyebrow" style="color:#A7B8A8;">Recovery Toolbox</p>
       <h1 id="resource-title" style="font-size:1.9rem; color:#fff; margin-top:8px;"></h1>
       <p id="resource-subtitle" style="color:var(--gray); margin-top:10px; max-width:56ch;"></p>
@@ -3108,7 +3110,7 @@
   <section class="block bg-cream">
     <div class="wrap" style="max-width:760px;">
       <div id="resource-body"></div>
-      <button type="button" class="btn btn-outline" data-nav="toolbox" style="margin-top:30px;">&lsaquo; Back to Toolbox</button>
+      <button type="button" class="btn btn-outline" data-guide-back style="margin-top:30px;">&lsaquo; Back to Toolbox</button>
     </div>
   </section>
 </section>
@@ -4291,7 +4293,7 @@
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="#today" data-nav="today">Today</a></li><li><a href="#myrecovery" data-nav="myrecovery">My Recovery</a></li><li><a href="#workbook" data-nav="workbook">Pull Up a Chair Workbook</a></li><li><a href="#community" data-nav="community">Community</a></li><li><a href="#meetings" data-nav="meetings">Find Support</a></li><li><a href="#home" data-nav="home" data-scroll-target="fpr-onboard" id="footer-onboard-replay">Getting started</a></li></ul>
+        <ul><li><a href="#today" data-nav="today">Today</a></li><li><a href="#myrecovery" data-nav="myrecovery">My Recovery</a></li><li><a href="#toolbox" data-nav="toolbox">Recovery Toolbox</a></li><li><a href="#workbook" data-nav="workbook">Pull Up a Chair Workbook</a></li><li><a href="#community" data-nav="community">Community</a></li><li><a href="#meetings" data-nav="meetings">Find Support</a></li><li><a href="#home" data-nav="home" data-scroll-target="fpr-onboard" id="footer-onboard-replay">Getting started</a></li></ul>
       </div>
       <div>
         <h4>Shop &amp; read</h4>
@@ -9185,7 +9187,16 @@ function openToolboxResource(slug, opts){
 
 document.body.addEventListener('click', (e) => {
   const resBtn = e.target.closest('[data-resource]');
-  if(resBtn && !useNativeLinkClick(e,resBtn)){ e.preventDefault(); openToolboxResource(resBtn.dataset.resource); }
+  if(resBtn && !useNativeLinkClick(e,resBtn)){
+    e.preventDefault();
+    const slug = resBtn.dataset.resource;
+    openToolboxResource(slug, { guideEntry: rememberGuideSource(resBtn, slug) });
+  }
+  if(e.target.closest('[data-guide-back]')){
+    e.preventDefault();
+    if(currentGuideSource()) history.back();
+    else goTo('toolbox');
+  }
 });
 
 document.body.addEventListener('click', (e) => {
@@ -9847,6 +9858,67 @@ const mobileNav = document.getElementById('mobile-nav');
 const DETAIL_PARENT = { resource: 'toolbox', story: 'stories', porchtopic: 'porch' };
 const routeSegment = /^[a-z0-9-]+$/;
 let lastRouteSignature = '';
+let activeGuideEntry = 0;
+let guideEntrySequence = 0;
+// Keep filter text, focus, and scroll in this document only. A copied URL,
+// a reload, or a new tab never gets permission to browse back out of the app.
+const guideSources = new Map();
+
+function rememberGuideSource(opener, resourceSlug){
+  if(!findToolboxResource(resourceSlug)) return 0;
+  const stamp = history.state?.fprRoute;
+  if(stamp?.hash !== location.hash) return 0;
+  const topicSlug = /^#porchtopic\/([a-z0-9-]+)$/.exec(stamp.hash)?.[1];
+  const topic = topicSlug && findPorchTopic(topicSlug);
+  const pageId = topic ? 'porchtopic' : (/^#toolbox(?:\/tb-counter)?$/.test(stamp.hash) ? 'toolbox' : '');
+  if(!pageId) return 0;
+  const page = document.getElementById('page-' + pageId);
+  if(!page?.classList.contains('active') || !page.contains(opener)) return 0;
+  const openings = Array.from(page.querySelectorAll('[data-resource]'))
+    .filter(el => el.dataset.resource === resourceSlug);
+  const id = ++guideEntrySequence;
+  try{
+    history.replaceState({ ...history.state, fprRoute: { ...stamp, guideReturn: id } }, '');
+  }catch(_){ return 0; }
+  guideSources.set(id, {
+    hash: stamp.hash, pageId, topicTitle: topic?.title || '', resourceSlug,
+    openerIndex: openings.indexOf(opener), scrollY: window.scrollY,
+    filter: pageId === 'toolbox' ? document.getElementById('toolbox-search')?.value : undefined
+  });
+  return id;
+}
+
+function currentGuideSource(){
+  const stamp = history.state?.fprRoute;
+  const source = stamp?.hash === location.hash && stamp.guideEntry === activeGuideEntry &&
+    guideSources.get(activeGuideEntry);
+  return source && location.hash === '#resource/' + source.resourceSlug ? source : null;
+}
+
+function syncGuideBackLabels(){
+  const source = currentGuideSource();
+  const label = '‹ Back to ' + (source?.topicTitle || 'Toolbox');
+  document.querySelectorAll('[data-guide-back]').forEach(button => { button.textContent = label; });
+}
+
+function restoreGuideSource(source){
+  const page = document.getElementById('page-' + source.pageId);
+  const input = document.getElementById('toolbox-search');
+  if(source.pageId === 'toolbox' && input && typeof source.filter === 'string' && input.value !== source.filter){
+    input.value = source.filter;
+    renderToolbox(source.filter);
+  }
+  const opener = Array.from(page.querySelectorAll('[data-resource]'))
+    .filter(el => el.dataset.resource === source.resourceSlug)[source.openerIndex];
+  const restore = () => {
+    if(location.hash !== source.hash || !page.classList.contains('active')) return;
+    window.scrollTo({top:source.scrollY, behavior:'instant'});
+  };
+  opener?.focus({preventScroll:true});
+  restore();
+  // History traversal may apply its stored scroll after the popstate callback.
+  window.requestAnimationFrame(restore);
+}
 
 function useNativeLinkClick(event, node){
   return node.tagName === 'A' && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
@@ -9856,7 +9928,7 @@ function simpleSubscreen(value){
 }
 function routeSignature(){
   const stamp = history.state?.fprRoute;
-  return JSON.stringify([location.href, stamp?.scrollTarget || '', stamp?.simpleScreen || '', stamp?.storySlug || '']);
+  return JSON.stringify([location.href, stamp?.scrollTarget || '', stamp?.simpleScreen || '', stamp?.storySlug || '', stamp?.guideEntry || 0]);
 }
 function updateAppHistory(pageId, opts){
   if(opts.skipHashUpdate || opts.maintenanceInternal) return;
@@ -9874,6 +9946,9 @@ function updateAppHistory(pageId, opts){
     (prior?.simpleScreen || '') === stamp.simpleScreen && (prior?.storySlug || '') === stamp.storySlug;
   try{
     const method = opts.historyMode === 'replace' || same ? 'replaceState' : 'pushState';
+    if(pageId === 'resource' && opts.guideEntry) stamp.guideEntry = opts.guideEntry;
+    else if(pageId === 'resource' && same && prior?.guideEntry) stamp.guideEntry = prior.guideEntry;
+    if(method === 'replaceState' && prior?.hash === hash && prior?.guideReturn) stamp.guideReturn = prior.guideReturn;
     if(typeof history[method] === 'function') history[method]({ ...history.state, fprRoute: stamp }, '', hash);
     else if(typeof history.replaceState === 'function') history.replaceState({ ...history.state, fprRoute: stamp }, '', hash);
   }catch(_){}
@@ -9885,6 +9960,8 @@ function goTo(pageId, opts){
   if(!document.getElementById('page-' + pageId)) return;
   updateAppHistory(pageId, opts);
   if(window.FPRMaintenance && !window.FPRMaintenance.route(pageId, Object.assign({}, opts, { historyHandled: true }))) return;
+  activeGuideEntry = pageId === 'resource' ? (history.state?.fprRoute?.guideEntry || 0) : 0;
+  if(pageId === 'resource') syncGuideBackLabels();
   if(pageId === 'daily'){ try { renderDaily(getTodaysPorchDay()); } catch(err){} }
   if(pageId === 'home'){ try { renderHomeDaily(); } catch(err){} }
   try {
@@ -9899,7 +9976,9 @@ function goTo(pageId, opts){
     }
   } catch(err){}
   const scrollTarget = opts.scrollTarget ? document.getElementById(opts.scrollTarget) : null;
-  if (scrollTarget && document.getElementById('page-' + pageId).contains(scrollTarget)) {
+  if (opts.guideSource?.pageId === pageId) {
+    restoreGuideSource(opts.guideSource);
+  } else if (scrollTarget && document.getElementById('page-' + pageId).contains(scrollTarget)) {
     scrollTarget.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
     scrollTarget.focus({ preventScroll: true });
   } else {
@@ -9988,7 +10067,11 @@ function restoreAppLocation(force){
   const slug = match?.[2] || '';
   const saved = history.state?.fprRoute;
   const state = saved?.hash === rawHash ? saved : {};
-  const opts = { historyMode: 'replace', scrollTarget: state.scrollTarget, simpleScreen: simpleSubscreen(state.simpleScreen) };
+  const guideSource = !force && activeGuideEntry && state.guideReturn === activeGuideEntry ? guideSources.get(activeGuideEntry) : null;
+  const opts = {
+    historyMode: 'replace', scrollTarget: state.scrollTarget, simpleScreen: simpleSubscreen(state.simpleScreen),
+    guideEntry: state.guideEntry, guideSource: guideSource?.hash === rawHash ? guideSource : null
+  };
   if(page === 'porchtopic' && slug) return openPorchTopic(slug, opts);
   if(page === 'resource' && slug) return openToolboxResource(slug, opts);
   if(page === 'story' && !slug && state.storySlug && findStory(state.storySlug)) return openStory(state.storySlug, opts);
