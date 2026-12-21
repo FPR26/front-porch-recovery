@@ -140,6 +140,7 @@
    current.searchParams.delete('view');
    try{history.replaceState(null,'',current);}catch(_){}
   }
+  window.goTo?.('home',{historyMode:'replace'});
   repaint();window.scrollTo(0,0);fullButton.focus({preventScroll:true});
  }
 
@@ -147,7 +148,11 @@
  document.addEventListener('fpr:pagechange',e=>{
   onHome=e.detail?.page==='home';
   repaint();
-  if(onHome && simple){screen('home',false);returning=false;}
+  if(onHome && simple){
+   const current=e.detail?.simpleScreen;
+   screen(current==='support'||current==='next'?current:'home',Boolean(current));
+   returning=false;
+  } else if(simple && !onHome){returning=true;repaint();}
  });
 
  const client=window.__fprSupabaseClient;
@@ -160,11 +165,18 @@
   const action=e.target.closest('[data-porch-action]')?.dataset.porchAction;
   if(action==='simple'){simple=true;savePref(true);repaint();screen('home');}
   else if(action==='full')toFull();
-  else if(['support','home','next'].includes(action))screen(action);
+  else if(['support','home','next'].includes(action)){
+   if(typeof window.goTo==='function'){window.goTo('home',{simpleScreen:action});if(action==='home')screen('home');}
+   else screen(action);
+  }
   else if(['reach','ground','crisis'].includes(action))go('roughday',supportTargets[action]);
   else if(action==='plan' && !plan.hidden)go('recoveryplan');
   else if(action==='meetings')go('meetings','ms-find-title');
   else if(action==='checkin')go(action);
  });
+ if(simple && onHome){
+  const saved=history.state?.fprRoute;
+  if(saved?.hash===location.hash && ['support','next'].includes(saved.simpleScreen)) screen(saved.simpleScreen,false);
+ }
  repaint();
 })();

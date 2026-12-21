@@ -34,7 +34,7 @@ function createController(win,doc){
   requested={id,opts:opts || {}};shown=false;notice();
   if(!keyFor(id))return true;
   if(!loaded || (rows.get(keyFor(id))?.enabled && !admin)){
-   if(!opts?.skipHashUpdate){try{win.history.replaceState(null,'','#'+id);}catch(_){}}
+   if(!opts?.skipHashUpdate && !opts?.historyHandled){try{win.history.replaceState(null,'','#'+id);}catch(_){}}
    draw(!loaded);return false;
   }
   return true;
