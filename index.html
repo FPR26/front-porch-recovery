@@ -144,10 +144,15 @@
 
   /* Support FPR: a quiet, optional section within the Porch Shop. */
   #support-fpr-title{scroll-margin-top:110px;}
-  .home-porch-support{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;}
-  .home-porch-support>div{flex:1 1 19rem;min-width:0;}
-  .home-porch-support p{margin-top:6px;max-width:54ch;}
-  @media(max-width:479px){.home-porch-support>.btn{width:100%;}}
+  .home-porch-support{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:22px;padding:clamp(20px,4vw,32px);border:1px solid #806641;border-radius:var(--radius-l);background:radial-gradient(ellipse at 32px 24px,#70502e 0%,#453e2b 31%,transparent 67%),linear-gradient(120deg,#333528,#20372e);color:#fff5e5;}
+  .home-porch-support-mark{display:grid;place-items:center;flex:0 0 64px;width:64px;height:64px;border:1px solid #b18b55;border-radius:50%;background:#503c26;color:#ffce87;}
+  .home-porch-support-mark svg{width:34px;height:34px;}
+  .home-porch-support-copy{flex:1 1 17rem;min-width:0;}
+  .home-porch-support h3{color:#fff5e5;font-size:clamp(1.22rem,2.4vw,1.55rem);line-height:1.22;}
+  .home-porch-support p{color:#f2e6d3;margin-top:8px;max-width:52ch;}
+  .home-porch-support>.btn{flex-shrink:0;max-width:100%;}
+  .home-porch-support>.btn:focus-visible{outline:2px solid #fff5e5;outline-offset:4px;}
+  @media(max-width:540px){.home-porch-support{gap:12px;}.home-porch-support-mark{flex-basis:46px;width:46px;height:46px;}.home-porch-support-mark svg{width:27px;height:27px;}.home-porch-support-copy{flex-basis:calc(100% - 58px);}.home-porch-support>.btn{width:100%;}}
   .support-fpr-panel{background:var(--white); border:1px solid var(--line); border-top:4px solid var(--amber); border-radius:var(--radius-l); padding:clamp(24px,5vw,44px);}
   .support-fpr-panel h1{font-size:clamp(1.5rem,4vw,2rem); line-height:1.2; max-width:22ch;}
   .support-fpr-free{color:var(--charcoal); font-weight:600; max-width:65ch; margin-top:16px; line-height:1.6;}
@@ -1516,12 +1521,17 @@
           <button class="card-link" data-nav="music" style="background:none; border:none; padding:0; cursor:pointer; text-align:left;">Listen now</button>
         </div>
       </div>
-      <aside class="card home-porch-support" aria-labelledby="home-porch-support-title">
-        <div>
+      <aside class="home-porch-support" aria-labelledby="home-porch-support-title">
+        <span class="home-porch-support-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M17 9a3 3 0 0 1 6 0m-11 5 4-5h8l4 5H12Zm2 0 1 14h10l1-14M13 31h14m-7-13v6M7 17l-3-1m3 8-3 1m29-8 3-1m-3 8 3 1"/>
+          </svg>
+        </span>
+        <div class="home-porch-support-copy">
           <h3 id="home-porch-support-title">Help keep the porch light on</h3>
           <p>If the Porch has helped you and you’d like to give back, your support helps keep the recovery tools free. It’s always optional.</p>
         </div>
-        <a class="btn btn-outline" href="#support-fpr" data-nav="support-fpr" data-scroll-target="support-fpr-title">Support the Porch</a>
+        <a class="btn btn-amber" href="#support-fpr" data-nav="support-fpr" data-scroll-target="support-fpr-title">Support the Porch</a>
       </aside>
     </div>
   </section>
