@@ -101,7 +101,7 @@
   /* ONBOARD-1: Home "Start here" card */
   .onboard-card{background:var(--white); border:1px solid var(--line); border-left:4px solid var(--sage); border-radius:var(--radius-l); padding:clamp(18px,4vw,28px); scroll-margin-top:110px;}
   .onboard-card:focus{outline:none;}
-  #app-update-notice[hidden],#community-growth-admin[hidden]{display:none !important;}
+  #app-update-notice[hidden],#community-growth-admin[hidden],#supporter-sandbox[hidden],#maintenance-admin-preview[hidden]{display:none !important;}
   #app-update-notice{position:fixed;z-index:900;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:16px;right:16px;max-width:580px;margin:auto;padding:18px;background:var(--white);border:2px solid var(--sage-deep);border-radius:16px;box-shadow:var(--shadow);}
   #app-update-notice h2{font-size:1.15rem;}
   #app-update-notice p{margin-top:8px;line-height:1.5;}
@@ -12832,7 +12832,7 @@ const FPRBadge = (function(){
     growthAdmin.open = false;
   }
   async function loadGrowthAdminPreview(){
-    if (!client || !currentSession) { clearGrowthAdminPreview(); return; }
+    if (!new URLSearchParams(location.search).has("community-preview","1") || !client || !currentSession) { clearGrowthAdminPreview(); return; }
     const userId = currentSession.user.id;
     if (growthAdminUserId === userId) return;
     growthAdminUserId = userId;
@@ -19753,18 +19753,19 @@ function drawCommunityCelebration(ctx, logo, count, isPreview){
   const panel=document.getElementById('supporter-sandbox');
   const status=document.getElementById('supporter-sandbox-status');
   const client=window.__fprSupabaseClient;
-  if(!panel || !status || !client)return;
+  if(!panel || !status || !client || !new URLSearchParams(location.search).has('membership-tools','1'))return;
   let revision=0,admin=false,busy=false;
   const buttons=panel.querySelectorAll('[data-member-action]');
   function disable(value){buttons.forEach(b=>b.disabled=value);}
   async function identity(){
     const seq=++revision;admin=false;panel.hidden=true;status.textContent='';
+    if(!document.getElementById('page-supporter').classList.contains('active'))return;
     const session=await client.auth.getSession();
     if(seq!==revision || !session.data?.session)return;
     const result=await client.rpc('is_admin');
     if(seq!==revision || result.error || result.data!==true)return;
     admin=true;panel.hidden=false;
-    if(window.location.search==='?membership-tools=1')panel.scrollIntoView({block:'start'});
+    panel.scrollIntoView({block:'start'});
     status.textContent='Checking your current sandbox subscription…';
     if(!busy){busy=true;disable(true);try{await refreshStatus(seq)}catch(_){if(seq===revision)status.textContent='Could not refresh the sandbox subscription. Use Refresh test status to try again.';}finally{busy=false;disable(false);}}
   }
@@ -19797,7 +19798,7 @@ function drawCommunityCelebration(ctx, logo, count, isPreview){
     finally{busy=false;disable(false);}
   }));
   client.auth.onAuthStateChange(()=>{++revision;admin=false;panel.hidden=true;status.textContent='';setTimeout(()=>identity().catch(()=>{}),0);});
-  document.addEventListener('fpr:pagechange',e=>{if(e.detail?.page==='supporter')identity().catch(()=>{});});
+  document.addEventListener('fpr:pagechange',()=>identity().catch(()=>{}));
   identity().catch(()=>{});
 })();
 
