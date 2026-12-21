@@ -274,6 +274,24 @@
   }
   #roughday-fab svg{width:16px;height:16px;flex:none;}
 
+  /* A separate left-side shortcut keeps the urgent action clear on phones. */
+  #back-to-top-fab{display:none;}
+  @media(max-width:640px){
+    #back-to-top-fab{
+      position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:54;
+      display:grid;place-items:center;width:44px;height:44px;padding:0;
+      border:1px solid #e4d8ba;border-radius:50%;background:#263a2e;color:#fff8e7;box-shadow:var(--shadow);
+      visibility:hidden;pointer-events:none;
+    }
+    #back-to-top-fab[data-visible]{visibility:visible;pointer-events:auto;}
+    #back-to-top-fab:focus-visible{outline:2px solid #f6c76e;outline-offset:3px;}
+    #back-to-top-fab svg{display:block;width:22px;height:22px;}
+    body.fpr-simple-active #back-to-top-fab,
+    body:has(#mobile-nav.open,.ms-modal:not([hidden]),dialog[open],main :is(input,textarea,[contenteditable="true"]):focus) #back-to-top-fab{
+      visibility:hidden;pointer-events:none;
+    }
+  }
+
   .hero-eyebrow{color:var(--sage);font-weight:600;font-size:.85rem;}
 
   /* ---------- Generic sections ---------- */
@@ -1537,6 +1555,9 @@
 <button id="roughday-fab" data-nav="roughday" aria-label="I'm having a rough day — get support">
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7.2-4.5-9.6-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.6 12c-2.4 4.5-9.6 9-9.6 9Z" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/></svg>
   Rough day?
+</button>
+<button id="back-to-top-fab" type="button" data-back-to-top aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 7h14M6 14l6-6 6 6M12 8v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
 <main id="main">
@@ -10132,6 +10153,59 @@ window.addEventListener('hashchange', () => restoreAppLocation(false));
     observer.observe(checkinLink);
   }
   queue();
+})();
+
+/* Show the phone shortcut after some scrolling, but never park it over
+   a link, form field, or another action. The existing Back to top handler
+   moves focus, honors reduced motion, and leaves history untouched. */
+(function(){
+  const button = document.getElementById('back-to-top-fab');
+  const footer = document.querySelector('footer');
+  const mobile = window.matchMedia('(max-width:640px)');
+  const urgentPages = new Set(['page-roughday','page-maintenance']);
+  const controls = 'button,a[href],input:not([type="hidden"]),select,textarea,label[for],summary,[role="button"],[tabindex="0"]';
+  let page, pending = false;
+  function check(){
+    pending = false;
+    const height = window.visualViewport?.height || window.innerHeight;
+    const distance = Math.max(96,Math.min(144,height * .22));
+    let show = mobile.matches && page && !urgentPages.has(page.id) &&
+      window.scrollY >= distance && page.getBoundingClientRect().height > height + distance;
+    if(show){
+      const area = button.getBoundingClientRect();
+      function blocks(region){
+        if(!region) return false;
+        return Array.from(region.querySelectorAll(controls)).some(control =>
+          Array.from(control.getClientRects()).some(rect => rect.width && rect.height &&
+            rect.left < area.right + 4 && rect.right > area.left - 4 &&
+            rect.top < area.bottom + 4 && rect.bottom > area.top - 4));
+      }
+      show = !blocks(page) && !blocks(footer);
+    }
+    button.toggleAttribute('data-visible',Boolean(show));
+  }
+  function queue(){
+    if(!pending){pending=true;window.requestAnimationFrame(check);}
+  }
+  const observer = 'ResizeObserver' in window ? new ResizeObserver(queue) : null;
+  function changePage(){
+    const active = document.querySelector('main .page.active');
+    if(active !== page){
+      if(page) observer?.unobserve(page);
+      page = active;
+      if(page) observer?.observe(page);
+      button.removeAttribute('data-visible');
+    }
+    queue();
+  }
+  if(footer) observer?.observe(footer);
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue,{passive:true});
+  window.addEventListener('pageshow',changePage);
+  window.visualViewport?.addEventListener('resize',queue,{passive:true});
+  window.visualViewport?.addEventListener('scroll',queue,{passive:true});
+  document.addEventListener('fpr:pagechange',changePage);
+  changePage();
 })();
 
 /* ---------- Check-in form ---------- */
