@@ -1465,6 +1465,33 @@
     #porch-topics-grid .porch-topic-card,#home-nav-grid .home-nav-card,#page-home [data-porch-feature]{outline-offset:2px;}
   }
 </style>
+<style id="fpr-home-meeting-focus">
+  .home-mobile-lockup,.mobile-checkin-support{display:none;}
+  .meeting-jumps[hidden]{display:none;}
+  .meeting-jumps{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .meeting-jumps .btn{min-height:44px;white-space:normal;line-height:1.25;}
+  .meeting-jumps .btn-outline-light:focus-visible,.home-launch a:focus-visible{outline:3px solid #f6c76e;outline-offset:3px;}
+  #ms-online-title,#ms-country-title{scroll-margin-top:118px;}
+  .ms-finder-group h3:focus{outline:2px solid var(--sage-dark);outline-offset:4px;border-radius:4px;}
+  @media(max-width:640px){
+    .home-launch{padding:14px 16px 18px;gap:10px;}
+    .home-launch > .home-launch-art,.home-quick-tabs .home-mobile-deferred{display:none;}
+    .home-mobile-lockup{display:flex;align-items:center;gap:14px;text-align:left;width:min(100%,420px);min-width:0;}
+    .home-mobile-mark{display:block;flex:0 0 82px;width:82px;height:76px;object-fit:contain;}
+    .home-mobile-wordmark{font:700 clamp(1.23rem,5.4vw,1.68rem)/1.04 Georgia,serif;letter-spacing:-.018em;color:#fff7e2;display:block;}
+    .home-mobile-motto{display:block;margin-top:5px;color:#e4d8ba;font-size:.77rem;line-height:1.3;}
+    .home-launch .home-checkin-link{margin:0;width:min(100%,420px);min-height:46px;padding:9px 14px;border-radius:12px;background:#fbefd6;color:#23362b;text-decoration:none;line-height:1.25;}
+    .home-launch .home-checkin-link:hover{background:#fff8e7;}
+    .home-launch .home-quick-tabs{width:min(100%,420px);margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .home-launch .home-quick-tabs a{min-width:0;padding-inline:6px;text-align:center;border-radius:12px;border-color:#e7d7ab;background:transparent;color:#fff7e2;}
+    .home-launch .home-quick-tabs a:hover{background:#3b4c3d;}
+    body.fpr-home-urgent-visible #roughday-fab,body:has(#page-checkin.active) #roughday-fab{display:none;}
+    body:has(#page-checkin.active) .mobile-checkin-support{display:flex;justify-content:center;padding:3px 12px;background:#e5eddf;border-top:1px solid #cbd8ca;}
+    .mobile-checkin-support .home-rough-link{min-height:44px;}
+    .meeting-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .meeting-jumps .btn{padding-inline:8px;max-width:100%;text-align:center;}
+  }
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -1487,6 +1514,7 @@
       </button>
     </div>
   </div>
+  <div class="mobile-checkin-support"><a class="home-rough-link" href="#roughday" data-nav="roughday" data-scroll-target="roughday-quick-support">I need support now</a></div>
 </header>
 
 <div id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu">
@@ -1515,19 +1543,23 @@
 <!-- ================= HOME ================= -->
 <section class="page active" id="page-home">
   <div class="home-now-actions">
-    <a class="home-rough-link" href="#roughday" data-nav="roughday" data-scroll-target="roughday-quick-support">I need support now</a>
+    <a class="home-rough-link" id="home-urgent-link" href="#roughday" data-nav="roughday" data-scroll-target="roughday-quick-support">I need support now</a>
   </div>
   <section class="home-launch" aria-labelledby="home-brand-title">
     <h1 id="home-brand-title" class="sr-only">Front Porch Recovery</h1>
     <img id="hero-logo-image" class="home-launch-art" width="900" height="559" alt="" aria-hidden="true" fetchpriority="high">
-    <nav class="home-quick-tabs" aria-label="Go straight to your tools">
-      <a href="#today" data-nav="today">Today</a>
-      <a href="#myrecovery" data-nav="myrecovery">My Recovery</a>
-      <a href="#workbook" data-nav="workbook" id="home-workbook-link">Pull Up a Chair Workbook</a>
-      <a href="#community" data-nav="community">Community</a>
-      <a href="#meetings" data-nav="meetings">Find Support</a>
-    </nav>
+    <div class="home-mobile-lockup" aria-hidden="true">
+      <img class="home-mobile-mark" data-brand-mark alt="" width="82" height="76">
+      <div><strong class="home-mobile-wordmark">Front Porch Recovery</strong><span class="home-mobile-motto">One honest day at a time.</span></div>
+    </div>
     <a class="home-checkin-link" href="#checkin" data-nav="checkin">Daily Check-In</a>
+    <nav class="home-quick-tabs" aria-label="Go straight to your tools">
+      <a href="#meetings" data-nav="meetings">Find a meeting</a>
+      <a href="#myrecovery" data-nav="myrecovery">My Recovery</a>
+      <a class="home-mobile-deferred" href="#today" data-nav="today">Today</a>
+      <a class="home-mobile-deferred" href="#workbook" data-nav="workbook" id="home-workbook-link">Pull Up a Chair Workbook</a>
+      <a class="home-mobile-deferred" href="#community" data-nav="community">Community</a>
+    </nav>
   </section>
 
   <!-- ONBOARD-1: lightweight "Start here" card. Built by the onboarding
@@ -2577,16 +2609,29 @@
      list) for everyone, plus a signed-in, account-private weekly support
      plan. Built by the Meetings & Support script (textContent only). -->
 <section class="page" id="page-meetings">
-<section class="block bg-cream tight"><div class="wrap"><h2>Support shortcuts</h2><p>Front Porch Recovery is independent and is not affiliated with, sponsored by, or endorsed by the organizations listed. Names identify outside resources; their names, logos, and materials belong to their respective owners. Listing a link does not establish a partnership.</p><nav class="area-links" aria-label="Find Support"><button class="btn btn-outline" type="button" data-nav="roughday">Rough day?</button><button class="btn btn-outline" type="button" data-nav="resources">Resources</button><button class="btn btn-outline" type="button" data-nav="toolbox">Recovery Toolbox</button><button class="btn btn-outline" type="button" data-nav="recoveryplan">My Recovery Plan</button></nav></div></section>  <section class="block bg-charcoal tight">
+  <section class="block bg-charcoal tight">
     <div class="wrap mr-wrap">
-      <p class="hero-eyebrow" style="color:#A7B8A8;">Any program, any kind of support</p>
-      <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">Meetings &amp; Support</h1>
-      <p style="color:var(--gray); margin-top:10px; max-width:58ch;">Find meetings or make a plan for the week.</p>
+      <p class="hero-eyebrow" style="color:#A7B8A8;">Meetings &amp; Support</p>
+      <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">Find a Meeting</h1>
+      <p style="color:var(--gray); margin-top:10px; max-width:58ch;">Find online and local recovery meetings. No sign-in needed.</p>
+      <nav class="meeting-jumps" id="ms-meeting-jumps" aria-label="Jump to meeting options" hidden>
+        <button class="btn btn-outline-light" type="button" data-nav="meetings" data-scroll-target="ms-online-title">Online meetings</button>
+        <button class="btn btn-outline-light" type="button" data-nav="meetings" data-scroll-target="ms-country-title">Local meetings</button>
+      </nav>
     </div>
   </section>
 
   <section class="block bg-cream">
     <div class="wrap mr-wrap">
+      <section class="form-card mr-card" id="ms-find" aria-labelledby="ms-find-title">
+        <h2 id="ms-find-title" tabindex="-1">Meeting directories</h2>
+        <p class="mr-muted">Find online and in-person meetings. Links open each organization’s own site in a new tab.</p>
+        <ul class="ms-links" id="ms-links"></ul>
+        <p class="mr-muted"><button type="button" class="mr-link" data-nav="resources" data-res-cat="meetings">More meeting finders in Resources →</button> · <button type="button" class="mr-link" data-nav="resources">Browse all resources →</button></p>
+        <p class="mr-muted"><button type="button" class="mr-link" data-resource="finding-meetings">Read our guide to finding meetings</button></p>
+        <p class="mr-muted">If you’re in crisis, call or text <a class="ms-crisis" href="tel:988">988</a>. In an emergency, call <a class="ms-crisis" href="tel:911">911</a>.</p>
+      </section>
+
       <div class="form-card mr-card" id="ms-signedout">
         <h2>Plan your week of support</h2>
         <p>Sign in to build a private weekly support plan. Meetings and resources are open to everyone.</p>
@@ -2663,14 +2708,7 @@
         </form>
       </div>
 
-      <section class="form-card mr-card" id="ms-find" aria-labelledby="ms-find-title">
-        <h2 id="ms-find-title" tabindex="-1">Find Support</h2>
-        <p class="mr-muted">Meeting finders and recovery resources. Links open the organization’s own site in a new tab.</p>
-        <ul class="ms-links" id="ms-links"></ul>
-        <p class="mr-muted"><button type="button" class="mr-link" data-nav="resources" data-res-cat="meetings">More meeting finders in Resources →</button> · <button type="button" class="mr-link" data-nav="resources">Browse all resources →</button></p>
-        <p class="mr-muted"><button type="button" class="mr-link" data-resource="finding-meetings">Read our guide to finding meetings</button></p>
-        <p class="mr-muted">If you’re in crisis, call or text <a class="ms-crisis" href="tel:988">988</a>. In an emergency, call <a class="ms-crisis" href="tel:911">911</a>.</p>
-      </section>
+
 
       <section class="form-card mr-card" id="ms-people" aria-labelledby="ms-people-title" hidden>
         <h2 id="ms-people-title">People I can reach out to</h2>
@@ -2678,6 +2716,7 @@
       </section>
     </div>
   </section>
+  <section class="block bg-cream tight" aria-label="More support options"><div class="wrap"><h2>Support shortcuts</h2><p>Front Porch Recovery is independent and is not affiliated with, sponsored by, or endorsed by the organizations listed. Names identify outside resources; their names, logos, and materials belong to their respective owners. Listing a link does not establish a partnership.</p><nav class="area-links" aria-label="Find Support"><button class="btn btn-outline" type="button" data-nav="roughday">Rough day?</button><button class="btn btn-outline" type="button" data-nav="resources">Resources</button><button class="btn btn-outline" type="button" data-nav="toolbox">Recovery Toolbox</button><button class="btn btn-outline" type="button" data-nav="recoveryplan">My Recovery Plan</button></nav></div></section>
   <nav class="wrap fpr-page-end" aria-label="Page shortcuts"><button type="button" class="btn btn-outline" data-back-to-top>Back to top</button></nav>
 </section>
 
@@ -9966,6 +10005,36 @@ try{
 }catch(_){window.__fprAuthCallback = false;goTo('home',{skipHashUpdate:true});}
 window.addEventListener('popstate', () => restoreAppLocation(false));
 window.addEventListener('hashchange', () => restoreAppLocation(false));
+
+/* On phone Home, don't cover the first choices with a second urgent button.
+   Fail open: when visibility is uncertain, leave the floating action available. */
+(function(){
+  const link = document.getElementById('home-urgent-link');
+  const home = document.getElementById('page-home');
+  const header = document.querySelector('header.site');
+  const fab = document.getElementById('roughday-fab');
+  if(!link || !home || !fab || typeof window.requestAnimationFrame !== 'function') return;
+  let pending = false;
+  function check(){
+    pending = false;
+    const target = link.getBoundingClientRect();
+    const stickyBottom = header?.getBoundingClientRect().bottom || 0;
+    const visible = home.classList.contains('active') && target.width > 0 && target.height > 0 &&
+      target.top >= Math.max(0, stickyBottom) - 1 && target.bottom <= window.innerHeight &&
+      document.activeElement !== fab;
+    document.body.classList.toggle('fpr-home-urgent-visible', visible);
+  }
+  function queue(){
+    if(!pending){pending = true;window.requestAnimationFrame(check);}
+  }
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue,{passive:true});
+  window.addEventListener('pageshow',queue);
+  document.addEventListener('fpr:pagechange',queue);
+  fab.addEventListener('blur',queue);
+  if('IntersectionObserver' in window) new IntersectionObserver(queue,{threshold:[0,1]}).observe(link);
+  queue();
+})();
 
 /* ---------- Check-in form ---------- */
 (function(){
