@@ -163,7 +163,8 @@
   else if(['support','home','next'].includes(action))screen(action);
   else if(['reach','ground','crisis'].includes(action))go('roughday',supportTargets[action]);
   else if(action==='plan' && !plan.hidden)go('recoveryplan');
-  else if(action==='checkin' || action==='meetings')go(action);
+  else if(action==='meetings')go('meetings','ms-find-title');
+  else if(action==='checkin')go(action);
  });
  repaint();
 })();

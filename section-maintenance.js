@@ -69,8 +69,10 @@ root.FPRMaintenance=createController(root,root.document);
  const base=new URL('./',document.currentScript.src);
  function loadSimpleView(){
   if(!document.getElementById('page-home'))return;
-  const script=document.createElement('script');script.src=new URL('simple-view.js',base).href;
-  document.head.append(script);
+  for(const file of ['simple-view.js','meeting-finder.js']){
+   const script=document.createElement('script');script.src=new URL(file,base).href;
+   document.head.append(script);
+  }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadSimpleView,{once:true});
  else loadSimpleView();
