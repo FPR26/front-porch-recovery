@@ -37,7 +37,7 @@
 
    If you ever change this file, bump CACHE_VERSION so old copies are
    cleared out. */
-const CACHE_VERSION = 'v57';
+const CACHE_VERSION = 'v58';
 const CORE_CACHE = 'fpr-core-' + CACHE_VERSION;
 const FONT_CACHE = 'fpr-fonts-' + CACHE_VERSION;
 const CORE_FILES = [
@@ -70,7 +70,17 @@ const CORE_FILES = [
   './victory-reached-out-thumb.jpg',
   './victory-reached-out.jpg',
   './victory-overcame-thumb.jpg',
-  './victory-overcame.jpg'
+  './victory-overcame.jpg',
+  './victory-porch-blank.jpg',
+  './victory-porch-blank-thumb.jpg',
+  './victory-trail-blank.jpg',
+  './victory-trail-blank-thumb.jpg',
+  './victory-storm.jpg',
+  './victory-storm-thumb.jpg',
+  './victory-door.jpg',
+  './victory-door-thumb.jpg',
+  './badge-mountain-sunrise.jpg',
+  './badge-mountain-sunrise-thumb.jpg'
 ];
 const BADGE_CACHE = 'fpr-badges-' + CACHE_VERSION;
 const NETWORK_TIMEOUT_MS = 4000;
