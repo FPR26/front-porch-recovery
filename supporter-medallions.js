@@ -16,7 +16,7 @@
  async function canAccess(client,session){
   if(!session)return false;
   const {data,error}=await client.rpc('get_my_supporter_benefits');
-  return !error && data?.can_write===true && ['no_charge','paid'].includes(data.access_source) && Date.parse(data.access_until)>Date.now();
+  return !error && data?.can_write===true && ['no_charge','paid','promo'].includes(data.access_source) && Date.parse(data.access_until)>Date.now();
  }
  async function render({client,session,milestone,url,anonKey,fetcher=window.fetch.bind(window)}){
   const key=keyFor(milestone);

@@ -1385,7 +1385,7 @@
      read or write Recovery Counter or Daily Check-In data, which stay
      on-device as before. See supabase/README.md for the backend contract. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<style>[data-founding-offer][hidden]{display:none!important}</style>
+<style>[data-founding-offer][hidden],#supporter-promo[hidden],#supporter-promo [hidden]{display:none!important}</style>
 <style>.area-links{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.recovery-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.menu-group-label{color:var(--amber);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin:20px 0 6px}.access-summary{padding:16px;border-left:4px solid var(--amber);background:var(--cream);color:var(--charcoal);font-weight:600;margin:16px 0}#workbook-continue{margin:8px 0 16px}#page-workbook h1{margin-top:20px}@media(max-width:640px){.recovery-hub{grid-template-columns:1fr}.area-links .btn{min-height:48px;white-space:normal}.desktop-nav{display:none}}</style>
 <style>
 /* One porch panel: artwork and wordmark, then shortcuts, then Daily Check-In. */
@@ -3079,6 +3079,22 @@
   </div></section>
   <section class="block bg-cream"><div class="wrap">
     <p class="access-summary" data-supporter-access-status role="status">Checking supporter access…</p><p class="tag" id="supporter-payment-state">Membership preview · payments are not open</p>
+
+    <section class="supporter-panel" id="supporter-promo" hidden style="margin:24px 0;" aria-labelledby="supporter-promo-title">
+      <h2 id="supporter-promo-title">Claim a free year of Porch Supporter</h2>
+      <p>Have a promo code? Claim one year from the day you redeem it, including the workbook, supporter card collection, and milestone medallions. No card, no charge, and no automatic renewal. Your free recovery tools stay free.</p>
+      <p>New claims end before January 22, 2027 (Mountain Time). After that, a year already claimed keeps its own end date.</p>
+      <p id="supporter-promo-status" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn-outline" id="supporter-promo-signin" hidden>Sign in or create a free account</button>
+      <form id="supporter-promo-form" hidden>
+        <div class="field">
+          <label for="supporter-promo-code">Promo code</label>
+          <input id="supporter-promo-code" type="text" maxlength="32" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Claim my free year</button>
+      </form>
+      <button type="button" class="btn btn-outline" id="supporter-promo-guide" hidden>Download your Early Sobriety Survival Guide (PDF)</button>
+    </section>
 
     <section class="supporter-panel" data-founding-offer hidden style="margin:24px 0;" aria-labelledby="founding-supporter-title">
       <h2 id="founding-supporter-title">Your first year on us</h2>
@@ -20279,6 +20295,84 @@ function drawCommunityCelebration(ctx, logo, count, isPreview){
   });
 })();
 
+
+(function initSupporterPromo(){
+ const client=window.__fprSupabaseClient, panel=document.getElementById('supporter-promo');
+ if(!client||!panel)return;
+ const form=document.getElementById('supporter-promo-form'), input=document.getElementById('supporter-promo-code'),
+   submit=form.querySelector('[type=submit]'), signin=document.getElementById('supporter-promo-signin'),
+   guide=document.getElementById('supporter-promo-guide'), message=document.getElementById('supporter-promo-status');
+ const active=()=>document.getElementById('page-supporter').classList.contains('active');
+ const say=text=>message.textContent=text;
+ let generation=0, state=null, signed=false, busy=false;
+ function reset(){state=null;signed=false;busy=false;form.hidden=true;signin.hidden=true;guide.hidden=true;submit.disabled=false;guide.disabled=false;input.value='';say('');}
+ function render(){if(!state)return;
+   const redeemed=!!state.redeemed_at;
+   form.hidden=!signed || !state.open || redeemed;
+   signin.hidden=signed || !state.open;
+   if(redeemed && Date.parse(state.access_until)>Date.now())
+     say('Your free year is active through '+new Date(state.access_until).toLocaleDateString()+'. It does not renew automatically.');
+   else if(redeemed)say('This account already claimed a free year. Your saved workbook answers remain readable.');
+   else if(!state.open)say('This promo is not accepting new redemptions.');
+   else if(!signed)say('Sign in with a confirmed FPR account to claim. One free year per account.');
+   else say('Enter your code. No payment details are needed.');
+ }
+ async function load(){
+   const gen=++generation;reset();
+   if(!active())return;
+   try{
+     const [user,status]=await Promise.all([client.auth.getSession(),client.rpc('get_supporter_promo_status')]);
+     if(gen!==generation || !active())return;
+     if(status.error || !status.data){panel.hidden=true;return;}
+     state=status.data;signed=!!user.data?.session?.user;
+     panel.hidden=false;render();
+     if(signed && state.redeemed_at && Date.parse(state.access_until)>Date.now()){
+       const info=await client.rpc('get_annual_guide_status');
+       if(gen===generation && active() && !info.error && info.data?.eligible===true && info.data?.available===true)guide.hidden=false;
+     }
+   }catch(_){if(gen===generation)panel.hidden=true;}
+ }
+ signin.addEventListener('click',()=>document.getElementById('header-account-btn')?.click());
+ form.addEventListener('submit',async event=>{
+   event.preventDefault();
+   if(!signed||!state?.open||state.redeemed_at||busy||!active())return;
+   const gen=generation, code=input.value.trim();if(!code)return;
+   busy=true;submit.disabled=true;say('Checking your code…');
+   try{
+     const response=await client.rpc('redeem_my_supporter_promo',{p_code:code});
+     if(gen!==generation||!active())return;
+     if(response.error)throw Error('Unavailable');
+     const result=response.data;
+     if(result?.status==='redeemed'||result?.status==='already_redeemed'){
+       input.value='';
+       document.dispatchEvent(new CustomEvent('fpr:membershipchange'));
+       await load();return;
+     }
+     if(result?.status==='closed'){state.open=false;render();return;}
+     if(result?.status==='sign_in_required'){say('Sign in with a confirmed FPR account and try again.');return;}
+     if(result?.status==='invalid_code'){say('That code is not valid. Check the spelling and try again.');return;}
+     throw Error('Unavailable');
+   }catch(_){if(gen===generation)say('Could not check the promo code. Reconnect and try again. No payment was made.');}
+   finally{if(gen===generation){busy=false;submit.disabled=false;}}
+ });
+ guide.addEventListener('click',async()=>{
+   if(!signed||guide.hidden||guide.disabled||!active())return;
+   const gen=generation;guide.disabled=true;say('Preparing your PDF…');
+   try{
+     const result=await client.functions.invoke('annual-survival-guide',{body:{}});
+     if(gen!==generation||!active())return;
+     if(result.error || !(result.data instanceof Blob) || !result.data.size)throw Error('Unavailable');
+     const url=URL.createObjectURL(result.data),link=document.createElement('a');
+     link.href=url;link.download='Early-Sobriety-Survival-Guide.pdf';document.body.append(link);link.click();link.remove();
+     setTimeout(()=>URL.revokeObjectURL(url),60000);say('Download started.');
+   }catch(_){if(gen===generation)say('Could not download the guide. Please try again when connected.');}
+   finally{if(gen===generation)guide.disabled=false;}
+ });
+ client.auth.onAuthStateChange(()=>{++generation;reset();setTimeout(load,0);});
+ document.addEventListener('fpr:pagechange',load);
+ load();
+})();
+
 (function initProductionMembership(){
  const client=window.__fprSupabaseClient,panel=document.getElementById('supporter-live-membership');
  if(!client || !panel)return;
@@ -20458,6 +20552,7 @@ function drawCommunityCelebration(ctx, logo, count, isPreview){
    const end=response.data.access_until?' through '+new Date(response.data.access_until).toLocaleDateString():'';
    if(!allowed)status.textContent='Collection access is not active. Free sample downloads are still available below.';
    else if(response.data.access_source==='sandbox')status.textContent='Sandbox collection test access'+end+'. '+(response.data.cancellation_scheduled?'Cancellation is scheduled. ':'')+'No real paid membership is active.';
+   else if(response.data.access_source==='promo')status.textContent='Free promo collection access'+end+'. No renewal or charge.';
    else if(response.data.access_source==='paid')status.textContent='Paid collection access'+end+'. '+(response.data.cancellation_scheduled?'Cancellation is scheduled. ':'')+'Your downloads contain no private information.';
    else if(response.data.access_source==='admin')status.textContent='Admin collection access. Choose any of the six designs.';
    else status.textContent='No-charge collection access'+end+'. No subscription is required.';
@@ -20550,7 +20645,7 @@ function drawCommunityCelebration(ctx, logo, count, isPreview){
     trialOffer.hidden=!user || !trialAvailable;signin.hidden=!!user;renderJournal();
     progress.textContent=user?entries.filter(e=>e.completed).length+' of 7 reflections complete. Work at your own pace.':'';
   }
-  function accessMessage(){if(canWrite && accessSource==='trial')return 'Your seven-day free trial ends '+new Date(until).toLocaleString()+'. Save reflection keeps your answers private and available in Journal. No payment or automatic subscription.';if(trialAvailable)return 'Start your seven-day free trial when you are ready to save answers here. No payment card or automatic subscription.';if(trialExpired)return 'Your seven-day trial has ended. Saved answers remain readable in the workbook and Journal. Editing requires workbook access; your free Journal stays available. Paid signup is not open yet.';if(canWrite && accessSource==='paid')return 'Paid workbook access through '+new Date(until).toLocaleDateString()+'. '+(cancellationScheduled?'Cancellation is scheduled. ':'')+'Your answers are private.';if(canWrite && accessSource==='sandbox')return 'Sandbox workbook test access through '+new Date(until).toLocaleDateString()+'. '+(cancellationScheduled?'Cancellation is scheduled. ':'')+'No real paid membership is active. Your answers are private.';return canWrite?(until?'Workbook access is available through '+new Date(until).toLocaleDateString()+'. Your answers are private.':'Administrator workbook access. Your answers are private.'):'Workbook access is not active. Any saved answers remain available to you; the free Journal and preview are still available.';}
+  function accessMessage(){if(canWrite && accessSource==='trial')return 'Your seven-day free trial ends '+new Date(until).toLocaleString()+'. Save reflection keeps your answers private and available in Journal. No payment or automatic subscription.';if(trialAvailable)return 'Start your seven-day free trial when you are ready to save answers here. No payment card or automatic subscription.';if(trialExpired)return 'Your seven-day trial has ended. Saved answers remain readable in the workbook and Journal. Editing requires workbook access; your free Journal stays available. Paid signup is not open yet.';if(canWrite && accessSource==='promo')return 'Free promo workbook access through '+new Date(until).toLocaleDateString()+'. No charge or renewal. Your answers are private.';if(canWrite && accessSource==='paid')return 'Paid workbook access through '+new Date(until).toLocaleDateString()+'. '+(cancellationScheduled?'Cancellation is scheduled. ':'')+'Your answers are private.';if(canWrite && accessSource==='sandbox')return 'Sandbox workbook test access through '+new Date(until).toLocaleDateString()+'. '+(cancellationScheduled?'Cancellation is scheduled. ':'')+'No real paid membership is active. Your answers are private.';return canWrite?(until?'Workbook access is available through '+new Date(until).toLocaleDateString()+'. Your answers are private.':'Administrator workbook access. Your answers are private.'):'Workbook access is not active. Any saved answers remain available to you; the free Journal and preview are still available.';}
   async function load(identityChange=false,preserveDraft=false){
     if((busy || loading) && !identityChange)return;
     loading=true;renderBusy(true);
