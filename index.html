@@ -105,6 +105,7 @@
   #app-update-notice{position:fixed;z-index:900;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:16px;right:16px;max-width:580px;margin:auto;padding:18px;background:var(--white);border:2px solid var(--sage-deep);border-radius:16px;box-shadow:var(--shadow);}
   /* Urgent screens keep their support controls clear of optional overlays. */
   body:has(#page-roughday.active) #app-update-notice,
+  body.fpr-simple-active #app-update-notice,
   body.fpr-simple-active #roughday-fab{display:none !important;}
   #app-update-notice h2{font-size:1.15rem;}
   #app-update-notice p{margin-top:8px;line-height:1.5;}
@@ -15777,14 +15778,14 @@ const FPRBadge = (function(){
     card.replaceChildren();
     const h = el('h2', null, 'New here? Start with one small step'); h.id = 'fpr-onboard-title';
     card.appendChild(h);
-    appendRecoveryGuide();
+    card.appendChild(el('p', 'onboard-intro', 'Want fewer choices? Open Simple view above. Or choose I need support now, Daily Check-In, or Find a meeting. These tools are free and don’t need an account.'));
     const actions = el('div', 'onboard-actions');
-    const got = el('button', 'btn btn-primary', 'Got it'); got.type = 'button';
+    const got = el('button', 'btn btn-outline', 'Got it'); got.type = 'button';
     got.addEventListener('click', function(){ sSet(GUEST_KEY, '1'); hideAndRefocus(); });
-    const account=el('button','btn btn-outline','Create a free account / Sign in');account.type='button';account.addEventListener('click',openAccount);
-    actions.appendChild(account);
+    const account=el('button','onboard-link','Create a free account / Sign in');account.type='button';account.addEventListener('click',openAccount);
     actions.appendChild(got);
     actions.appendChild(privacyToggle('What’s private?'));
+    actions.appendChild(account);
     card.appendChild(actions);
     card.appendChild(privacyPanel(false));
     wrap.hidden = false;
