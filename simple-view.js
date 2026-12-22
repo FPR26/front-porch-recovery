@@ -2,18 +2,19 @@
 (function(){
  'use strict';
  const home=document.getElementById('page-home');
- if(!home || home.querySelector('.fpr-simple-host'))return;
+ if(!home || home.querySelector('.fpr-simple-shell'))return;
  const key='fpr-simple-view-v1';
  const params=new URL(window.location.href);
  const isDirect=params.searchParams.get('view')==='simple';
  function readPref(){try{return localStorage.getItem(key)==='simple';}catch(_){return false;}}
  function savePref(value){try{localStorage.setItem(key,value?'simple':'full');}catch(_){}}
 
- const host=document.createElement('div');
+ const mount=home.querySelector('#fpr-simple-mount');
+ const host=mount || document.createElement('div');
  host.className='fpr-simple-host';
  // Fixed markup only. No user details, credentials or private plan data go here.
- host.innerHTML=`
-  <div class="fpr-simple-launch"><button type="button" data-porch-action="simple"><span aria-hidden="true">✦</span> Open Simple view</button><span>Three choices. No searching through menus.</span></div>
+ host.insertAdjacentHTML('beforeend',`
+  ${mount ? '' : `<div class="fpr-simple-launch"><button type="button" data-porch-action="simple"><span aria-hidden="true">✦</span> Open Simple view</button><span>Three choices. No searching through menus.</span></div>`}
   <div class="fpr-simple-shell" hidden>
    <div class="fpr-simple-brand"><img src="icon-192.png" alt="" width="43" height="43"><div><strong>Front Porch Recovery</strong><span>One Honest Day at a Time</span></div></div>
    <section data-porch-screen="home" aria-labelledby="fpr-simple-title">
@@ -44,8 +45,8 @@
      <button type="button" class="fpr-simple-choice" data-porch-action="plan" hidden><span class="fpr-simple-icon" aria-hidden="true">→</span><span><strong>Open my plan</strong><small>See the steps you saved for yourself.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
     </div>
    </section>
-  </div>`;
- home.prepend(host);
+  </div>`);
+ if(!mount)home.prepend(host);
  const s=document.createElement('style');
  s.textContent=`
   .fpr-simple-host [hidden]{display:none!important}
@@ -93,6 +94,7 @@
  back.append(backButton);
  document.querySelector('header.site')?.after(back);
  const fullButton=host.querySelector('[data-porch-action="simple"]');
+ fullButton.disabled=false;
  const shell=host.querySelector('.fpr-simple-shell');
  const plan=host.querySelector('[data-porch-action="plan"]');
  let simple=readPref() || isDirect, onHome=home.classList.contains('active'), returning=false;
