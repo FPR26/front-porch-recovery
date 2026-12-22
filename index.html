@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="egIlEw6Z_Z5WV6QoEFlICLQrDxN9VpAS5BUMm33m-ug" />
-<meta name="fpr-app-version" content="2026.12.08.android-privacy">
-<meta name="fpr-app-build" content="2026102830">
+<meta name="fpr-app-version" content="2026.12.22.music-from-the-porch">
+<meta name="fpr-app-build" content="2026102831">
 <script>
 /* Read presentation preferences before first paint; this never changes auth or storage. */
 (function(){
@@ -700,6 +700,14 @@
      in the grid. */
   .video-frame-embed{padding:0;}
   .video-frame-embed iframe{width:100%; height:100%; border:0; display:block;}
+  .music-category-nav{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px;}
+  .music-category-nav .btn{white-space:normal; text-align:center;}
+  .music-group-heading{scroll-margin-top:112px; grid-column:1/-1; margin-top:18px; padding:10px 0 3px; border-bottom:1px solid var(--line-soft);}
+  .music-group-heading:first-child{margin-top:0;}
+  .music-group-heading h2{font-size:1.25rem; margin:0 0 6px;}
+  .music-group-heading p{margin:0 0 10px; color:var(--charcoal-soft); font-size:.93rem; line-height:1.5;}
+  .music-alternate{display:block; margin-top:10px; text-align:center; font-size:.9rem; text-decoration:underline; padding:10px 4px; overflow-wrap:anywhere;}
+
 
   /* ---------- Blog ---------- */
   .story-card .story-cat{font-size:.72rem; font-weight:700; color:var(--sage-text);}
@@ -3440,14 +3448,15 @@
     <div class="wrap">
       <p class="hero-eyebrow" style="color:#A7B8A8;">Music From the Porch</p>
       <h1 style="font-size:1.9rem; color:#fff; margin-top:8px;">Songs written from the same honesty.</h1>
-      <p style="color:var(--gray); margin-top:10px; max-width:56ch;">Dark cinematic rap, trip-hop, country, and everything in between — storytelling first.</p>
+      <p style="color:var(--gray); margin-top:10px; max-width:56ch;">Choose something for where you are today. Songs for hope, quiet reflection, grief, and the days when you just need to feel understood.</p>
     </div>
   </section>
   <section class="block bg-cream">
     <div class="wrap">
+      <nav class="music-category-nav" id="music-category-nav" aria-label="Music categories"></nav>
       <div class="grid grid-3" id="music-grid"></div>
       <div style="margin-top:26px;">
-        <a class="btn btn-outline" href="https://youtube.com/@justinwhetstone?si=WYgobb-GyYVn0DXv" target="_blank" rel="noopener noreferrer">Watch more on YouTube</a>
+        <a class="btn btn-outline" href="https://www.youtube.com/@JustinWhetstone" target="_blank" rel="noopener noreferrer">Watch more on YouTube</a>
       </div>
     </div>
   </section>
@@ -4555,7 +4564,7 @@
         <h4>Connect</h4>
         <ul>
           <li id="footer-facebook" style="display:none;"></li>
-          <li><a href="https://youtube.com/@justinwhetstone?si=WYgobb-GyYVn0DXv" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.youtube.com/@JustinWhetstone" target="_blank" rel="noopener noreferrer">YouTube</a></li>
           <li id="footer-pinterest"></li>
           <li><a href="https://frontporchrecovery.etsy.com" target="_blank" rel="noopener noreferrer">Etsy</a></li>
           <li><a href="#" data-nav="about">Our Story</a></li>
@@ -4669,7 +4678,7 @@ const CONFIG = {
     /* Love Beyond the Chain — An FPR Community (Facebook group). Used by the
        Porch page button and every Porch topic's discussion button. */
     facebookGroup: 'https://www.facebook.com/share/g/1CHhMpTPRC/?mibextid=wwXIfr',
-    youtube: 'https://youtube.com/@justinwhetstone?si=WYgobb-GyYVn0DXv',
+    youtube: 'https://www.youtube.com/@JustinWhetstone',
     pinterest: '',
     privacyPolicyUrl: '',         // leave empty to use the built-in Privacy Policy page
     termsUrl: '',                 // leave empty to use the built-in Terms of Use page
@@ -8774,12 +8783,17 @@ const CONFIG = {
      YouTube URLs. renderMusic() automatically converts a standard YouTube
      URL (watch?v=, youtu.be/, /embed/, /shorts/) into a responsive embed. */
   music: [
-    {title:'Walk Away Tall', url:'https://youtu.be/V3RkWVm7tVA?si=xYYQvdcdnYRb_bLh'},
-    {title:'Only the Water Knows', url:'https://youtu.be/oK8-MJDwqME?si=Tt1fu2KLrn3VUtlA'},
-    {"title":"Something Under the Snow","url":"https://youtu.be/XlKUVXyAhFE"},
-    {"title":"Roots Beneath the Frost","url":"https://youtu.be/-081oZ7jKlw"},
-    {"title":"Where the River Bends","url":"https://youtu.be/fDHJGRYhmrY"},
-    {"title":"The Mountain Doesn’t Move","url":"https://youtu.be/M2YMhw1nCKs"},
+    {title:'Walk Away Tall', url:'https://youtu.be/V3RkWVm7tVA?si=xYYQvdcdnYRb_bLh', category:'hope'},
+    {title:'Only the Water Knows', url:'https://youtu.be/oK8-MJDwqME?si=Tt1fu2KLrn3VUtlA', category:'reflection'},
+    {title:'Something Under the Snow', url:'https://youtu.be/XlKUVXyAhFE', category:'reflection'},
+    {title:'Roots Beneath the Frost', url:'https://youtu.be/-081oZ7jKlw', category:'hope'},
+    {title:'Where the River Bends', url:'https://youtu.be/fDHJGRYhmrY', category:'reflection'},
+    {title:'The Mountain Doesn’t Move', url:'https://youtu.be/M2YMhw1nCKs', category:'hope'},
+    {title:'Do You See Me Missing You?', url:'https://youtu.be/ngr2ztVmTAA', alternateUrl:'https://youtu.be/TyCjGtjOggY', category:'reflection'},
+    {title:'A Message From the Other Side', url:'https://youtu.be/Hx_CZdOHC_U', alternateUrl:'https://youtu.be/HxFwlw4tGg0', category:'reflection'},
+    {title:'The Things We Never Said', url:'https://youtu.be/x9kOGgquDLY', alternateUrl:'https://youtu.be/pF2xmHHHwB8', category:'reflection'},
+    {title:'Until My Time Comes', url:'https://youtu.be/y-GoCy48954', alternateUrl:'https://youtu.be/vd7Ij9BL81I', category:'hope'},
+    {title:'The Things We Carry (Full Visual Album)', url:'https://youtu.be/240FxFJNG18', category:'album'},
   ],
   /* Three real Porch Stories. Sue and Leonard are shared under pseudonyms
      (Renee and Marcus) since explicit permission to publish their real names
@@ -9672,6 +9686,8 @@ function renderMusic(){
   const grid = document.getElementById('music-grid');
   if(!grid) return;
   const list = (CONFIG.music || []).filter(m => m.title);
+  const categoryNav = document.getElementById('music-category-nav');
+  if(categoryNav) categoryNav.replaceChildren();
   if(list.length === 0){
     grid.innerHTML = `
     <div class="card" style="grid-column:1/-1; text-align:center;">
@@ -9680,7 +9696,7 @@ function renderMusic(){
     </div>`;
     return;
   }
-  grid.innerHTML = list.map(m => {
+  const renderCard = m => {
     const vid = youtubeVideoId(m.url);
     let media;
     if(vid){
@@ -9699,7 +9715,29 @@ function renderMusic(){
       ${media}
       <h3 style="margin-top:6px;">${m.title}</h3>
       ${watchBtn}
+      ${m.alternateUrl ? `<a class="music-alternate" href="${m.alternateUrl}" target="_blank" rel="noopener noreferrer" aria-label="Listen to the alternate take of ${m.title} on YouTube">Alternate Take on YouTube</a>` : ''}
     </div>`;
+  };
+  const categories = [
+    {id:'hope', title:'Hope & encouragement', description:'When you need a little strength to keep going.'},
+    {id:'reflection', title:'Grief & reflection', description:'For the quiet moments, the things we carry, and the people we miss.'},
+    {id:'spoken', title:'Spoken word', description:'Honest words for the moments when you need to hear them.'},
+    {id:'album', title:'Full visual albums', description:'Settle in for a full collection of songs with chapter markers.'}
+  ];
+  grid.innerHTML = categories.map(category => {
+    const entries = list.filter(m => (categories.some(c => c.id === m.category) ? m.category : 'reflection') === category.id);
+    if(!entries.length) return '';
+    if(categoryNav){
+      const jump = document.createElement('button');
+      jump.type = 'button'; jump.className = 'btn btn-outline';
+      jump.textContent = category.title;
+      jump.addEventListener('click', () => {
+        const heading = document.getElementById('music-category-'+category.id);
+        if(heading) { heading.focus({preventScroll:true}); heading.scrollIntoView({block:'start'}); }
+      });
+      categoryNav.appendChild(jump);
+    }
+    return `<div class="music-group-heading"><h2 id="music-category-${category.id}" tabindex="-1" style="scroll-margin-top:112px;">${category.title}</h2><p>${category.description}</p></div>` + entries.map(renderCard).join('');
   }).join('');
   grid.querySelectorAll('[data-load-youtube]').forEach(button=>button.addEventListener('click',()=>{
     const id=button.dataset.loadYoutube;if(!/^[A-Za-z0-9_-]{6,}$/.test(id))return;
