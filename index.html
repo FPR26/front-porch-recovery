@@ -3147,8 +3147,6 @@
           <fieldset><legend>1. Choose a photo</legend>
             <div class="fpr-victory-picks" role="group" aria-label="Choose a Victory Card photo">
               <button type="button" class="fpr-victory-choice" data-victory="reached" aria-pressed="true"><img src="victory-porch-blank-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>Lantern Porch</span></button>
-              <button type="button" class="fpr-victory-choice" data-victory="overcame" aria-pressed="false"><img src="victory-trail-blank-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>Dawn Trail</span></button>
-              <button type="button" class="fpr-victory-choice" data-victory="stayed" aria-pressed="false"><img src="victory-storm-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>Storm Shelter</span></button>
               <button type="button" class="fpr-victory-choice" data-victory="started" aria-pressed="false"><img src="victory-door-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>Open Door</span></button>
             </div>
           </fieldset>
@@ -11072,12 +11070,8 @@ const FPRNotify = (function(){
 const FPRBadge = (function(){
   const SIZE = 1254;
   const TEMPLATES = [
-    { id: 'proud-victory', name: 'Proud of This Victory',     stage: 'early', tone: 'Celebratory',
-      src: 'badge-proud-victory.jpg', thumb: 'badge-proud-victory-thumb.jpg', box: { cx: 676, cy: 398, w: 470, h: 360 } },
     { id: 'keep-going',    name: 'Keep Going',                stage: 'early', tone: 'Uplifting',
       src: 'badge-keep-going.jpg',    thumb: 'badge-keep-going-thumb.jpg',    box: { cx: 782, cy: 380, w: 440, h: 340 } },
-    { id: 'built-this-recovery', name: 'Built This Recovery', stage: 'seasoned', tone: 'Grounded',
-      src: 'badge-built-this-recovery.jpg', thumb: 'badge-built-this-recovery-thumb.jpg', box: { cx: 676, cy: 398, w: 470, h: 360 } },
     { id: 'showing-up',    name: 'You’re Still Showing Up', stage: 'seasoned', tone: 'Steady',
       src: 'badge-showing-up.jpg',    thumb: 'badge-showing-up-thumb.jpg',    box: { cx: 716, cy: 374, w: 420, h: 330 } },
     { id: 'rustic-cabin', name: 'Rustic Cabin', stage: 'any', tone: 'Grounded', cabin: true,
@@ -20842,8 +20836,6 @@ NOT BUILT (intentionally out of scope for this phase)
   const status=document.getElementById('victory-status');
   const scenes={
     reached:{art:'victory-porch-blank.jpg',original:'victory-reached-out.jpg',alt:'A lantern and two chairs on a sheltered porch.'},
-    overcame:{art:'victory-trail-blank.jpg',original:'victory-overcame.jpg',alt:'A woodland trail opening into warm sunrise.'},
-    stayed:{art:'victory-storm.jpg',alt:'A lantern under a shelter facing a rainstorm.'},
     started:{art:'victory-door.jpg',alt:'An open doorway looking out on a fresh morning.'}
   };
   const presets={reached:'I Reached Out.',overcame:'I Overcame.',stayed:'I Stayed.',started:'I Started Again.',here:'I’m Still Here.',honest:'One Honest Day.'};
