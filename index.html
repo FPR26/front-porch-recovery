@@ -20840,7 +20840,7 @@ NOT BUILT (intentionally out of scope for this phase)
     const token=revision;
     try{
       await navigator.share({files:[ready],title:'Victory Card',text:captions[key].text});
-      if(token===revision)status.textContent='Card shared.';
+      if(token===revision)status.textContent='Share options opened. You can also download the card.';
     }catch(err){
       if(err.name!=='AbortError' && token===revision)status.textContent='Sharing didn’t open. You can download the card instead.';
     }
