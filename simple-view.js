@@ -11,9 +11,11 @@
 
  const mount=home.querySelector('#fpr-simple-mount');
  const host=mount || document.createElement('div');
+ const initial=host.querySelector('#fpr-simple-initial');
  host.className='fpr-simple-host';
  // Fixed markup only. No user details, credentials or private plan data go here.
- host.insertAdjacentHTML('beforeend',`
+ if(initial){ initial.className='fpr-simple-shell'; }
+ else host.insertAdjacentHTML('beforeend',`
   ${mount ? '' : `<div class="fpr-simple-launch"><button type="button" data-porch-action="simple"><span aria-hidden="true">✦</span> Open Simple view</button><span>Three choices. No searching through menus.</span></div>`}
   <div class="fpr-simple-shell" hidden>
    <div class="fpr-simple-brand"><img src="icon-192.png" alt="" width="43" height="43"><div><strong>Front Porch Recovery</strong><span>One Honest Day at a Time</span></div></div>
@@ -85,7 +87,7 @@
   .fpr-simple-return[hidden]{display:none!important}
   #fpr-simple-reach,#fpr-simple-ground,#fpr-simple-crisis{scroll-margin-top:120px}
  `;
- document.head.append(s);
+ if(!initial)document.head.append(s);
  const back=document.createElement('div');
  back.className='fpr-simple-return';
  back.hidden=true;
@@ -165,6 +167,7 @@
  }
  host.addEventListener('click',e=>{
   const action=e.target.closest('[data-porch-action]')?.dataset.porchAction;
+  if(action==='support')e.preventDefault();
   if(action==='simple'){simple=true;savePref(true);repaint();screen('home');}
   else if(action==='full')toFull();
   else if(['support','home','next'].includes(action)){
@@ -181,4 +184,5 @@
   if(saved?.hash===location.hash && ['support','next'].includes(saved.simpleScreen)) screen(saved.simpleScreen,false);
  }
  repaint();
+ document.documentElement.classList.remove('fpr-simple-before-ready');
 })();

@@ -11,7 +11,16 @@
   function checkMessage(text){const node=document.getElementById('app-update-check-status');if(node)node.textContent=text;}
   function controls(busy){document.querySelectorAll('[data-fpr-update-apply]').forEach(b=>b.disabled=busy);}
   function key(){return String(latest?.build || build)+(registration?.waiting?':worker':'');}
-  function showNotice(){const notice=document.getElementById('app-update-notice');if(!notice)return;const available=!!(latest && latest.build>build || registration?.waiting);notice.hidden=!available || dismissed===key();}
+  function placeNotice(page){
+    const notice=document.getElementById('app-update-notice');
+    const home=document.getElementById('fpr-home-update-slot');
+    if(!notice || !home)return;
+    if(page==='home'){if(notice.parentElement!==home)home.appendChild(notice);}
+    else if(notice.parentElement===home)document.body.appendChild(notice);
+  }
+  document.addEventListener('fpr:pagechange',e=>placeNotice(e.detail?.page));
+  function showNotice(){
+    placeNotice(document.querySelector('.page.active')?.id?.slice(5));const notice=document.getElementById('app-update-notice');if(!notice)return;const available=!!(latest && latest.build>build || registration?.waiting);notice.hidden=!available || dismissed===key();}
   function signature(form){return JSON.stringify(Array.from(form.querySelectorAll('input,textarea,select')).filter(c=>!['submit','button','password','hidden','file','search'].includes(c.type)).map(c=>[c.name||c.id,c.type==='checkbox'||c.type==='radio'?c.checked:c.value]));}
   function eligible(form){return form && !excluded.has(form.id) && form.getAttribute('role')!=='search' && !/search/i.test(form.id);}
   function remember(event){const form=event.target.closest?.('form');if(eligible(form) && !tracked.has(form))tracked.set(form,{value:signature(form),forced:false});}
