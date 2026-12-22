@@ -1483,6 +1483,27 @@
     #porch-topics-grid .porch-topic-card,#home-nav-grid .home-nav-card,#page-home [data-porch-feature]{outline-offset:2px;}
   }
 </style>
+<style id="fpr-victory-cards">
+  #victory-cards-title{scroll-margin-top:118px;}
+  .fpr-victory-entry{margin:16px 0 0;}
+  .fpr-victory-entry small{display:block;margin-top:5px;color:var(--charcoal-soft);}
+  .fpr-victory-layout{display:grid;grid-template-columns:minmax(0,320px) minmax(0,420px);gap:clamp(16px,4vw,32px);align-items:start;}
+  .fpr-victory-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .fpr-victory-choice{min-width:0;padding:5px;display:grid;gap:7px;justify-items:center;text-align:center;border:2px solid #c2ccbd;border-radius:12px;background:#fffdf7;color:#24382a;font-weight:700;min-height:44px;}
+  .fpr-victory-choice[aria-pressed="true"]{border-color:#355a42;background:#e5eddf;}
+  .fpr-victory-choice:focus-visible{outline:3px solid #805c2e;outline-offset:3px;}
+  .fpr-victory-choice img,.fpr-victory-preview img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px;background:#26372c;}
+  .fpr-victory-preview{max-width:420px;}
+  .fpr-victory-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .fpr-victory-actions .btn{min-height:44px;}
+  .fpr-victory-actions [hidden]{display:none;}
+  .fpr-victory-status{margin-top:8px;min-height:1.4em;}
+  .ms-pick-overlay.ms-pick-cabin{transform:translate(-50%,-50%);color:#102b19;}
+  .ms-pick-overlay.ms-pick-cabin .n{font-size:min(23cqw,calc(64cqw / var(--badge-digits,1)));}
+  .ms-pick-overlay.ms-pick-cabin .u{border:0;margin-top:1cqw;padding:0;font-size:7cqw;letter-spacing:.02em;color:#102b19;}
+  .ms-pick-overlay.ms-pick-cabin .p{margin-top:2cqw;font-size:4.2cqw;white-space:nowrap;}
+  @media(max-width:680px){.fpr-victory-layout{grid-template-columns:minmax(0,1fr);}.fpr-victory-picks{max-width:360px;}}
+</style>
 <style id="fpr-home-meeting-focus">
   .home-mobile-lockup,.mobile-checkin-support{display:none;}
   #ms-meeting-jumps[hidden],#ms-links[hidden]{display:none;}
@@ -1543,7 +1564,7 @@
     <span class="brand-name">Front Porch Recovery</span>
     <button class="menu-toggle" id="menuCloseBtn" aria-label="Close menu"><span></span></button>
   </div>
-  <div class="links"><p class="menu-group-label">Your daily tools</p><button data-nav="home">Home</button><button data-nav="today">Today</button><button data-nav="myrecovery">My Recovery</button><button data-nav="toolbox">Recovery Toolbox</button><button data-nav="workbook">Pull Up a Chair Workbook</button><button data-nav="community">Community</button><button data-nav="meetings">Find Support</button>
+  <div class="links"><p class="menu-group-label">Your daily tools</p><button data-nav="home">Home</button><button data-nav="today">Today</button><button data-nav="myrecovery">My Recovery</button><button data-nav="toolbox">Recovery Toolbox</button><button data-nav="victorycards">Victory Cards</button><button data-nav="workbook">Pull Up a Chair Workbook</button><button data-nav="community">Community</button><button data-nav="meetings">Find Support</button>
 <p class="menu-group-label">Explore</p><button data-nav="porch">The Porch · Topics &amp; reflections</button><button data-nav="stories">Porch Stories</button><button data-nav="music">Music</button><button data-nav="books">Books</button><button data-nav="shop">Porch Shop</button>
 <p class="menu-group-label">About &amp; account</p><button data-nav="supporter">Porch Supporter · Access &amp; benefits</button><button data-nav="about">Our Story</button><button data-nav="contact">Contact</button><button data-nav="app">Get the App</button><button type="button" id="mobile-account-btn" data-account-action="open">Account / Sign In</button></div>
   <div class="foot">
@@ -1616,7 +1637,7 @@
         <div class="milestone-num"><div class="n" id="home-ms-years">–</div><div class="l">Full Years</div></div>
       </div>
     </div>
-    <div class="wrap"><div class="milestone-panel" id="home-ms-milestones" aria-live="polite"></div></div>
+    <div class="wrap"><div class="milestone-panel" id="home-ms-milestones" aria-live="polite"></div><p class="fpr-victory-entry"><a href="#victorycards" data-nav="victorycards" data-scroll-target="victory-cards-title">Victory Cards</a><small>Share a win without showing your recovery time.</small></p></div>
   </section>
 
   <!-- Mission -->
@@ -3103,7 +3124,32 @@
         <div class="milestone-num"><div class="n" id="ms-years">–</div><div class="l">Full Years</div></div>
       </div>
     </div>
-    <div class="wrap"><div class="milestone-panel" id="ms-milestones" aria-live="polite"></div></div>
+    <div class="wrap"><div class="milestone-panel" id="ms-milestones" aria-live="polite"></div><p class="fpr-victory-entry"><a href="#victorycards" data-nav="victorycards" data-scroll-target="victory-cards-title">Victory Cards</a><small>Share a win without showing your recovery time.</small></p></div>
+  </section>
+</section>
+
+<!-- ================= VICTORY CARDS ================= -->
+<section class="page" id="page-victorycards">
+  <section class="block bg-cream">
+    <div class="wrap">
+      <nav class="area-links" aria-label="Victory Cards navigation"><a class="btn btn-outline" href="#home" data-nav="home">Home</a><a class="btn btn-outline" href="#toolbox" data-nav="toolbox">Recovery Toolbox</a></nav>
+      <h1 id="victory-cards-title" tabindex="-1">Victory Cards</h1>
+      <p style="margin:8px 0 20px;max-width:55ch;">Pick a card for a win that matters to you. These cards don’t use your recovery time, start date, notes, or private Small Wins. No sign-in needed, and nothing is posted for you.</p>
+      <div class="fpr-victory-layout">
+        <div class="fpr-victory-picks" role="group" aria-label="Choose a Victory Card">
+          <button type="button" class="fpr-victory-choice" data-victory="reached" aria-pressed="true"><img src="victory-reached-out-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>I Reached Out.</span></button>
+          <button type="button" class="fpr-victory-choice" data-victory="overcame" aria-pressed="false"><img src="victory-overcame-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>I Overcame.</span></button>
+        </div>
+        <div class="fpr-victory-preview">
+          <img id="victory-preview" src="victory-reached-out.jpg" alt="I Reached Out. Two weathered porch chairs and a glowing lantern." width="1254" height="1254" loading="lazy">
+          <div class="fpr-victory-actions">
+            <button type="button" id="victory-share" class="btn btn-primary" hidden>Share card</button>
+            <a id="victory-download" class="btn btn-outline" href="victory-reached-out.jpg" download="front-porch-victory-card-01.jpg">Download card</a>
+          </div>
+          <p class="fpr-victory-status" id="victory-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
   </section>
 </section>
 
@@ -10988,7 +11034,7 @@ const FPRNotify = (function(){
    writes the milestone ("90 / Days", "1 / Year") inside the template's
    cream circle. Each template's "box" is the measured text-safe area of
    its circle, in pixels of the original image.
-   All four are always offered in this fixed order and the person chooses —
+   All designs are always offered in this fixed order and the person chooses —
    nothing is assigned by length of recovery. 'stage' and 'tone' only
    describe each design. To add a template: add an entry here and upload
    its images (and add them to CORE_FILES in sw.js for offline use). */
@@ -11002,7 +11048,9 @@ const FPRBadge = (function(){
     { id: 'built-this-recovery', name: 'Built This Recovery', stage: 'seasoned', tone: 'Grounded',
       src: 'badge-built-this-recovery.jpg', thumb: 'badge-built-this-recovery-thumb.jpg', box: { cx: 676, cy: 398, w: 470, h: 360 } },
     { id: 'showing-up',    name: 'You’re Still Showing Up', stage: 'seasoned', tone: 'Steady',
-      src: 'badge-showing-up.jpg',    thumb: 'badge-showing-up-thumb.jpg',    box: { cx: 716, cy: 374, w: 420, h: 330 } }
+      src: 'badge-showing-up.jpg',    thumb: 'badge-showing-up-thumb.jpg',    box: { cx: 716, cy: 374, w: 420, h: 330 } },
+    { id: 'rustic-cabin', name: 'Rustic Cabin', stage: 'any', tone: 'Grounded', cabin: true,
+      src: 'badge-rustic-cabin.jpg', thumb: 'badge-rustic-cabin-thumb.jpg', box: { cx: 627, cy: 853, w: 450, h: 445 } }
   ];
   const INK = '#22402F';      // deep porch green, matches the ribbons
   const GOLD = '#8A6A2E';     // warm gold for the rule and the unit word
@@ -11054,6 +11102,21 @@ const FPRBadge = (function(){
   function drawText(ctx, tpl, ms){
     const t = FPRMilestones.badgeText(ms);
     const { cx, cy, w, h } = tpl.box;
+    if(tpl.cabin){
+      ctx.fillStyle = '#102b19';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      const fit = (text, size, width, y) => {
+        ctx.font = `700 ${size}px Georgia, "Times New Roman", serif`;
+        const measured = ctx.measureText(text).width;
+        if(measured > width) ctx.font = `700 ${size * width / measured}px Georgia, "Times New Roman", serif`;
+        ctx.fillText(text,cx,y);
+      };
+      fit(String(t.number), 320, 470, 836);
+      fit(t.unit.toUpperCase(), 131, 475, 975);
+      fit('I BUILT THIS.', 66, 418, 1057);
+      fit('FRONT PORCH RECOVERY', 35, 325, 1104);
+      return;
+    }
     let numSize = h * 0.58;
     ctx.font = `700 ${numSize}px ${FONT_FAMILY}`;
     let nw = ctx.measureText(t.number).width;
@@ -11236,6 +11299,11 @@ const FPRBadge = (function(){
       over.innerHTML = '<span class="n"></span><span class="u"></span>';
       over.querySelector('.n').textContent = t.number;
       over.querySelector('.u').textContent = t.unit;
+      if(tpl.cabin){
+        over.classList.add('ms-pick-cabin');
+        over.style.setProperty('--badge-digits',String(t.number).length);
+        const phrase=document.createElement('span');phrase.className='p';phrase.textContent='I BUILT THIS.';over.appendChild(phrase);
+      }
       frame.appendChild(img); frame.appendChild(over);
       const cap = document.createElement('span'); cap.className = 'ms-pick-caption';
       cap.textContent = tpl.name;
@@ -11246,7 +11314,7 @@ const FPRBadge = (function(){
       grid.appendChild(btn);
     });
     views.pick.querySelector('.ms-pick-note').textContent =
-      'Any background works for any milestone. The first two feel more celebratory; the last two are calmer and steadier.';
+      'Any background works for any milestone. Pick the one that feels right to you.';
     const service=window.FPRSupporterMedallions,client=window.__fprSupabaseClient;
     if(client && service?.keyFor(current.ms)){
       if(!authSubscribed){
@@ -20724,6 +20792,61 @@ NOT BUILT (intentionally out of scope for this phase)
   document.addEventListener('fpr:pagechange',()=>{status.textContent='';dismiss();});
   window.addEventListener('storage',event=>{if(event.key===key||event.key===null){status.textContent='';dismiss();}});
   render();
+})();
+</script>
+<script>
+/* Fixed, no-duration art only; never reads a recovery counter, account, or wins data. */
+(function(){
+  const page=document.getElementById('page-victorycards');
+  const preview=document.getElementById('victory-preview');
+  const share=document.getElementById('victory-share');
+  const download=document.getElementById('victory-download');
+  const status=document.getElementById('victory-status');
+  const captions={
+    reached:{src:'victory-reached-out.jpg', name:'front-porch-victory-card-01.jpg', text:'I Reached Out.', alt:'I Reached Out. Two weathered porch chairs and a glowing lantern.'},
+    overcame:{src:'victory-overcame.jpg', name:'front-porch-victory-card-02.jpg', text:'I Overcame.', alt:'I Overcame. A woodland trail climbs out of shadow into the sunrise.'}
+  };
+  let key='reached', revision=0, ready=null;
+  const files=new Map();
+  function prepare(){
+    const current=captions[key], token=++revision;
+    ready=null;share.hidden=true;
+    if(!navigator.share || !navigator.canShare || typeof File!=='function')return;
+    if(!files.has(key)) {
+      const id=key;
+      files.set(id,fetch(current.src).then(response=>{
+        if(!response.ok)throw Error('Unavailable');
+        return response.blob();
+      }).then(blob=>new File([blob],current.name,{type:'image/jpeg'})).catch(err=>{files.delete(id);throw err;}));
+    }
+    files.get(key).then(file=>{
+      if(token!==revision || !navigator.canShare({files:[file]}))return;
+      ready=file;share.hidden=false;
+    }).catch(()=>{});
+  }
+  page.addEventListener('click',event=>{
+    const choice=event.target.closest('[data-victory]');
+    if(!choice || !Object.prototype.hasOwnProperty.call(captions,choice.dataset.victory))return;
+    key=choice.dataset.victory;
+    const current=captions[key];
+    page.querySelectorAll('[data-victory]').forEach(button=>button.setAttribute('aria-pressed',String(button===choice)));
+    preview.src=current.src;preview.alt=current.alt;
+    download.href=current.src;download.download=current.name;
+    status.textContent='';
+    prepare();
+  });
+  share.addEventListener('click',async()=>{
+    if(!ready)return;
+    const token=revision;
+    try{
+      await navigator.share({files:[ready],title:'Victory Card',text:captions[key].text});
+      if(token===revision)status.textContent='Share options opened. You can also download the card.';
+    }catch(err){
+      if(err.name!=='AbortError' && token===revision)status.textContent='Sharing didn’t open. You can download the card instead.';
+    }
+  });
+  document.addEventListener('fpr:pagechange',event=>{if(event.detail?.page==='victorycards')prepare();});
+  if(page.classList.contains('active'))prepare();
 })();
 </script>
 </body>
