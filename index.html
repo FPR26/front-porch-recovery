@@ -5,6 +5,19 @@
 <meta name="google-site-verification" content="egIlEw6Z_Z5WV6QoEFlICLQrDxN9VpAS5BUMm33m-ug" />
 <meta name="fpr-app-version" content="2026.12.08.android-privacy">
 <meta name="fpr-app-build" content="2026102830">
+<script>
+/* Read presentation preferences before first paint; this never changes auth or storage. */
+(function(){
+  try {
+    var direct=new URLSearchParams(location.search).get('view')==='simple';
+    if ((!location.hash || location.hash==='#home') &&
+        (direct || localStorage.getItem('fpr-simple-view-v1')==='simple')) {
+      document.documentElement.classList.add('fpr-simple-before-ready');
+      setTimeout(function(){ document.documentElement.classList.remove('fpr-simple-before-ready'); },5000);
+    }
+  } catch (_) {}
+})();
+</script>
 <script src="app-updates.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Front Porch Recovery — Pull Up a Chair</title>
@@ -101,6 +114,63 @@
   /* ONBOARD-1: Home "Start here" card */
   .onboard-card{background:var(--white); border:1px solid var(--line); border-left:4px solid var(--sage); border-radius:var(--radius-l); padding:clamp(18px,4vw,28px); scroll-margin-top:110px;}
   .onboard-card:focus{outline:none;}
+
+  /* Keep first-paint controls stable while Montserrat is loading elsewhere. */
+  header.site,#page-home{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;}
+  header.site .header-inner .brand{min-width:0;}
+  header.site .header-account-btn{flex-shrink:1;min-width:0;}
+  @media(max-width:768px){header.site .header-inner .brand{flex:1 1 0;}header.site .header-inner .brand-name{overflow-wrap:anywhere;}}
+  .roughday-us-help{margin-top:14px;padding:12px 14px;max-width:56ch;border:1px solid #748479;border-radius:12px;color:#fff;}
+  .roughday-us-help p{margin:0;line-height:1.4;}
+  .roughday-us-actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;}
+  .roughday-us-actions .btn{min-height:44px;flex:1 1 auto;}
+  #fpr-home-update-slot #app-update-notice{position:static;margin:16px auto;max-width:min(580px,100%);}
+  html.fpr-simple-before-ready:not(:has(#fpr-simple-mount .fpr-simple-shell)) header.site,html.fpr-simple-before-ready:not(:has(#fpr-simple-mount .fpr-simple-shell)) footer,
+  html.fpr-simple-before-ready:not(:has(#fpr-simple-mount .fpr-simple-shell)) #page-home > :not(#fpr-simple-mount),
+  html.fpr-simple-before-ready:not(:has(#fpr-simple-mount .fpr-simple-shell)) #fpr-simple-mount .fpr-simple-launch{display:none!important;}
+  html.fpr-simple-before-ready:not(:has(#fpr-simple-mount .fpr-simple-shell)) #fpr-simple-initial[hidden]{display:block!important;}
+  #fpr-simple-mount [hidden]{display:none!important;}
+  #fpr-simple-initial a.fpr-simple-choice{text-decoration:none;}
+  html.fpr-simple-before-ready:not(:has(#fpr-simple-mount .fpr-simple-shell)) #roughday-fab{display:none!important;}
+  #page-home:has(> .fpr-simple-host:not(#fpr-simple-mount)) > #fpr-simple-mount,
+  #fpr-simple-mount:has(.fpr-simple-shell) #fpr-simple-initial:not(.fpr-simple-shell){display:none!important;}
+
+  .fpr-simple-host [hidden]{display:none!important}
+  .fpr-simple-launch{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#e5eddf;color:#244637;border-bottom:1px solid #d7e0d2;font-size:.84rem}
+  .fpr-simple-launch button{font:inherit;font-weight:750;color:#fffdf1;background:#244637;border:none;border-radius:999px;min-height:44px;padding:7px 15px}
+  .fpr-simple-launch button span{color:#f8d990;margin-right:5px}
+  #page-home.fpr-simple-expanded > :not(.fpr-simple-host),#page-home.fpr-simple-expanded .fpr-simple-launch{display:none!important}
+  body.fpr-simple-active{background:#f6f3e9}
+  body.fpr-simple-active header.site,body.fpr-simple-active footer{display:none}
+  :is(.fpr-simple-host .fpr-simple-shell,#fpr-simple-initial){width:min(100%,450px);margin:auto;padding:20px 22px 22px;color:#1b3328;background:#f6f3e9}
+  .fpr-simple-brand{display:flex;align-items:center;gap:10px;border-bottom:1px solid #d8d9c9;padding:1px 0 15px}
+  .fpr-simple-brand img{height:43px;width:43px;border-radius:9px;flex:none}
+  .fpr-simple-brand strong{display:block;font:700 clamp(16px,4.8vw,20px)/1.1 Georgia,serif}
+  .fpr-simple-brand span{font-size:12px;color:#516357}
+  .fpr-simple-hero{margin-top:16px;padding:17px 17px 15px;border-radius:20px;background:#e4eddf;border:1px solid #d6e2d1}
+  .fpr-simple-kicker{font-size:.69rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:#526451}
+  .fpr-simple-hero h1{font:400 clamp(1.8rem,8.5vw,2.15rem)/1.05 Georgia,serif;letter-spacing:-.028em;margin:6px 0 8px;color:#1b3328}
+  .fpr-simple-hero h1:focus{outline:none}
+  .fpr-simple-hero p{margin:0;color:#445a4e;font-size:.94rem}
+  .fpr-simple-actions{display:grid;gap:9px;margin:13px 0}
+  .fpr-simple-choice{width:100%;min-height:70px;display:flex;align-items:center;gap:11px;text-align:left;border-radius:16px;background:#fffefa;border:1px solid #d7dacb;color:#1b3328;padding:10px 11px;font:inherit}
+  .fpr-simple-main{background:#244637;border-color:#244637;color:#fffdf1}
+  .fpr-simple-choice strong{display:block;font-size:1.04rem;line-height:1.16;margin-bottom:4px}
+  .fpr-simple-choice small{display:block;font-size:.79rem;line-height:1.3;color:#53675b}.fpr-simple-main small{color:#e2ecdb}
+  .fpr-simple-icon{flex:none;width:33px;height:33px;border-radius:10px;display:grid;place-items:center;background:#eaf0e4}
+  .fpr-simple-main .fpr-simple-icon{background:#41604e;color:#f8d990}
+  .fpr-simple-arrow{margin-left:auto;color:#53695a;font-size:1.4rem;line-height:1}.fpr-simple-main .fpr-simple-arrow{color:#f8dfae}
+  .fpr-simple-link{min-height:44px;border:0;background:none;color:#1b3328;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font:inherit;font-weight:700}
+  .fpr-simple-host button:focus-visible{outline:3px solid #9b5e24;outline-offset:3px}
+  .fpr-simple-tail{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;border-top:1px solid #d8d9c9;margin-top:13px;padding-top:4px;font-size:.81rem}
+  .fpr-simple-back{font-size:.85rem}
+  .fpr-simple-back + .fpr-simple-hero{margin-top:0}
+  .fpr-simple-emergency{background:#efe8d8;border:1px solid #ded2ba;border-radius:13px;padding:8px 11px 3px;font-size:.83rem;color:#513e27}
+  .fpr-simple-emergency strong{display:block}
+  .fpr-simple-return{padding:6px 18px;background:#e5eddf;color:#1b3328;border-bottom:1px solid #d7e0d2}
+  .fpr-simple-return[hidden]{display:none!important}
+  #fpr-simple-reach,#fpr-simple-ground,#fpr-simple-crisis{scroll-margin-top:120px}
+ 
   #app-update-notice[hidden],#community-growth-admin[hidden],#supporter-sandbox[hidden],#maintenance-admin-preview[hidden]{display:none !important;}
   #app-update-notice{position:fixed;z-index:900;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:16px;right:16px;max-width:580px;margin:auto;padding:18px;background:var(--white);border:2px solid var(--sage-deep);border-radius:16px;box-shadow:var(--shadow);}
   /* Urgent screens keep their support controls clear of optional overlays. */
@@ -1607,6 +1677,37 @@
 <section class="page active" id="page-home">
   <div id="fpr-simple-mount">
     <div class="fpr-simple-launch"><button type="button" disabled data-porch-action="simple"><span aria-hidden="true">✦</span> Open Simple view</button><span>Three choices. No searching through menus.</span></div>
+  <div id="fpr-simple-initial" hidden>
+   <div class="fpr-simple-brand"><img src="icon-192.png" alt="" width="43" height="43"><div><strong>Front Porch Recovery</strong><span>One Honest Day at a Time</span></div></div>
+   <section data-porch-screen="home" aria-labelledby="fpr-simple-title">
+    <div class="fpr-simple-hero"><span class="fpr-simple-kicker">Simple view</span><h1 tabindex="-1" id="fpr-simple-title">What do you<br>need right now?</h1><p>Pick one thing. That’s enough.</p></div>
+    <div class="fpr-simple-actions">
+     <a href="#roughday" class="fpr-simple-choice fpr-simple-main" data-porch-action="support"><span class="fpr-simple-icon" aria-hidden="true">✦</span><span><strong>I need support now</strong><small>Reach someone, find a meeting, or take a pause.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></a>
+     <button type="button" class="fpr-simple-choice" data-porch-action="checkin"><span class="fpr-simple-icon" aria-hidden="true">✓</span><span><strong>Check in</strong><small>Notice how you’re doing. No pressure.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
+     <button type="button" class="fpr-simple-choice" data-porch-action="next"><span class="fpr-simple-icon" aria-hidden="true">→</span><span><strong>Find my next step</strong><small>Open my plan or start with one small step.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
+    </div>
+    <div class="fpr-simple-tail"><span>These tools are free.</span><button type="button" class="fpr-simple-link" data-porch-action="full">Browse the full app</button></div>
+   </section>
+   <section data-porch-screen="support" aria-labelledby="fpr-simple-support-title" hidden>
+    <button type="button" class="fpr-simple-link fpr-simple-back" data-porch-action="home">‹ Back to Simple view</button>
+    <div class="fpr-simple-hero"><span class="fpr-simple-kicker">Support now</span><h1 tabindex="-1" id="fpr-simple-support-title">You don’t have to<br>do this alone.</h1><p>Choose what feels doable right now. No sign-in or payment needed.</p></div>
+    <div class="fpr-simple-actions">
+     <button type="button" class="fpr-simple-choice fpr-simple-main" data-porch-action="reach"><span class="fpr-simple-icon" aria-hidden="true">✦</span><span><strong>Reach out to someone</strong><small>Pick a trusted person to call or text.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
+     <button type="button" class="fpr-simple-choice" data-porch-action="meetings"><span class="fpr-simple-icon" aria-hidden="true">≈</span><span><strong>Find a meeting</strong><small>See online and local options.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
+     <button type="button" class="fpr-simple-choice" data-porch-action="ground"><span class="fpr-simple-icon" aria-hidden="true">○</span><span><strong>Take a quiet minute</strong><small>Open a simple grounding exercise.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
+    </div>
+    <div class="fpr-simple-emergency"><strong>Need urgent help?</strong><button type="button" class="fpr-simple-link" data-porch-action="crisis">See crisis and emergency options</button></div>
+   </section>
+   <section data-porch-screen="next" aria-labelledby="fpr-simple-next-title" hidden>
+    <button type="button" class="fpr-simple-link fpr-simple-back" data-porch-action="home">‹ Back to Simple view</button>
+    <div class="fpr-simple-hero"><span class="fpr-simple-kicker">One small step</span><h1 tabindex="-1" id="fpr-simple-next-title">Just the next thing.</h1><p>You don’t have to figure out the whole day right now.</p></div>
+    <div class="fpr-simple-actions">
+     <button type="button" class="fpr-simple-choice fpr-simple-main" data-porch-action="support"><span class="fpr-simple-icon" aria-hidden="true">✦</span><span><strong>I need support now</strong><small>Reach someone, find a meeting, or take a pause.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
+     <button type="button" class="fpr-simple-choice" data-porch-action="ground"><span class="fpr-simple-icon" aria-hidden="true">○</span><span><strong>Take a quiet minute</strong><small>Start by noticing what’s around you.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
+     <button type="button" class="fpr-simple-choice" data-porch-action="plan" hidden><span class="fpr-simple-icon" aria-hidden="true">→</span><span><strong>Open my plan</strong><small>See the steps you saved for yourself.</small></span><span class="fpr-simple-arrow" aria-hidden="true">›</span></button>
+    </div>
+   </section>
+  </div>
   </div>
   <div class="home-now-actions">
     <a class="home-rough-link" id="home-urgent-link" href="#roughday" data-nav="roughday" data-scroll-target="roughday-quick-support">I need support now</a>
@@ -1632,9 +1733,26 @@
        script (textContent only); hidden when dismissed. No modal, no tour. -->
   <section class="block bg-cream tight" id="fpr-onboard-wrap" hidden>
     <div class="wrap">
-      <div class="onboard-card" id="fpr-onboard" tabindex="-1" aria-labelledby="fpr-onboard-title"></div>
+      <div class="onboard-card" id="fpr-onboard" tabindex="-1" aria-labelledby="fpr-onboard-title"><h2 id="fpr-onboard-title">New here? Start with one small step</h2>
+        <p class="onboard-intro">Want fewer choices? Open Simple view above. Or choose I need support now, Daily Check-In, or Find a meeting. These tools are free and don’t need an account.</p>
+        <div class="onboard-actions">
+          <button class="btn btn-outline" type="button" data-onboard-guest="dismiss" disabled>Got it</button>
+          <button class="onboard-link" type="button" data-onboard-guest="privacy" disabled aria-controls="fpr-onboard-privacy" aria-expanded="false">What’s private?</button>
+          <button class="onboard-link" type="button" data-onboard-guest="account" disabled>Create a free account / Sign in</button>
+        </div></div>
     </div>
   </section>
+  <script>
+  try {
+    /* Only show early guest help when there is no possible session/handoff. */
+    var fprGuestURL = !location.search && (!location.hash || location.hash === '#home');
+    if (fprGuestURL && !localStorage.getItem('fpr_onboard_v1_guest') &&
+        !localStorage.getItem('sb-ptmazxslypzslhhcqudn-auth-token')) {
+      document.getElementById('fpr-onboard-wrap').hidden = false;
+    }
+  } catch (_) {}
+  </script>
+  <div class="wrap" id="fpr-home-update-slot"></div>
 
   <div id="home-today" hidden></div>
 
@@ -15794,6 +15912,21 @@ const FPRBadge = (function(){
 
   function renderGuest(){
     if (sGet(GUEST_KEY)) { wrap.hidden = true; card.replaceChildren(); return; }
+    const existing = card.querySelector('[data-onboard-guest="dismiss"]');
+    if(existing){
+      if(existing.disabled){
+        existing.disabled=false;
+        existing.addEventListener('click', function(){ sSet(GUEST_KEY, '1'); hideAndRefocus(); });
+        const oldPrivacy=card.querySelector('[data-onboard-guest="privacy"]');
+        oldPrivacy.replaceWith(privacyToggle('What’s private?'));
+        const account=card.querySelector('[data-onboard-guest="account"]');
+        account.disabled=false;
+        account.addEventListener('click',openAccount);
+        card.appendChild(privacyPanel(false));
+      }
+      wrap.hidden=false;
+      return;
+    }
     card.replaceChildren();
     const h = el('h2', null, 'New here? Start with one small step'); h.id = 'fpr-onboard-title';
     card.appendChild(h);
