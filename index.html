@@ -103,6 +103,9 @@
   .onboard-card:focus{outline:none;}
   #app-update-notice[hidden],#community-growth-admin[hidden],#supporter-sandbox[hidden],#maintenance-admin-preview[hidden]{display:none !important;}
   #app-update-notice{position:fixed;z-index:900;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:16px;right:16px;max-width:580px;margin:auto;padding:18px;background:var(--white);border:2px solid var(--sage-deep);border-radius:16px;box-shadow:var(--shadow);}
+  /* Urgent screens keep their support controls clear of optional overlays. */
+  body:has(#page-roughday.active) #app-update-notice,
+  body.fpr-simple-active #roughday-fab{display:none !important;}
   #app-update-notice h2{font-size:1.15rem;}
   #app-update-notice p{margin-top:8px;line-height:1.5;}
   .app-update-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
