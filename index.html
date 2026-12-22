@@ -1496,7 +1496,14 @@
   .fpr-victory-preview{max-width:420px;}
   .fpr-victory-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
   .fpr-victory-actions .btn{min-height:44px;}
-  .fpr-victory-actions [hidden]{display:none;}
+  #page-victorycards [hidden]{display:none!important;}
+  .fpr-victory-builder label,.fpr-victory-builder legend{display:block;font-weight:700;color:#24382a;}
+  .fpr-victory-builder fieldset{border:0;margin:0;padding:0;min-width:0;}
+  .fpr-victory-builder legend{margin-bottom:8px;}
+  .fpr-victory-message{margin-top:18px;}
+  .fpr-victory-message select,.fpr-victory-message textarea{width:100%;box-sizing:border-box;max-width:100%;margin:5px 0 10px;}
+  .fpr-victory-builder #victory-render{margin-top:8px;min-height:44px;}
+  .fpr-victory-status{overflow-wrap:anywhere;}
   .fpr-victory-status{margin-top:8px;min-height:1.4em;}
   .ms-pick-overlay.ms-pick-cabin{transform:translate(-50%,-50%);color:#102b19;}
   .ms-pick-overlay.ms-pick-cabin .n{font-size:min(23cqw,calc(64cqw / var(--badge-digits,1)));}
@@ -3134,19 +3141,43 @@
     <div class="wrap">
       <nav class="area-links" aria-label="Victory Cards navigation"><a class="btn btn-outline" href="#home" data-nav="home">Home</a><a class="btn btn-outline" href="#toolbox" data-nav="toolbox">Recovery Toolbox</a></nav>
       <h1 id="victory-cards-title" tabindex="-1">Victory Cards</h1>
-      <p style="margin:8px 0 20px;max-width:55ch;">Pick a card for a win that matters to you. These cards don’t use your recovery time, start date, notes, or private Small Wins. No sign-in needed, and nothing is posted for you.</p>
+      <p style="margin:8px 0 20px;max-width:55ch;">Choose a photo and a message for a win that matters to you. No sign-in, recovery time, or private Small Wins are needed. Your words aren’t saved by the app; anyone you share the image with can read them.</p>
       <div class="fpr-victory-layout">
-        <div class="fpr-victory-picks" role="group" aria-label="Choose a Victory Card">
-          <button type="button" class="fpr-victory-choice" data-victory="reached" aria-pressed="true"><img src="victory-reached-out-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>I Reached Out.</span></button>
-          <button type="button" class="fpr-victory-choice" data-victory="overcame" aria-pressed="false"><img src="victory-overcame-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>I Overcame.</span></button>
+        <div class="fpr-victory-builder">
+          <fieldset><legend>1. Choose a photo</legend>
+            <div class="fpr-victory-picks" role="group" aria-label="Choose a Victory Card photo">
+              <button type="button" class="fpr-victory-choice" data-victory="reached" aria-pressed="true"><img src="victory-porch-blank-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>Lantern Porch</span></button>
+              <button type="button" class="fpr-victory-choice" data-victory="overcame" aria-pressed="false"><img src="victory-trail-blank-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>Dawn Trail</span></button>
+              <button type="button" class="fpr-victory-choice" data-victory="stayed" aria-pressed="false"><img src="victory-storm-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>Storm Shelter</span></button>
+              <button type="button" class="fpr-victory-choice" data-victory="started" aria-pressed="false"><img src="victory-door-thumb.jpg" alt="" width="360" height="360" loading="lazy"><span>Open Door</span></button>
+            </div>
+          </fieldset>
+          <div class="field fpr-victory-message">
+            <label for="victory-message">2. Choose a message</label>
+            <select id="victory-message">
+              <option value="reached">I Reached Out.</option>
+              <option value="overcame">I Overcame.</option>
+              <option value="stayed">I Stayed.</option>
+              <option value="started">I Started Again.</option>
+              <option value="here">I’m Still Here.</option>
+              <option value="honest">One Honest Day.</option>
+              <option value="custom">Write my own</option>
+            </select>
+            <div id="victory-custom-wrap" hidden>
+              <label for="victory-custom">Your short message</label>
+              <textarea id="victory-custom" rows="2" aria-describedby="victory-custom-note" maxlength="800" autocomplete="off" spellcheck="false"></textarea>
+              <p id="victory-custom-note">Up to 72 characters. Only include what you’re comfortable sharing.</p>
+            </div>
+          </div>
+          <button id="victory-render" class="btn btn-primary" type="button">Preview card</button>
+          <p class="fpr-victory-status" id="victory-status" role="status"></p>
         </div>
         <div class="fpr-victory-preview">
           <img id="victory-preview" src="victory-reached-out.jpg" alt="I Reached Out. Two weathered porch chairs and a glowing lantern." width="1254" height="1254" loading="lazy">
           <div class="fpr-victory-actions">
             <button type="button" id="victory-share" class="btn btn-primary" hidden>Share card</button>
-            <a id="victory-download" class="btn btn-outline" href="victory-reached-out.jpg" download="front-porch-victory-card-01.jpg">Download card</a>
+            <a id="victory-download" class="btn btn-outline" href="victory-reached-out.jpg" download="front-porch-victory-card.jpg">Download card</a>
           </div>
-          <p class="fpr-victory-status" id="victory-status" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -11050,7 +11081,9 @@ const FPRBadge = (function(){
     { id: 'showing-up',    name: 'You’re Still Showing Up', stage: 'seasoned', tone: 'Steady',
       src: 'badge-showing-up.jpg',    thumb: 'badge-showing-up-thumb.jpg',    box: { cx: 716, cy: 374, w: 420, h: 330 } },
     { id: 'rustic-cabin', name: 'Rustic Cabin', stage: 'any', tone: 'Grounded', cabin: true,
-      src: 'badge-rustic-cabin.jpg', thumb: 'badge-rustic-cabin-thumb.jpg', box: { cx: 627, cy: 853, w: 450, h: 445 } }
+      src: 'badge-rustic-cabin.jpg', thumb: 'badge-rustic-cabin-thumb.jpg', box: { cx: 627, cy: 853, w: 450, h: 445 } },
+    { id: 'mountain-sunrise', name: 'Mountain Sunrise', stage: 'any', tone: 'Hopeful', cabin: true, phrase: 'KEEP GOING.',
+      src: 'badge-mountain-sunrise.jpg', thumb: 'badge-mountain-sunrise-thumb.jpg', box: { cx: 619, cy: 825, w: 485, h: 445 } }
   ];
   const INK = '#22402F';      // deep porch green, matches the ribbons
   const GOLD = '#8A6A2E';     // warm gold for the rule and the unit word
@@ -11111,10 +11144,10 @@ const FPRBadge = (function(){
         if(measured > width) ctx.font = `700 ${size * width / measured}px Georgia, "Times New Roman", serif`;
         ctx.fillText(text,cx,y);
       };
-      fit(String(t.number), 320, 470, 836);
-      fit(t.unit.toUpperCase(), 131, 475, 975);
-      fit('I BUILT THIS.', 66, 418, 1057);
-      fit('FRONT PORCH RECOVERY', 35, 325, 1104);
+      fit(String(t.number), 320, w + 20, cy - 17);
+      fit(t.unit.toUpperCase(), 131, w + 25, cy + 122);
+      fit(tpl.phrase || 'I BUILT THIS.', 66, w - 32, cy + 204);
+      fit('FRONT PORCH RECOVERY', 35, w - 125, cy + 251);
       return;
     }
     let numSize = h * 0.58;
@@ -11302,7 +11335,7 @@ const FPRBadge = (function(){
       if(tpl.cabin){
         over.classList.add('ms-pick-cabin');
         over.style.setProperty('--badge-digits',String(t.number).length);
-        const phrase=document.createElement('span');phrase.className='p';phrase.textContent='I BUILT THIS.';over.appendChild(phrase);
+        const phrase=document.createElement('span');phrase.className='p';phrase.textContent=tpl.phrase || 'I BUILT THIS.';over.appendChild(phrase);
       }
       frame.appendChild(img); frame.appendChild(over);
       const cap = document.createElement('span'); cap.className = 'ms-pick-caption';
@@ -20795,58 +20828,190 @@ NOT BUILT (intentionally out of scope for this phase)
 })();
 </script>
 <script>
-/* Fixed, no-duration art only; never reads a recovery counter, account, or wins data. */
+/* Victory text lives only in this page's current input and rendered image.
+   Every asset request is a fixed public path; no app storage or backend is used. */
 (function(){
   const page=document.getElementById('page-victorycards');
   const preview=document.getElementById('victory-preview');
   const share=document.getElementById('victory-share');
   const download=document.getElementById('victory-download');
+  const renderBtn=document.getElementById('victory-render');
+  const selection=document.getElementById('victory-message');
+  const custom=document.getElementById('victory-custom');
+  const customWrap=document.getElementById('victory-custom-wrap');
   const status=document.getElementById('victory-status');
-  const captions={
-    reached:{src:'victory-reached-out.jpg', name:'front-porch-victory-card-01.jpg', text:'I Reached Out.', alt:'I Reached Out. Two weathered porch chairs and a glowing lantern.'},
-    overcame:{src:'victory-overcame.jpg', name:'front-porch-victory-card-02.jpg', text:'I Overcame.', alt:'I Overcame. A woodland trail climbs out of shadow into the sunrise.'}
+  const scenes={
+    reached:{art:'victory-porch-blank.jpg',original:'victory-reached-out.jpg',alt:'A lantern and two chairs on a sheltered porch.'},
+    overcame:{art:'victory-trail-blank.jpg',original:'victory-overcame.jpg',alt:'A woodland trail opening into warm sunrise.'},
+    stayed:{art:'victory-storm.jpg',alt:'A lantern under a shelter facing a rainstorm.'},
+    started:{art:'victory-door.jpg',alt:'An open doorway looking out on a fresh morning.'}
   };
-  let key='reached', revision=0, ready=null;
-  const files=new Map();
-  function prepare(){
-    const current=captions[key], token=++revision;
-    ready=null;share.hidden=true;
-    if(!navigator.share || !navigator.canShare || typeof File!=='function')return;
-    if(!files.has(key)) {
-      const id=key;
-      files.set(id,fetch(current.src).then(response=>{
-        if(!response.ok)throw Error('Unavailable');
-        return response.blob();
-      }).then(blob=>new File([blob],current.name,{type:'image/jpeg'})).catch(err=>{files.delete(id);throw err;}));
+  const presets={reached:'I Reached Out.',overcame:'I Overcame.',stayed:'I Stayed.',started:'I Started Again.',here:'I’m Still Here.',honest:'One Honest Day.'};
+  const filename='front-porch-victory-card.jpg';
+  const maxChars=72, size=1254;
+  const grapheme=typeof Intl.Segmenter==='function' ? new Intl.Segmenter(undefined,{granularity:'grapheme'}) : null;
+  const chars=text=>grapheme ? Array.from(grapheme.segment(text),x=>x.segment) : Array.from(text);
+  const clean=text=>text.trim().replace(/\s+/gu,' ');
+  const choiceButtons=page.querySelectorAll('[data-victory]');
+  const artImages=new Map();
+  let chosen='reached', revision=0, objectURL='', ready=null, composing=false;
+  let wasOnPage=page.classList.contains('active');
+  function imageFor(src){
+    if(!artImages.has(src)){
+      artImages.set(src,new Promise((resolve,reject)=>{
+        const image=new Image();image.onload=()=>resolve(image);
+        image.onerror=()=>{artImages.delete(src);reject(Error('Image unavailable'));};
+        image.src=src;
+      }));
     }
-    files.get(key).then(file=>{
-      if(token!==revision || !navigator.canShare({files:[file]}))return;
+    return artImages.get(src);
+  }
+  function release(){
+    revision++;
+    ready=null;share.hidden=true;
+    if(objectURL){URL.revokeObjectURL(objectURL);objectURL='';}
+  }
+  function canShare(file){
+    try {return Boolean(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));}
+    catch(_){return false;}
+  }
+  function makeFile(blob){
+    return typeof File==='function' ? new File([blob],filename,{type:'image/jpeg'}) : null;
+  }
+  function changed(){
+    release();
+    preview.hidden=true;preview.removeAttribute('src');
+    download.hidden=true;download.removeAttribute('href');
+    status.textContent='Preview your changes before downloading or sharing.';
+  }
+  function reset(){
+    release();
+    chosen='reached';selection.value='reached';custom.value='';customWrap.hidden=true;
+    choiceButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.victory===chosen)));
+    preview.src=scenes.reached.original;preview.alt='I Reached Out. '+scenes.reached.alt;preview.hidden=false;
+    download.href=scenes.reached.original;download.download=filename;download.hidden=false;
+    status.textContent='';
+  }
+  async function fetchOriginal(src){
+    const response=await fetch(src);
+    if(!response.ok)throw Error('Artwork unavailable');
+    return response.blob();
+  }
+  async function prepareDefault(){
+    if(!navigator.share||!navigator.canShare||typeof File!=='function')return;
+    const seq=revision;
+    try{
+      const file=makeFile(await fetchOriginal(scenes.reached.original));
+      if(seq!==revision||!page.classList.contains('active')||!canShare(file))return;
       ready=file;share.hidden=false;
-    }).catch(()=>{});
+    }catch(_){}
+  }
+  function wrap(ctx,text,width){
+    const lines=[];
+    let line='';
+    for(const word of text.split(' ')){
+      const next=line ? line+' '+word : word;
+      if(ctx.measureText(next).width<=width){line=next;continue;}
+      if(line){lines.push(line);line='';}
+      if(ctx.measureText(word).width<=width){line=word;continue;}
+      for(const char of chars(word)){
+        if(line && ctx.measureText(line+char).width>width){lines.push(line);line='';}
+        line+=char;
+      }
+    }
+    if(line)lines.push(line);
+    return lines;
+  }
+  async function makeCard(scene,text){
+    const image=await imageFor(scene.art);
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=size;
+    const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image preview unavailable');
+    ctx.drawImage(image,0,0,size,size);
+    const shade=ctx.createLinearGradient(0,0,0,size*.57);
+    shade.addColorStop(0,'rgba(9,15,15,.79)');shade.addColorStop(.48,'rgba(9,15,15,.71)');
+    shade.addColorStop(.77,'rgba(9,15,15,.42)');shade.addColorStop(1,'rgba(9,15,15,0)');
+    ctx.fillStyle=shade;ctx.fillRect(0,0,size,size*.57);
+    const footer=ctx.createLinearGradient(0,size*.83,0,size);
+    footer.addColorStop(0,'rgba(11,17,16,0)');footer.addColorStop(1,'rgba(11,17,16,.82)');
+    ctx.fillStyle=footer;ctx.fillRect(0,size*.83,size,size*.17);
+    ctx.fillStyle='#fff2d8';ctx.textAlign='center';ctx.textBaseline='middle';
+    let font=142,lines=[];
+    for(;font>=48;font-=4){
+      ctx.font=`700 ${font}px Georgia, "Times New Roman", "Noto Color Emoji", serif`;
+      lines=wrap(ctx,text,1028);
+      if(lines.length<=4 && lines.every(line=>ctx.measureText(line).width<=1028) && lines.length*font*1.12<=475)break;
+    }
+    if(font<48)throw Error('Try a shorter message.');
+    const lineHeight=font*1.12;
+    lines.forEach((line,i)=>ctx.fillText(line,size*.5,282+(i-(lines.length-1)/2)*lineHeight,1028));
+    ctx.font='700 34px Georgia, serif';ctx.fillText('F R O N T   P O R C H   R E C O V E R Y',size*.5,1181);
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob ? resolve(blob) : reject(Error('Could not render image')),'image/jpeg',.92));
+  }
+  async function render(){
+    const type=selection.value, scene=scenes[chosen];
+    const value=type==='custom' ? clean(custom.value) : presets[type];
+    if(!value || chars(value).length>maxChars){
+      status.textContent=value ? 'Use 72 characters or fewer.' : 'Write a short message to preview your card.';
+      if(type==='custom')custom.focus();
+      return;
+    }
+    release();
+    const seq=revision;
+    preview.hidden=true;preview.removeAttribute('src');download.hidden=true;download.removeAttribute('href');
+    status.textContent='Making your preview…';
+    try{
+      const original=type===chosen && scene.original;
+      const blob=original ? await fetchOriginal(original) : await makeCard(scene,type==='custom' ? value : value.toUpperCase());
+      if(seq!==revision)return;
+      objectURL=URL.createObjectURL(blob);
+      preview.src=objectURL;preview.alt=type==='custom' ? 'Custom Victory Card. '+scene.alt : value+' '+scene.alt;
+      preview.hidden=false;download.href=objectURL;download.download=filename;download.hidden=false;
+      ready=makeFile(blob);share.hidden=!canShare(ready);
+      status.textContent='Preview ready.';
+    }catch(err){
+      if(seq===revision)status.textContent=err.message==='Try a shorter message.' ? err.message : 'Couldn’t load the card. Try previewing it again.';
+    }
+  }
+  function boundText(){
+    const parts=chars(custom.value);
+    if(parts.length>maxChars) custom.value=parts.slice(0,maxChars).join('');
+    changed();
   }
   page.addEventListener('click',event=>{
-    const choice=event.target.closest('[data-victory]');
-    if(!choice || !Object.prototype.hasOwnProperty.call(captions,choice.dataset.victory))return;
-    key=choice.dataset.victory;
-    const current=captions[key];
-    page.querySelectorAll('[data-victory]').forEach(button=>button.setAttribute('aria-pressed',String(button===choice)));
-    preview.src=current.src;preview.alt=current.alt;
-    download.href=current.src;download.download=current.name;
-    status.textContent='';
-    prepare();
+    const button=event.target.closest('[data-victory]');
+    if(!button||!Object.prototype.hasOwnProperty.call(scenes,button.dataset.victory)||button.dataset.victory===chosen)return;
+    chosen=button.dataset.victory;
+    choiceButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    changed();
   });
+  selection.addEventListener('change',()=>{
+    customWrap.hidden=selection.value!=='custom';
+    if(customWrap.hidden)custom.value='';
+    changed();
+  });
+  custom.addEventListener('compositionstart',()=>{composing=true;changed();});
+  custom.addEventListener('compositionend',()=>{composing=false;boundText();});
+  custom.addEventListener('input',()=>{if(!composing)boundText();});
+  renderBtn.addEventListener('click',()=>{if(!composing)render();});
   share.addEventListener('click',async()=>{
     if(!ready)return;
-    const token=revision;
+    const seq=revision;
     try{
-      await navigator.share({files:[ready],title:'Victory Card',text:captions[key].text});
-      if(token===revision)status.textContent='Share options opened. You can also download the card.';
+      await navigator.share({files:[ready],title:'Victory Card'});
+      if(seq===revision)status.textContent='Share options opened. You can also download the card.';
     }catch(err){
-      if(err.name!=='AbortError' && token===revision)status.textContent='Sharing didn’t open. You can download the card instead.';
+      if(err.name!=='AbortError' && seq===revision)status.textContent='Sharing didn’t open. You can download the card instead.';
     }
   });
-  document.addEventListener('fpr:pagechange',event=>{if(event.detail?.page==='victorycards')prepare();});
-  if(page.classList.contains('active'))prepare();
+  document.addEventListener('fpr:pagechange',event=>{
+    const onPage=event.detail?.page==='victorycards';
+    if(!onPage && wasOnPage)reset();
+    else if(onPage && !wasOnPage)prepareDefault();
+    wasOnPage=onPage;
+  });
+  window.addEventListener('pagehide',reset);
+  window.addEventListener('pageshow',()=>{if(page.classList.contains('active')&&!ready&&!preview.hidden&&chosen==='reached'&&selection.value==='reached')prepareDefault();});
+  if(wasOnPage)prepareDefault();
 })();
 </script>
 </body>
