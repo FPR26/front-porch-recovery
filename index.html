@@ -106,7 +106,14 @@
   /* Urgent screens keep their support controls clear of optional overlays. */
   body:has(#page-roughday.active) #app-update-notice,
   body.fpr-simple-active #app-update-notice,
-  body.fpr-simple-active #roughday-fab{display:none !important;}
+  body.fpr-simple-active #roughday-fab,
+  body:has(#page-roughday.active) #roughday-fab{display:none !important;}
+  .fpr-simple-launch{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#e5eddf;color:#244637;border-bottom:1px solid #d7e0d2;font-size:.84rem}
+  .fpr-simple-launch button{font:inherit;font-weight:750;color:#fffdf1;background:#244637;border:none;border-radius:999px;min-height:44px;padding:7px 15px}
+  .fpr-simple-launch button span{color:#f8d990;margin-right:5px}
+  .fpr-simple-launch button:disabled{cursor:default;}
+  /* A previous worker can still serve the old launcher script until updated. */
+  #page-home:has(> .fpr-simple-host:not(#fpr-simple-mount)) > #fpr-simple-mount{display:none;}
   #app-update-notice h2{font-size:1.15rem;}
   #app-update-notice p{margin-top:8px;line-height:1.5;}
   .app-update-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
@@ -193,7 +200,7 @@
   }
   .brand{display:flex; align-items:center; gap:10px; cursor:pointer; border:none; background:none; padding:0;}
   .brand svg{width:30px;height:30px;flex:none;}
-  .brand-mark{height:38px; width:auto; max-width:52px; object-fit:contain; flex:none; display:block;}
+  .brand-mark{height:38px; width:52px; max-width:52px; object-fit:contain; flex:none; display:block;}
   .footer-mark{height:34px; width:auto; max-width:46px; object-fit:contain; flex:none; display:block;}
   .brand-name{font-weight:700; font-size:1.05rem; color:var(--charcoal); line-height:1.1;}
   .brand-sub{font-size:.68rem; color:var(--sage-text); font-weight:500; letter-spacing:.02em;}
@@ -1552,7 +1559,7 @@
 <header class="site">
   <div class="header-inner">
     <button class="brand" data-nav="home" aria-label="Front Porch Recovery home">
-      <img id="brand-logo-mark" class="brand-mark" data-brand-mark src="" alt="" aria-hidden="true">
+      <img id="brand-logo-mark" width="480" height="261" class="brand-mark" data-brand-mark src="" alt="" aria-hidden="true">
       <span>
         <span class="brand-name" style="display:block;">Front Porch Recovery</span>
         <span class="brand-sub">One honest day at a time</span>
@@ -1598,6 +1605,9 @@
 
 <!-- ================= HOME ================= -->
 <section class="page active" id="page-home">
+  <div id="fpr-simple-mount">
+    <div class="fpr-simple-launch"><button type="button" disabled data-porch-action="simple"><span aria-hidden="true">✦</span> Open Simple view</button><span>Three choices. No searching through menus.</span></div>
+  </div>
   <div class="home-now-actions">
     <a class="home-rough-link" id="home-urgent-link" href="#roughday" data-nav="roughday" data-scroll-target="roughday-quick-support">I need support now</a>
   </div>
@@ -3571,6 +3581,15 @@
     <div class="wrap">
       <h1 id="roughday-quick-support" tabindex="-1" style="font-size:1.9rem; color:#fff;">Let’s get through the next few minutes.</h1>
       <p style="color:var(--gray); margin-top:12px; max-width:56ch;">Pick what feels doable. You don’t need to sign in or pay.</p>
+      <div class="roughday-us-help" role="group" aria-label="U.S. crisis and emergency numbers">
+        <p><strong>In the U.S.</strong> Immediate danger or medical emergency? Call 911. For crisis support, call or text 988.</p>
+        <div class="roughday-us-actions">
+          <a class="btn btn-amber" href="tel:911">Call 911</a>
+          <a class="btn btn-outline-light" href="tel:988">Call 988</a>
+          <a class="btn btn-outline-light" href="sms:988">Text 988</a>
+        </div>
+        <p>Outside the U.S., call your local emergency number if you’re in immediate danger.</p>
+      </div>
       <nav class="roughday-quick-links" aria-label="Rough Day support shortcuts">
         <a class="btn btn-amber" href="#roughday" data-nav="roughday" data-scroll-target="roughday-reach-out">Reach out to someone</a>
         <a class="btn btn-outline-light support-meeting-link" href="#meetings" data-nav="meetings" data-scroll-target="ms-find-title"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m5 10v-2a6 6 0 0 0-4-5.65"/></svg>Find a meeting</a>
@@ -3629,8 +3648,8 @@
       </div>
 
       <div class="crisis-box light" id="roughday-crisis-options" tabindex="-1" style="scroll-margin-top:110px;">
-        <p><strong>In an emergency, call <a class="crisis-num" href="tel:911"><strong>911</strong></a>.</strong> If you're in immediate danger, having a medical emergency, or at risk of harming yourself or someone else, call 911 or go to the nearest emergency room — emergency responders can get help to you fastest.</p>
-        <p>If you need to talk to someone right now, call or text <a class="crisis-num" href="tel:988"><strong>988</strong></a> (Suicide &amp; Crisis Lifeline) — free, confidential, and available 24/7 in the U.S.</p>
+        <p><strong>In the U.S., call <a class="crisis-num" href="tel:911"><strong>911</strong></a> for immediate danger or a medical emergency.</strong> Outside the U.S., use your local emergency number. You can also go to the nearest emergency room.</p>
+        <p>If you need to talk to someone right now, <a class="crisis-num" href="tel:988"><strong>call 988</strong></a> or <a class="crisis-num" href="sms:988"><strong>text 988</strong></a> (Suicide &amp; Crisis Lifeline) — free, confidential, and available 24/7 in the U.S.</p>
         <p>This page offers peer support, not emergency or clinical care.</p>
       </div>
     </div>
@@ -11099,7 +11118,7 @@ const FPRBadge = (function(){
       src: 'badge-mountain-sunrise.jpg', thumb: 'badge-mountain-sunrise-thumb.jpg', box: { cx: 619, cy: 825, w: 485, h: 445 } }
   ];
   const INK = '#22402F';      // deep porch green, matches the ribbons
-  const GOLD = '#8A6A2E';     // warm gold for the rule and the unit word
+  const GOLD = '#8A6A2E';     // warm gold for the rule
   const FONT_FAMILY = '"FPR Cinzel", Georgia, "Times New Roman", serif';
   let fontReady = null;
   const images = {};
@@ -11170,7 +11189,7 @@ const FPRBadge = (function(){
     const nm = ctx.measureText(t.number);
     const numAsc = nm.actualBoundingBoxAscent || numSize * 0.72;
 
-    let unitSize = h * 0.16;
+    let unitSize = h * 0.21;
     const unitText = t.unit.toUpperCase();
     ctx.font = `700 ${unitSize}px ${FONT_FAMILY}`;
     let spacing = unitSize * 0.22;
@@ -11202,7 +11221,7 @@ const FPRBadge = (function(){
     // Unit word
     ctx.font = `700 ${unitSize}px ${FONT_FAMILY}`;
     const unitBase = ruleY + ruleH / 2 + gap2 + unitAsc;
-    ctx.fillStyle = GOLD; drawSpaced(ctx, unitText, cx, unitBase, spacing);
+    ctx.fillStyle = INK; drawSpaced(ctx, unitText, cx, unitBase, spacing);
   }
   // Returns a canvas with the finished badge.
   async function render(templateId, ms){
@@ -11222,8 +11241,8 @@ const FPRBadge = (function(){
       catch(err){ reject(err); }
     });
   }
-  function fileName(ms){
-    return 'front-porch-recovery-' + FPRMilestones.badgeText(ms).label.toLowerCase().replace(/\s+/g, '-') + '.png';
+  function fileName(){
+    return 'front-porch-milestone.png';
   }
   return { TEMPLATES, byId, ordered, render, toBlob, fileName, ensureFont, SIZE };
 })();
@@ -11468,7 +11487,7 @@ const FPRBadge = (function(){
     }
   }
   function badgeFile(){
-    return new File([previewBlob], B.fileName(current.ms), { type: 'image/png' });
+    return new File([previewBlob], B.fileName(), { type: 'image/png' });
   }
   function canShareFile(){
     try {
@@ -11478,9 +11497,9 @@ const FPRBadge = (function(){
   async function shareBadge(){
     if(!previewBlob) return;
     try {
-      await navigator.share({ files: [badgeFile()], title: 'My recovery milestone', text: M.badgeText(current.ms).label + ' — one honest day at a time.' });
+      await navigator.share({ files: [badgeFile()], title: 'Milestone Card' });
       markHandled('created');
-      flash('Shared. Proud of you.');
+      flash('Share options opened. You can also download the badge.');
     } catch(err){
       if(err && err.name === 'AbortError') return; // they closed the share sheet
       flash('Sharing didn’t open. You can try again or tap Download Badge Image.');
@@ -11489,7 +11508,7 @@ const FPRBadge = (function(){
   function saveBadge(message){
     if(!previewBlob) return;
     const a = document.createElement('a');
-    a.href = previewUrl; a.download = B.fileName(current.ms);
+    a.href = previewUrl; a.download = B.fileName();
     document.body.appendChild(a); a.click(); a.remove();
     markHandled('created');
     flash(typeof message === 'string' ? message : 'Saved. Proud of you. You can share it from your Photos or Files whenever you like.');
