@@ -13,9 +13,8 @@
    - Everything else (contact form, YouTube, Facebook, Etsy, Amazon, outside
      resources) goes straight to the internet and is never stored.
 
-   - Milestone badges: the badge font, the picker thumbnails and all four
-     full-size backgrounds are saved when the app is installed/first opened
-     online, so badges can be made offline after that.
+   - The milestone font, picker art, and Victory Cards are saved on install,
+     so both card families work offline after the app is first opened online.
    - Milestone notifications (opt-in, on-device only): where the browser
      supports Periodic Background Sync (Chrome/Edge on Android with the app
      installed), it wakes this worker about once a day to check for a
@@ -38,7 +37,7 @@
 
    If you ever change this file, bump CACHE_VERSION so old copies are
    cleared out. */
-const CACHE_VERSION = 'v56';
+const CACHE_VERSION = 'v57';
 const CORE_CACHE = 'fpr-core-' + CACHE_VERSION;
 const FONT_CACHE = 'fpr-fonts-' + CACHE_VERSION;
 const CORE_FILES = [
@@ -65,7 +64,13 @@ const CORE_FILES = [
   './badge-proud-victory.jpg',
   './badge-keep-going.jpg',
   './badge-built-this-recovery.jpg',
-  './badge-showing-up.jpg'
+  './badge-showing-up.jpg',
+  './badge-rustic-cabin-thumb.jpg',
+  './badge-rustic-cabin.jpg',
+  './victory-reached-out-thumb.jpg',
+  './victory-reached-out.jpg',
+  './victory-overcame-thumb.jpg',
+  './victory-overcame.jpg'
 ];
 const BADGE_CACHE = 'fpr-badges-' + CACHE_VERSION;
 const NETWORK_TIMEOUT_MS = 4000;
