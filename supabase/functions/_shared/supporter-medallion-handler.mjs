@@ -16,7 +16,7 @@ export function makeSupporterMedallionHandler({verifyAccess,readCatalog,now=Date
    }
    const access=await verifyAccess(req.headers.get('authorization') || '');
    if(!access)return json({error:'Sign in required.'},401);
-   if(access.can_write!==true || !['paid','no_charge'].includes(access.access_source) || !(Date.parse(access.access_until)>now())){
+   if(access.can_write!==true || !['paid','no_charge','promo'].includes(access.access_source) || !(Date.parse(access.access_until)>now())){
     return json({error:'Active Porch Supporter access is required.'},403);
    }
    const catalog=await readCatalog();

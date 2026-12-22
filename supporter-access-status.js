@@ -60,11 +60,11 @@
    if(seq!==epoch)return;
    if(access.error)throw access.error;
    const data=access.data || {},end=data.access_until?new Date(data.access_until).toLocaleDateString():null;
-   accessUntil=data.can_write && ['no_charge','paid'].includes(data.access_source)?Date.parse(data.access_until)||0:0;
+   accessUntil=data.can_write && ['no_charge','paid','promo'].includes(data.access_source)?Date.parse(data.access_until)||0:0;
    paintBadge();
    if(data.can_write && data.access_source==='sandbox'){show('Test access only'+(end?' · Through '+end:'')+'. No paid membership is active.');return;}
    if(data.can_write && data.access_source==='admin'){show('Administrator access · Workbook and card collection available.');return;}
-   if(data.can_write){const isFounding=!founding.error && Date.parse(founding.data?.access_until)>Date.now() && data.access_source==='no_charge';show('Porch Supporter active · '+(isFounding?'Free founding year':data.access_source==='paid'?'Paid membership':'No-charge access')+(end?' · Through '+end:'')+'. Workbook and card collection included.');}
+   if(data.can_write){const isFounding=!founding.error && Date.parse(founding.data?.access_until)>Date.now() && data.access_source==='no_charge';show('Porch Supporter active · '+(isFounding?'Free founding year':data.access_source==='paid'?'Paid membership':data.access_source==='promo'?'Free promo year':'No-charge access')+(end?' · Through '+end:'')+'. Workbook and card collection included.');}
    else show('Full supporter access is not active. The workbook preview and your free recovery tools remain available.');
   }catch(_){
    if(seq===epoch){accessUntil=0;paintBadge();show('Could not confirm supporter access. Reopen Account or the workbook when connected to refresh.');}
