@@ -37,11 +37,12 @@
 
    If you ever change this file, bump CACHE_VERSION so old copies are
    cleared out. */
-const CACHE_VERSION = 'v59';
+const CACHE_VERSION = 'v60';
 const CORE_CACHE = 'fpr-core-' + CACHE_VERSION;
+const BOOK_CACHE = 'fpr-book-covers';
+const BOOK_FILES = ["./book-cover-front-porch.jpg","./book-cover-unsteady.jpg","./book-cover-early-sobriety.jpg","./book-cover-after-the-storm.jpg"];
 const FONT_CACHE = 'fpr-fonts-' + CACHE_VERSION;
 const CORE_FILES = [
-  './',
   './index.html',
   './section-maintenance.js',
   './simple-view.js',
@@ -56,27 +57,18 @@ const CORE_FILES = [
   './icon-maskable-512.png',
   './apple-touch-icon.png',
   './favicon-32.png',
+  './brand-porch-logo.png',
+  './brand-home-hero.png',
   './cinzel-700.woff',
-  './badge-proud-victory-thumb.jpg',
   './badge-keep-going-thumb.jpg',
-  './badge-built-this-recovery-thumb.jpg',
   './badge-showing-up-thumb.jpg',
-  './badge-proud-victory.jpg',
   './badge-keep-going.jpg',
-  './badge-built-this-recovery.jpg',
   './badge-showing-up.jpg',
   './badge-rustic-cabin-thumb.jpg',
   './badge-rustic-cabin.jpg',
-  './victory-reached-out-thumb.jpg',
   './victory-reached-out.jpg',
-  './victory-overcame-thumb.jpg',
-  './victory-overcame.jpg',
   './victory-porch-blank.jpg',
   './victory-porch-blank-thumb.jpg',
-  './victory-trail-blank.jpg',
-  './victory-trail-blank-thumb.jpg',
-  './victory-storm.jpg',
-  './victory-storm-thumb.jpg',
   './victory-door.jpg',
   './victory-door-thumb.jpg',
   './badge-mountain-sunrise.jpg',
@@ -99,7 +91,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k.startsWith('fpr-') && ![CORE_CACHE, FONT_CACHE, BADGE_CACHE].includes(k))
+        keys.filter((k) => k.startsWith('fpr-') && ![CORE_CACHE, FONT_CACHE, BADGE_CACHE, BOOK_CACHE].includes(k))
             .map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
@@ -168,6 +160,16 @@ async function coreFileResponse(request) {
   return res;
 }
 
+/* Books artwork is optional: save it only after someone opens Books. */
+async function bookCoverResponse(request) {
+  const cache = await caches.open(BOOK_CACHE);
+  const saved = await cache.match(request);
+  if (saved) return saved;
+  const response = await fetch(request);
+  if (response.ok) { try { await cache.put(request, response.clone()); } catch (_) {} }
+  return response;
+}
+
 /* Full-size badge backgrounds: saved the first time they're used. */
 async function badgeImageResponse(request) {
   const cache = await caches.open(BADGE_CACHE);
@@ -210,6 +212,8 @@ self.addEventListener('fetch', (event) => {
     const name = './' + url.pathname.split('/').pop();
     if (CORE_FILES.includes(name)) {
       event.respondWith(coreFileResponse(request));
+    } else if (BOOK_FILES.includes(name)) {
+      event.respondWith(bookCoverResponse(request));
     } else if (/^\.\/badge-[a-z-]+\.jpg$/.test(name)) {
       event.respondWith(badgeImageResponse(request));
     }
