@@ -37,7 +37,7 @@
 
    If you ever change this file, bump CACHE_VERSION so old copies are
    cleared out. */
-const CACHE_VERSION = 'v69';
+const CACHE_VERSION = 'v70';
 const CORE_CACHE = 'fpr-core-' + CACHE_VERSION;
 const BOOK_CACHE = 'fpr-book-covers';
 const BOOK_FILES = ["./book-cover-front-porch.jpg","./book-cover-unsteady.jpg","./book-cover-early-sobriety.jpg","./book-cover-after-the-storm-print.jpg","./book-cover-daily-porch-print.jpg","./book-cover-journal-print.jpg"];
