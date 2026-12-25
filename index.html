@@ -4985,9 +4985,9 @@ const CONFIG = {
     {title:'Front Porch Recovery', sub:'Simple Wisdom for Addiction Recovery and Staying Sober One Honest Day at a Time', who:'Anyone who wants recovery wisdom without the lecture.', status:'Available now', coverImage:'book-cover-front-porch.jpg', link:'https://a.co/d/08LCpSdU', sampleLink:'', featured:true},
     {title:'Front Porch Recovery \u2014 When Life Feels Unsteady', sub:'Learning to stay through the quiet work of resilience.', who:'For the days recovery feels shakier than usual.', status:'Available now', coverImage:'book-cover-unsteady.jpg', link:'https://a.co/d/09nTBE8l', sampleLink:''},
     {title:'Early Sobriety Survival Guide', sub:'A practical, straight-talking guide for getting through the early days of recovery when everything still feels raw, unfamiliar, and a little sideways. No lectures. No pretending recovery is easy. Just practical tools, honest reminders, and simple ways to get through cravings, difficult emotions, bad days, and the moments when your own head starts trying to talk you backward.', who:'Anyone in early recovery who needs something simple to reach for when the next right move isn\u2019t obvious.', status:'Available now', coverImage:'book-cover-early-sobriety.jpg', link:'https://frontporchrecovery.etsy.com/listing/4567612730/early-sobriety-survival-guide', sampleLink:'', buttonLabel:'Get the Survival Guide'},
-    {title:'The Daily Porch', sub:'A 365-day recovery & reflection project', who:'Anyone building a daily recovery practice.', status:'In development', coverImage:'', link:'', sampleLink:''},
-    {title:'Front Porch Recovery Journal', sub:'A daily companion journal', who:'For writing your own honest days down.', status:'Coming soon', coverImage:'', link:'', sampleLink:''},
-    {title:'After the Storm', sub:'Learning to Live Again When Survival Is No Longer Enough', who:'You survived the storm. Now let\u2019s discover what comes after it.', status:'Coming soon', coverImage:'book-cover-after-the-storm-print.jpg', link:'', sampleLink:''},
+    {title:'The Daily Porch', sub:'A 365-Day Journey of Honest Reflection, Healing, and Staying Sober One Day at a Time', who:'Anyone building a daily recovery practice.', status:'Coming soon', coverImage:'book-cover-daily-porch-print.jpg', link:'', sampleLink:''},
+    {title:'Front Porch Recovery Journal', sub:'A little guidance. A lot of room to be you.', who:'For writing your own honest days down.', status:'In Amazon review', coverImage:'book-cover-journal-print.jpg', link:'', sampleLink:''},
+    {title:'After the Storm', sub:'Learning to Live Again When Survival Is No Longer Enough', who:'You survived the storm. Now let\u2019s discover what comes after it.', status:'In Amazon review', coverImage:'book-cover-after-the-storm-print.jpg', link:'', sampleLink:''},
   ],
     /* Shop products reflect exactly what is live in Printify/Etsy right now
      (6 items, confirmed by the site owner 2026-10-12). The "Early Sobriety
@@ -9245,7 +9245,7 @@ function bookCoverHtml(b){
    so existing books need no changes. */
 function bookPurchaseHtml(b){
   if(b.link) return `<a class="btn btn-primary" href="${b.link}" target="_blank" rel="noopener noreferrer">${b.buttonLabel || 'Buy on Amazon'}</a>`;
-  if(b.status === 'Coming soon') return `<button class="btn btn-primary is-disabled" type="button" disabled aria-disabled="true" title="Not available for purchase yet">Coming Soon</button>`;
+  if(b.status === 'Coming soon' || b.status === 'In Amazon review') return `<button class="btn btn-primary is-disabled" type="button" disabled aria-disabled="true" title="Not available for purchase yet">Coming Soon</button>`;
   return `<button class="btn btn-primary is-disabled" type="button" disabled aria-disabled="true" title="Still in development">In Development</button>`;
 }
 
@@ -20926,13 +20926,12 @@ PARTIALLY CONNECTED (code is real and working; missing a piece of info)
   moment CONFIG.links.supportContactTel is set
 
 COMING SOON (visibly marked, non-clickable or disabled — nothing fake)
-- 3 of 5 books ("The Daily Porch", "Front Porch Recovery Journal",
+- 3 of 6 books ("The Daily Porch", "Front Porch Recovery Journal",
   "After the Storm") are not yet purchasable — disabled "Coming Soon"/
   "In Development" button, cover image never links anywhere since there's
-  no purchase page yet. "After the Storm" has real approved cover art;
-  "The Daily Porch" and "Front Porch Recovery Journal" show an honest
-  dashed-border "Cover artwork coming soon" placeholder (no coverImage
-  set yet) rather than a fake finished-looking cover
+  no purchase page yet. All three now have their approved final cover art;
+  two have been submitted for Amazon review and the Daily Porch is awaiting
+  submission.
 - Footer: Pinterest shows a "Coming soon" label instead of a dead link.
   Privacy Policy, Terms, and Affiliate Disclosure are real in-site pages
   (#privacy, #terms, #affiliate); owner name, contact email, last-updated
