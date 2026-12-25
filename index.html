@@ -389,6 +389,22 @@
 
   .grid{display:grid; gap:16px;}
   .grid-2{grid-template-columns:1fr;}
+  /* Music collections preserve direct links and avoid autoplay or external requests. */
+  .music-collection-heading{font-size:1.45rem;margin:0 0 8px;color:var(--charcoal);}
+  .music-collection-intro{margin:0 0 18px;color:var(--charcoal-soft);}
+  .music-singles-heading{margin-top:30px;}
+  .music-album-card{background:#edf3ed;border:1px solid #cad9cc;min-width:0;display:flex;flex-direction:column;gap:12px;}
+  .music-album-card h3{font-size:1.35rem;margin:0;}
+  .music-album-card .btn{margin-top:auto;}
+  .music-track-list{border-top:1px solid #cad9cc;padding-top:12px;}
+  .music-track-list summary{font-weight:700;cursor:pointer;color:#234536;padding:8px 0;min-height:44px;}
+  .music-track-list p{font-size:.85rem;margin:4px 0;color:var(--charcoal-soft);}
+  .music-track-list ol{padding-left:22px;margin:8px 0 0;}
+  .music-track-list li{padding:0;border-bottom:1px solid #cad9cc;}
+  .music-track-list li:last-child{border-bottom:0;}
+  .music-track-list li a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 0;color:#234536;overflow-wrap:anywhere;text-decoration:underline;}
+  .music-track-list li small{flex-shrink:0;text-decoration:none;font-size:.78rem;}
+
   .grid-3{grid-template-columns:1fr;}
   .grid-4{grid-template-columns:1fr;}
   @media(min-width:640px){ .grid-2{grid-template-columns:1fr 1fr;} .grid-3{grid-template-columns:repeat(2,1fr);} .grid-4{grid-template-columns:repeat(2,1fr);} }
@@ -3445,6 +3461,50 @@
   </section>
   <section class="block bg-cream">
     <div class="wrap">
+      <h2 class="music-collection-heading">Recovery albums</h2>
+      <p class="music-collection-intro">Choose a full visual album or jump straight to a track. Listen at your own pace.</p>
+      <div class="grid grid-2" id="music-albums">
+          <article class="card music-album-card">
+            <p class="kicker">Recovery Music · Visual Album</p>
+            <h3>All of Us Up</h3>
+            <p>Songs of connection, belonging, and standing together in recovery.</p>
+            <a class="btn btn-outline btn-block" href="https://youtu.be/NHMuy6ud-Os" target="_blank" rel="noopener noreferrer">Watch full album · 22 min</a>
+            <details class="music-track-list">
+              <summary>Explore all 7 tracks</summary>
+              <p>Choose a track to listen on YouTube. Times open the matching chapter.</p>
+              <ol>
+                <li><a href="https://youtu.be/HUdnCEClsTA" target="_blank" rel="noopener noreferrer"><span>All of Us Up</span><small>Single</small></a></li>
+                <li><a href="https://youtu.be/NHMuy6ud-Os?t=180" target="_blank" rel="noopener noreferrer"><span>More Than the Miles</span><small>3:00</small></a></li>
+                <li><a href="https://youtu.be/NHMuy6ud-Os?t=435" target="_blank" rel="noopener noreferrer"><span>Fire of Our Own</span><small>7:15</small></a></li>
+                <li><a href="https://youtu.be/NHMuy6ud-Os?t=661" target="_blank" rel="noopener noreferrer"><span>Room for the Real Ones</span><small>11:01</small></a></li>
+                <li><a href="https://youtu.be/NHMuy6ud-Os?t=839" target="_blank" rel="noopener noreferrer"><span>Room for the Real Ones - Alternate Take</span><small>13:59</small></a></li>
+                <li><a href="https://youtu.be/NHMuy6ud-Os?t=1017" target="_blank" rel="noopener noreferrer"><span>Nothing Small About Us</span><small>16:57</small></a></li>
+                <li><a href="https://youtu.be/NHMuy6ud-Os?t=1172" target="_blank" rel="noopener noreferrer"><span>Stay for the Good Part</span><small>19:32</small></a></li>
+              </ol>
+            </details>
+          </article>
+          <article class="card music-album-card">
+            <p class="kicker">Recovery Music · Visual Album</p>
+            <h3>The Things We Carry</h3>
+            <p>Songs for the grief, memories, and hope we carry with us.</p>
+            <a class="btn btn-outline btn-block" href="https://youtu.be/240FxFJNG18" target="_blank" rel="noopener noreferrer">Watch full album · 32 min</a>
+            <details class="music-track-list">
+              <summary>Explore all 8 tracks</summary>
+              <p>Choose a track to listen on YouTube. Times open the matching chapter.</p>
+              <ol>
+                <li><a href="https://youtu.be/240FxFJNG18?t=0" target="_blank" rel="noopener noreferrer"><span>Do You See Me Missing You?</span><small>0:00</small></a></li>
+                <li><a href="https://youtu.be/240FxFJNG18?t=265" target="_blank" rel="noopener noreferrer"><span>Do You See Me Missing You? (Alternate Take)</span><small>4:25</small></a></li>
+                <li><a href="https://youtu.be/240FxFJNG18?t=496" target="_blank" rel="noopener noreferrer"><span>A Message from the Other Side</span><small>8:16</small></a></li>
+                <li><a href="https://youtu.be/240FxFJNG18?t=713" target="_blank" rel="noopener noreferrer"><span>A Message from the Other Side (Alternate Take)</span><small>11:53</small></a></li>
+                <li><a href="https://youtu.be/240FxFJNG18?t=868" target="_blank" rel="noopener noreferrer"><span>The Things We Never Said</span><small>14:28</small></a></li>
+                <li><a href="https://youtu.be/240FxFJNG18?t=1211" target="_blank" rel="noopener noreferrer"><span>The Things We Never Said (Alternate Take)</span><small>20:11</small></a></li>
+                <li><a href="https://youtu.be/240FxFJNG18?t=1533" target="_blank" rel="noopener noreferrer"><span>Until My Time Comes</span><small>25:33</small></a></li>
+                <li><a href="https://youtu.be/240FxFJNG18?t=1690" target="_blank" rel="noopener noreferrer"><span>Until My Time Comes (Alternate Take)</span><small>28:10</small></a></li>
+              </ol>
+            </details>
+          </article>
+      </div>
+      <h2 class="music-collection-heading music-singles-heading">More recovery songs</h2>
       <div class="grid grid-3" id="music-grid"></div>
       <div style="margin-top:26px;">
         <a class="btn btn-outline" href="https://youtube.com/@justinwhetstone?si=WYgobb-GyYVn0DXv" target="_blank" rel="noopener noreferrer">Watch more on YouTube</a>
