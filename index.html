@@ -393,6 +393,17 @@
   .music-collection-heading{font-size:1.45rem;margin:0 0 8px;color:var(--charcoal);}
   .music-collection-intro{margin:0 0 18px;color:var(--charcoal-soft);}
   .music-singles-heading{margin-top:30px;}
+  /* Category filter: compact collection navigation, one shelf at a time. */
+  .music-category-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 26px;}
+  .music-category-btn{min-height:56px;border:1px solid #cad9cc;border-radius:var(--radius-m);padding:10px 8px;background:#edf3ed;color:#234536;font-weight:700;font-size:.91rem;line-height:1.25;text-align:center;overflow-wrap:anywhere;}
+  .music-category-btn[aria-pressed="true"]{color:#fff;background:#234536;border-color:#234536;box-shadow:0 2px 8px rgba(35,69,54,.16);}
+  .music-category-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+  .music-category-panel[hidden]{display:none!important;}
+  .music-category-panel + .music-category-panel{margin-top:30px;}
+  .music-category-panel[hidden] + .music-category-panel{margin-top:0;}
+  @media(min-width:640px){.music-category-nav{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(min-width:960px){.music-category-nav{grid-template-columns:repeat(6,minmax(0,1fr));}}
+
   .music-album-card{background:#edf3ed;border:1px solid #cad9cc;min-width:0;display:flex;flex-direction:column;gap:12px;}
   .music-album-card h3{font-size:1.35rem;margin:0;}
   .music-album-card .btn{margin-top:auto;}
@@ -1523,7 +1534,7 @@
   #home-nav-grid [data-nav="toolbox"]{background-color:#eff5ed;background-image:linear-gradient(125deg,#eff5ed 35%,#dce9d8);background-repeat:no-repeat;background-position:right 10px bottom 10px,center;background-size:clamp(44px,25%,76px) auto,cover;border-color:#b8cbb5;}
   #home-nav-grid [data-nav="porch"]{background-color:#fff8e9;background-image:linear-gradient(125deg,#fff8e9 35%,#f7eac9);background-repeat:no-repeat;background-position:right 10px bottom 10px,center;background-size:clamp(44px,25%,76px) auto,cover;border-color:#dfc79c;}
   [data-porch-feature="reading"], #td-porch, #dp-recent, #dp-browse, #dp-morning, #dp-evening, #jr-workbook, #daily-entry{background-color:#f8f2fa;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%205q4-2%209%201%205-3%209-1v14q-4-2-9%201-5-3-9-1V5Zm9%201v14M6%209q1-.2%203%20.6m-3%203q1-.2%203%20.6m6-3.6q2-.8%203-.6%22%20fill%3D%22none%22%20stroke%3D%22%23395447%22%20stroke-opacity%3D%22.17%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(125deg,#f8f2fa 35%,#ece0f1);background-repeat:no-repeat;background-position:right 10px bottom 10px,center;background-size:clamp(44px,25%,76px) auto,cover;border-color:#d1bdd9;}
-  [data-porch-feature="music"], #music-grid > .card, #spoken-word-grid > .card{background-color:#f0f5f8;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M9%2017V5l11-2v12M9%208l11-2M9%2017c0%203-6%204-6%201s6-4%206-1Zm11-2c0%203-6%204-6%201s6-4%206-1Z%22%20fill%3D%22none%22%20stroke%3D%22%23395447%22%20stroke-opacity%3D%22.17%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(125deg,#f0f5f8 35%,#dce9f2);background-repeat:no-repeat;background-position:right 10px bottom 10px,center;background-size:clamp(44px,25%,76px) auto,cover;border-color:#b5cada;}
+  [data-porch-feature="music"], #music-grid > .card, #spoken-word-grid > .card, #lyric-video-grid > .card, #cinematic-video-grid > .card{background-color:#f0f5f8;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M9%2017V5l11-2v12M9%208l11-2M9%2017c0%203-6%204-6%201s6-4%206-1Zm11-2c0%203-6%204-6%201s6-4%206-1Z%22%20fill%3D%22none%22%20stroke%3D%22%23395447%22%20stroke-opacity%3D%22.17%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(125deg,#f0f5f8 35%,#dce9f2);background-repeat:no-repeat;background-position:right 10px bottom 10px,center;background-size:clamp(44px,25%,76px) auto,cover;border-color:#b5cada;}
   #stories-grid > .story-card, #page-porch .porch-community-card, #td-support{background-color:#eff5ed;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M13%2012a5%205%200%200%200-5-5H7a5%205%200%200%200-5%205v5l4-2h2a5%205%200%200%200%205-3Zm-4-5a5%205%200%200%201%205-4h3a5%205%200%200%201%205%205v5l-4-2h-4%22%20fill%3D%22none%22%20stroke%3D%22%23395447%22%20stroke-opacity%3D%22.17%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(125deg,#eff5ed 35%,#dce9d8);background-repeat:no-repeat;background-position:right 10px bottom 10px,center;background-size:clamp(44px,25%,76px) auto,cover;border-color:#b8cbb5;}
   #books-grid > .book-card, #supporter-benefits{background-color:#f8f2fa;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%205q4-2%209%201%205-3%209-1v14q-4-2-9%201-5-3-9-1V5Zm9%201v14M6%209q1-.2%203%20.6m-3%203q1-.2%203%20.6m6-3.6q2-.8%203-.6%22%20fill%3D%22none%22%20stroke%3D%22%23395447%22%20stroke-opacity%3D%22.17%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(125deg,#f8f2fa 35%,#ece0f1);background-repeat:no-repeat;background-position:right 10px bottom 10px,center;background-size:clamp(44px,25%,76px) auto,cover;border-color:#d1bdd9;}
   #shop-grid > .card{background-color:#fcf2ec;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%208h16l-1%2012H5L4%208Zm4%200V6a4%204%200%200%201%208%200v2%22%20fill%3D%22none%22%20stroke%3D%22%23395447%22%20stroke-opacity%3D%22.17%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(125deg,#fcf2ec 35%,#f3e1d5);background-repeat:no-repeat;background-position:right 10px bottom 10px,center;background-size:clamp(44px,25%,76px) auto,cover;border-color:#dec1b0;}
@@ -1562,7 +1573,7 @@
   #tb-counter{scroll-margin-top:110px;}
   .video-frame .btn-outline-light:focus-visible{outline:3px solid #f6c76e;outline-offset:3px;}
   @media(max-width:360px){
-    #porch-topics-grid .porch-topic-card,#toolbox-grid .card,#music-grid .card,#spoken-word-grid .card,
+    #porch-topics-grid .porch-topic-card,#toolbox-grid .card,#music-grid .card,#spoken-word-grid .card,#lyric-video-grid .card,#cinematic-video-grid .card,
     #rs-results .rs-card:not(.emergency),.eg-day{background-size:40px auto,cover;background-position:right 8px bottom 8px,center;}
     #porch-topics-grid .porch-topic-card{padding-right:54px;}
   }
@@ -3461,7 +3472,27 @@
   </section>
   <section class="block bg-cream">
     <div class="wrap">
-      <h2 class="music-collection-heading">Recovery albums</h2>
+      <p class="music-collection-intro">Choose what you feel like listening to. Select All to explore the complete collection.</p>
+      <div class="music-category-nav" role="group" aria-label="Filter music collections">
+        <button type="button" class="music-category-btn" data-music-category="all" aria-pressed="false">All</button>
+        <button type="button" class="music-category-btn" data-music-category="lyrics" aria-pressed="true" aria-controls="music-lyrics-panel">Lyric Videos</button>
+        <button type="button" class="music-category-btn" data-music-category="cinematic" aria-pressed="false" aria-controls="music-cinematic-panel">Cinematic Videos</button>
+        <button type="button" class="music-category-btn" data-music-category="spoken" aria-pressed="false" aria-controls="music-spoken-panel">Spoken Word</button>
+        <button type="button" class="music-category-btn" data-music-category="albums" aria-pressed="false" aria-controls="music-albums-panel">Albums</button>
+        <button type="button" class="music-category-btn" data-music-category="songs" aria-pressed="false" aria-controls="music-songs-panel">Recovery Songs</button>
+      </div>
+      <section class="music-category-panel" id="music-lyrics-panel" data-music-panel="lyrics" aria-labelledby="music-lyrics-heading">
+        <h2 class="music-collection-heading" id="music-lyrics-heading">Official lyric videos</h2>
+        <p class="music-collection-intro">Follow the words as they unfold over original cinematic illustrations.</p>
+        <div class="grid grid-3" id="lyric-video-grid"></div>
+      </section>
+      <section class="music-category-panel" id="music-cinematic-panel" data-music-panel="cinematic" aria-labelledby="music-cinematic-heading" hidden>
+        <h2 class="music-collection-heading" id="music-cinematic-heading">Cinematic music videos</h2>
+        <p class="music-collection-intro">Recovery songs told through cinematic visual storytelling.</p>
+        <div class="grid grid-3" id="cinematic-video-grid"></div>
+      </section>
+      <section class="music-category-panel" id="music-albums-panel" data-music-panel="albums" aria-labelledby="music-albums-heading" hidden>
+      <h2 class="music-collection-heading" id="music-albums-heading">Recovery albums</h2>
       <p class="music-collection-intro">Choose a full visual album or jump straight to a track. Listen at your own pace.</p>
       <div class="grid grid-2" id="music-albums">
           <article class="card music-album-card">
@@ -3504,11 +3535,17 @@
             </details>
           </article>
       </div>
-      <h2 class="music-collection-heading music-singles-heading">Spoken Word</h2>
-      <p class="music-collection-intro">Spoken-word reflections by Justin Whetstone on hope, healing, and finding your way in recovery.</p>
-      <div class="grid grid-3" id="spoken-word-grid"></div>
-      <h2 class="music-collection-heading music-singles-heading">More recovery songs</h2>
-      <div class="grid grid-3" id="music-grid"></div>
+      </section>
+      <section class="music-category-panel" id="music-spoken-panel" data-music-panel="spoken" aria-labelledby="music-spoken-heading" hidden>
+        <h2 class="music-collection-heading" id="music-spoken-heading">Spoken Word</h2>
+        <p class="music-collection-intro">Spoken-word reflections by Justin Whetstone on hope, healing, and finding your way in recovery.</p>
+        <div class="grid grid-3" id="spoken-word-grid"></div>
+      </section>
+      <section class="music-category-panel" id="music-songs-panel" data-music-panel="songs" aria-labelledby="music-songs-heading" hidden>
+        <h2 class="music-collection-heading" id="music-songs-heading">More recovery songs</h2>
+        <p class="music-collection-intro">Single tracks and original visualizers from the Porch.</p>
+        <div class="grid grid-3" id="music-grid"></div>
+      </section>
       <div style="margin-top:26px;">
         <a class="btn btn-outline" href="https://youtube.com/@justinwhetstone?si=WYgobb-GyYVn0DXv" target="_blank" rel="noopener noreferrer">Watch more on YouTube</a>
       </div>
@@ -8843,10 +8880,19 @@ const CONFIG = {
     {title:'Don’t Make the Decision in the Dark', url:'https://youtu.be/YyPQZbGqQsY'},
     {title:'Let It Be Good', url:'https://youtu.be/XNjXOz_QKR8'},
   ],
-  music: [
+  lyricVideos: [
+    {title:'Room for the Real Ones', url:'https://youtu.be/sm1B2lLVbFQ'},
+    {title:'Do You See Me Missing You?', url:'https://youtu.be/2XqUiRkz21k'},
+    {title:'A Message From the Other Side', url:'https://youtu.be/Rs3ymbE6_Nk'},
+    {title:'The Mountain Doesn’t Move', url:'https://youtu.be/MXQVNz5zjYI'},
+    {title:'Where the River Bends', url:'https://youtu.be/i6TrlIYfphA'},
+  ],
+  cinematicVideos: [
     {title:'Room for the Real Ones (Official Music Video)', url:'https://youtu.be/5u1TjN-RusM'},
     {title:'Do You See Me Missing You? (Official Cinematic Music Video)', url:'https://youtu.be/8Z0OX5wk4uA'},
     {title:'A Message From the Other Side (Official Cinematic Music Video)', url:'https://youtu.be/NSmPR3F0PFM'},
+  ],
+  music: [
     {title:'The Things We Never Said', url:'https://youtu.be/x9kOGgquDLY'},
     {title:'A Message From the Other Side (Original Visualizer)', url:'https://youtu.be/Hx_CZdOHC_U'},
     {title:'Do You See Me Missing You? (Original Visualizer)', url:'https://youtu.be/ngr2ztVmTAA'},
@@ -9745,8 +9791,32 @@ function youtubeVideoId(url){
 }
 
 function renderMusic(){
-  renderMusicCollection('music-grid', CONFIG.music);
-  renderMusicCollection('spoken-word-grid', CONFIG.spokenWord);
+  const collections = {
+    lyrics: ['lyric-video-grid', CONFIG.lyricVideos],
+    cinematic: ['cinematic-video-grid', CONFIG.cinematicVideos],
+    spoken: ['spoken-word-grid', CONFIG.spokenWord],
+    songs: ['music-grid', CONFIG.music]
+  };
+  Object.values(collections).forEach(([id, tracks]) => renderMusicCollection(id, tracks));
+  const page = document.getElementById('page-music');
+  if(!page) return;
+  const buttons = Array.from(page.querySelectorAll('[data-music-category]'));
+  const panels = Array.from(page.querySelectorAll('[data-music-panel]'));
+  function showMusicCategory(category){
+    if(category !== 'all' && !panels.some(p => p.dataset.musicPanel === category)) return;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.musicCategory === category)));
+    panels.forEach(panel => {
+      const show = category === 'all' || panel.dataset.musicPanel === category;
+      // Do not leave a hidden YouTube player running when changing collections.
+      if(!show && !panel.hidden && panel.querySelector('iframe')){
+        const section = collections[panel.dataset.musicPanel];
+        if(section) renderMusicCollection(...section);
+      }
+      panel.hidden = !show;
+    });
+  }
+  buttons.forEach(button => button.addEventListener('click', () => showMusicCategory(button.dataset.musicCategory)));
+  showMusicCategory('lyrics');
 }
 
 function renderMusicCollection(gridId, tracks){
