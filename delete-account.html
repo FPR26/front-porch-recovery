@@ -6,21 +6,111 @@
 <title>Request account deletion | Front Porch Recovery</title>
 <link rel="icon" href="favicon-32.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff9ee;color:#292620;font:1rem/1.6 system-ui,sans-serif}main{max-width:42rem;margin:auto;padding:2rem 1.25rem 3rem}header{border-bottom:1px solid #d6c8b1;padding-bottom:1rem}h1{font-size:clamp(1.65rem,6vw,2.5rem);line-height:1.2;margin:.5rem 0 0}h2{font-size:1.2rem;margin-top:1.75rem}a{color:#5d381f;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #285c59;outline-offset:4px}.action{display:inline-block;background:#432d1f;color:white;padding:.65rem 1rem;border-radius:.4rem}footer{margin-top:2rem}
+*{box-sizing:border-box}body{margin:0;background:#fff9ee;color:#292620;font:1rem/1.6 system-ui,sans-serif}main{max-width:42rem;margin:auto;padding:2rem 1.25rem 3rem}header{border-bottom:1px solid #d6c8b1;padding-bottom:1rem}h1{font-size:clamp(1.65rem,6vw,2.5rem);line-height:1.2;margin:.5rem 0 0}h2{font-size:1.2rem;margin-top:1.75rem}a{color:#5d381f;overflow-wrap:anywhere}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:.4rem;background:#432d1f;color:white;padding:.7rem 1rem;min-height:44px}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #285c59;outline-offset:4px}button.danger{background:#8a3027}label{display:block;margin:.8rem 0 .3rem}input:not([type=checkbox]){width:100%;border:1px solid #a99e8c;border-radius:.3rem;padding:.65rem;background:#fff}input[type=checkbox]{width:1.25rem;height:1.25rem;vertical-align:middle;margin-right:.45rem}section{background:#fffdf8;border:1px solid #d9ccbb;border-radius:.7rem;padding:1rem;margin:1rem 0}section h2{margin:0 0 .5rem}#status{min-height:1.6rem;color:#285c59;font-weight:600}#status.error{color:#8a3027}footer{margin-top:2rem}li{overflow-wrap:anywhere}small{display:block} [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <header><strong>Front Porch Recovery</strong><h1>Request account deletion</h1></header>
-<p>You can request deletion of your Front Porch Recovery account and the data associated with it. You do not need to sign in or reinstall the app.</p>
-<h2>Send your request</h2>
-<p>Use the button below or email <a href="mailto:frontporchrecovery@gmail.com">frontporchrecovery@gmail.com</a> with the subject “Front Porch Recovery account deletion.” If possible, send it from the email address you use for Front Porch Recovery. If you no longer have access to that address, tell us which address you used so we can follow up to verify ownership. Do not send passwords, sign-in codes, recovery details, or identity documents.</p>
-<p><a class="action" href="mailto:frontporchrecovery@gmail.com?subject=Front%20Porch%20Recovery%20account%20deletion">Email a deletion request</a></p>
-<h2>What happens next</h2>
-<p>We may contact you to confirm you own the account before deleting it and its associated data, including your profile and private saved recovery records. Records needed for legal or security reasons may be retained where required. Provider backups may take longer to expire. We will let you know when we have processed your request.</p>
+<p>You can request permanent deletion of your Front Porch Recovery account and associated personal data right here. You don't need to send an email or contact support to make a request.</p>
+<p id="status" role="status" aria-live="polite">Checking your sign-in…</p>
+<section id="signin" hidden>
+<h2>Verify your account</h2><p>Sign in with the email you already use for Front Porch Recovery. This won't create a new account.</p>
+<form id="email-form"><label for="email">Account email</label><input id="email" type="email" autocomplete="email" required maxlength="254"><p><button id="send-code" type="submit">Send sign-in code</button></p></form>
+<form id="code-form" hidden><p id="code-hint">Enter the code from your email.</p><label for="code">Email code</label><input id="code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" required><p><button type="submit">Verify code</button></p><button id="change-email" type="button">Use a different email</button></form>
+</section>
+<section id="request" hidden>
+<h2>Confirm your deletion request</h2>
+<p id="identity"></p>
+<p>Deleting your account is permanent. It removes your profile, saved recovery records and community contributions, except records we are legally required to retain. Provider backups may expire separately. This request does not delete the account immediately.</p>
+<form id="request-form">
+<label><input type="checkbox" id="confirm" required> I understand and want to request permanent deletion of my account and associated data.</label>
+<p><button class="danger" id="request-button" type="submit">Request permanent account deletion</button></p>
+</form>
+</section>
+<section id="pending" hidden><h2>Request received</h2><p id="received"></p><p>Our team will process your deletion request within 30 days, or sooner if required by law. We'll send confirmation to your account email when the deletion is complete. If you change your mind before we complete it, contact <a href="mailto:frontporchrecovery@gmail.com">frontporchrecovery@gmail.com</a>.</p></section>
+<section id="admin" hidden><h2>Administrator: pending deletion requests</h2><p>Only authorized administrators can view this queue. Verify the request, complete the associated-data cleanup and account deletion, then send the account holder a completion confirmation. No deletion occurs on this screen.</p><p><button id="refresh-queue" type="button">Refresh requests</button></p><p id="queue-status" role="status"></p><ul id="queue"></ul></section>
 <h2>What stays on your device</h2>
-<p>Deleting your account does not erase device-only Check-In, Recovery Counter, or Small Wins data. To remove those entries from a device, use the tool’s delete or reset option where available, or clear Front Porch Recovery's site data in the browser that runs the app.</p>
+<p>Deleting your account does not erase device-only Check-In, Recovery Counter or Small Wins data. To remove those entries, use the tool's reset option where available, or clear Front Porch Recovery's local app or browser data.</p>
+<p>If you cannot access your registered email, <a href="mailto:frontporchrecovery@gmail.com">contact us for help verifying ownership</a>. Never send passwords, codes, recovery details or identity documents.</p>
+<noscript><p>Enable JavaScript to use the secure request form.</p></noscript>
 <footer><a href="./#privacy">Read the Privacy Policy</a> · <a href="./">Return to Front Porch Recovery</a></footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const status=(message,error=false)=>{$('status').textContent=message;$('status').classList.toggle('error',error)};
+const show=(id,value)=>{$(id).hidden=!value};
+const toggleForm=(id,disabled)=>{for(const el of $(id).querySelectorAll('input,button'))el.disabled=disabled};
+const dateLabel=value=>new Date(value).toLocaleString();
+let client,user=null,pendingEmail='',busy=false;
+if(!window.supabase){status('The secure service is unavailable. Reconnect to the internet and reload this page.',true);return}
+client=window.supabase.createClient('https://ptmazxslypzslhhcqudn.supabase.co','sb_publishable_1_TI_W8Zuk9319d-akZYrw_uAEVBtz8',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+async function refreshQueue(){
+ if(!user||$('admin').hidden)return;
+ $('queue-status').textContent='Loading…';$('queue').replaceChildren();
+ try{
+  const {data,error}=await client.from('account_deletion_requests').select('user_id,requested_at').order('requested_at',{ascending:true});
+  if(error)throw error;
+  $('queue-status').textContent=data.length?data.length+' pending request(s).':'No pending deletion requests.';
+  for(const row of data){const li=document.createElement('li');li.textContent='Account ID: '+row.user_id+' • Requested '+dateLabel(row.requested_at);$('queue').appendChild(li)}
+ }catch(_){$('queue-status').textContent='Unable to load the queue. Try again.'}
+}
+$('refresh-queue').addEventListener('click',refreshQueue);
+async function render(){
+ show('signin',false);show('request',false);show('pending',false);show('admin',false);$('queue').replaceChildren();user=null;
+ try{
+  const {data,error}=await client.auth.getSession();
+  if(error)throw error;
+  if(!data.session){show('signin',true);status('Sign in to verify your account.');return}
+  const verified=await client.auth.getUser();
+  if(verified.error||!verified.data.user||verified.data.user.is_anonymous)throw new Error('Verification failed');
+  user=verified.data.user;
+  $('identity').textContent='Signed in as '+(user.email||'your verified account')+'.';
+  const existing=await client.from('account_deletion_requests').select('requested_at').eq('user_id',user.id).maybeSingle();
+  if(existing.error)throw existing.error;
+  if(existing.data){$('received').textContent='Your request was recorded on '+dateLabel(existing.data.requested_at)+'.';show('pending',true);status('Your account deletion request is pending.')}
+  else{$('confirm').checked=false;show('request',true);status('Your account has been verified.')}
+  const admin=await client.rpc('is_admin');
+  if(!admin.error&&admin.data===true){show('admin',true);await refreshQueue()}
+ }catch(_){user=null;show('request',false);show('pending',false);show('admin',false);status('Could not verify your account or request status. Reconnect and reload this page.',true)}
+}
+$('email-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;busy=true;toggleForm('email-form',true);
+ const email=$('email').value.trim();status('Sending a code…');
+ try{
+  const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:new URL('auth-callback.html',location.href).href}});
+  if(error)throw error;
+  pendingEmail=email;show('email-form',false);show('code-form',true);$('code').focus();status('Check your email for the sign-in code.');
+ }catch(_){status('Could not send a code. Use your existing account email and try again, or contact us if you need help.',true)}
+ finally{busy=false;toggleForm('email-form',false)}
+});
+$('change-email').addEventListener('click',()=>{pendingEmail='';$('code').value='';show('code-form',false);show('email-form',true);$('email').focus();status('Enter your existing account email.')});
+$('code-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||!pendingEmail)return;busy=true;toggleForm('code-form',true);status('Verifying code…');
+ try{
+  const {error}=await client.auth.verifyOtp({email:pendingEmail,token:$('code').value.trim(),type:'email'});
+  if(error)throw error;
+  $('code').value='';pendingEmail='';await render();
+ }catch(_){status('Code not accepted. Check your email and try again.',true)}
+ finally{busy=false;toggleForm('code-form',false)}
+});
+$('request-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||!user||!$('confirm').checked)return;
+ const expected=user.id;busy=true;toggleForm('request-form',true);status('Saving your deletion request…');
+ try{
+  const verified=await client.auth.getUser();
+  if(verified.error||verified.data.user?.id!==expected||verified.data.user.is_anonymous)throw new Error('Account changed');
+  const {error}=await client.from('account_deletion_requests').insert({user_id:expected});
+  if(error&&error.code!=='23505')throw error;
+  await render();
+ }catch(_){status('Your request could not be confirmed. No success is assumed. Try again when connected.',true)}
+ finally{busy=false;toggleForm('request-form',false)}
+});
+render();
+})();
+</script>
 </body>
 </html>
