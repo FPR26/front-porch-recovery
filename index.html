@@ -225,6 +225,13 @@
 
   /* Support FPR: a quiet, optional section within the Porch Shop. */
   #support-fpr-title{scroll-margin-top:110px;}
+  .home-supporter-entry{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 8px;padding:18px;border:1px solid #b6c7ad;border-radius:var(--radius-l);background:#eaf0e4;color:#23362b;}
+  .home-supporter-entry .copy{flex:1 1 240px;min-width:0;}
+  .home-supporter-entry h2{font-size:1.2rem;color:#23362b;margin:0 0 6px;}
+  .home-supporter-entry p{margin:0;color:#334a3b;line-height:1.5;}
+  .home-supporter-entry .btn{min-height:44px;text-align:center;max-width:100%;white-space:normal;}
+  @media(max-width:540px){.home-supporter-entry .btn{width:100%;}}
+  #supporter-promo-title{scroll-margin-top:110px;}
   .home-porch-support{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:22px;padding:clamp(20px,4vw,32px);border:1px solid #806641;border-radius:var(--radius-l);background:radial-gradient(ellipse at 32px 24px,#70502e 0%,#453e2b 31%,transparent 67%),linear-gradient(120deg,#333528,#20372e);color:#fff5e5;}
   .home-porch-support-mark{display:grid;place-items:center;flex:0 0 64px;width:64px;height:64px;border:1px solid #b18b55;border-radius:50%;background:#503c26;color:#ffce87;}
   .home-porch-support-mark svg{width:34px;height:34px;}
@@ -1681,7 +1688,7 @@
   </div>
   <div class="links"><p class="menu-group-label">Your daily tools</p><button data-nav="home">Home</button><button data-nav="today">Today</button><button data-nav="myrecovery">My Recovery</button><button data-nav="toolbox">Recovery Toolbox</button><button data-nav="victorycards">Victory Cards</button><button data-nav="workbook">Pull Up a Chair Workbook</button><button data-nav="community">Community</button><button data-nav="meetings">Find Support</button>
 <p class="menu-group-label">Explore</p><button data-nav="porch">The Porch · Topics &amp; reflections</button><button data-nav="stories">Porch Stories</button><button data-nav="music">Music</button><button data-nav="books">Books</button><button data-nav="shop">Porch Shop</button>
-<p class="menu-group-label">About &amp; account</p><button data-nav="supporter">Porch Supporter · Access &amp; benefits</button><button data-nav="about">Our Story</button><button data-nav="contact">Contact</button><button data-nav="app">Get the App</button><button type="button" id="mobile-account-btn" data-account-action="open">Account / Sign In</button></div>
+<p class="menu-group-label">About &amp; account</p><button data-nav="supporter">Porch Supporter · Promo code &amp; access</button><button data-nav="about">Our Story</button><button data-nav="contact">Contact</button><button data-nav="app">Get the App</button><button type="button" id="mobile-account-btn" data-account-action="open">Account / Sign In</button></div>
   <div class="foot">
     <button class="btn btn-amber btn-block" data-nav="roughday">I'm having a rough day</button>
     <button class="btn btn-outline-light btn-block" data-nav="checkin">Daily Check-In</button>
@@ -1780,6 +1787,10 @@
   } catch (_) {}
   </script>
   <div class="wrap" id="fpr-home-update-slot"></div>
+  <div class="wrap"><aside class="home-supporter-entry" aria-labelledby="home-supporter-title">
+    <div class="copy"><h2 id="home-supporter-title">Become a Porch Supporter</h2><p>Have a promo code? Find supporter access and redeem your code here. Your recovery tools are always free.</p></div>
+    <a class="btn btn-primary" href="#supporter" data-nav="supporter" data-scroll-target="supporter-promo-title">Become a Porch Supporter / enter code</a>
+  </aside></div>
 
   <div id="home-today" hidden></div>
 
@@ -3107,11 +3118,12 @@
   <section class="block bg-cream"><div class="wrap">
     <p class="access-summary" data-supporter-access-status role="status">Checking supporter access…</p><p class="tag" id="supporter-payment-state">Membership preview · payments are not open</p>
 
-    <section class="supporter-panel" id="supporter-promo" hidden style="margin:24px 0;" aria-labelledby="supporter-promo-title">
-      <h2 id="supporter-promo-title">Claim a free year of Porch Supporter</h2>
+    <section class="supporter-panel" id="supporter-promo" style="margin:24px 0;" aria-labelledby="supporter-promo-title">
+      <h2 id="supporter-promo-title" tabindex="-1">Become a Porch Supporter · Claim a free year</h2>
       <p>Have a promo code? Claim one year from the day you redeem it, including the workbook, supporter card collection, and milestone medallions. No card, no charge, and no automatic renewal. Your free recovery tools stay free.</p>
-      <p>New claims end before January 22, 2027 (Mountain Time). After that, a year already claimed keeps its own end date.</p>
-      <p id="supporter-promo-status" role="status" aria-live="polite"></p>
+      <p id="supporter-promo-deadline" hidden></p>
+      <p id="supporter-promo-status" role="status" aria-live="polite">Checking promo availability… If it does not load, select Check again.</p>
+      <button type="button" class="btn btn-outline" id="supporter-promo-retry">Check again</button>
       <button type="button" class="btn btn-outline" id="supporter-promo-signin" hidden>Sign in or create a free account</button>
       <form id="supporter-promo-form" hidden>
         <div class="field">
@@ -20449,16 +20461,26 @@ function drawCommunityCelebration(ctx, logo, count, isPreview){
 
 (function initSupporterPromo(){
  const client=window.__fprSupabaseClient, panel=document.getElementById('supporter-promo');
- if(!client||!panel)return;
+ if(!panel)return;
+ const retry=document.getElementById('supporter-promo-retry'), deadline=document.getElementById('supporter-promo-deadline');
+ if(!client){document.getElementById('supporter-promo-status').textContent='Promo availability could not load. Connect to the internet and check again.';retry.addEventListener('click',()=>location.reload());return;}
  const form=document.getElementById('supporter-promo-form'), input=document.getElementById('supporter-promo-code'),
    submit=form.querySelector('[type=submit]'), signin=document.getElementById('supporter-promo-signin'),
    guide=document.getElementById('supporter-promo-guide'), message=document.getElementById('supporter-promo-status');
  const active=()=>document.getElementById('page-supporter').classList.contains('active');
  const say=text=>message.textContent=text;
  let generation=0, state=null, signed=false, busy=false;
- function reset(){state=null;signed=false;busy=false;form.hidden=true;signin.hidden=true;guide.hidden=true;submit.disabled=false;guide.disabled=false;input.value='';say('');}
+ function reset(){state=null;signed=false;busy=false;form.hidden=true;signin.hidden=true;guide.hidden=true;deadline.hidden=true;retry.hidden=false;submit.disabled=false;guide.disabled=false;input.value='';say('Checking promo availability…');}
+ function unavailable(){panel.hidden=false;retry.hidden=false;say('We could not check promo availability. Connect to the internet and select Check again. No payment is required.');}
  function render(){if(!state)return;
    const redeemed=!!state.redeemed_at;
+   retry.hidden=true;
+   const cutoff=Date.parse(state.stops_at);
+   if(state.open && Number.isFinite(cutoff)){
+     const until=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'long',day:'numeric',year:'numeric'}).format(new Date(cutoff-1));
+     deadline.textContent='Latest claim deadline: '+until+' (Mountain Time). Individual codes may expire sooner. A year already claimed keeps its own end date.';
+     deadline.hidden=false;
+   }else deadline.hidden=true;
    form.hidden=!signed || !state.open || redeemed;
    signin.hidden=signed || !state.open;
    if(redeemed && Date.parse(state.access_until)>Date.now())
@@ -20474,15 +20496,16 @@ function drawCommunityCelebration(ctx, logo, count, isPreview){
    try{
      const [user,status]=await Promise.all([client.auth.getSession(),client.rpc('get_supporter_promo_status')]);
      if(gen!==generation || !active())return;
-     if(status.error || !status.data){panel.hidden=true;return;}
+     if(user.error || status.error || !status.data){unavailable();return;}
      state=status.data;signed=!!user.data?.session?.user;
      panel.hidden=false;render();
      if(signed && state.redeemed_at && Date.parse(state.access_until)>Date.now()){
        const info=await client.rpc('get_annual_guide_status');
        if(gen===generation && active() && !info.error && info.data?.eligible===true && info.data?.available===true)guide.hidden=false;
      }
-   }catch(_){if(gen===generation)panel.hidden=true;}
+   }catch(_){if(gen===generation && active())unavailable();}
  }
+ retry.addEventListener('click',load);
  signin.addEventListener('click',()=>document.getElementById('header-account-btn')?.click());
  form.addEventListener('submit',async event=>{
    event.preventDefault();
