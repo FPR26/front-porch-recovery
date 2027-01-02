@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="egIlEw6Z_Z5WV6QoEFlICLQrDxN9VpAS5BUMm33m-ug" />
-<meta name="fpr-app-version" content="2027.01.01.account-deletion">
-<meta name="fpr-app-build" content="2026102831">
+<meta name="fpr-app-version" content="2027.01.02.recovery-savings">
+<meta name="fpr-app-build" content="2026102832">
 <script>
 /* Read presentation preferences before first paint; this never changes auth or storage. */
 (function(){
@@ -595,6 +595,17 @@
   .milestone-num{background:var(--white); border-radius:var(--radius-m); padding:16px 10px; text-align:center; border:1px solid var(--line);}
   .milestone-num .n{font-size:1.7rem; font-weight:800; color:var(--sage-text);}
   .milestone-num .l{font-size:.75rem; text-transform:none; opacity:.7; margin-top:2px;}
+  .ms-savings{margin-top:16px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-m);padding:16px 18px;overflow-wrap:anywhere;}
+  .ms-savings h3{font-size:1.05rem;margin:0 0 5px;}
+  .ms-savings-total{font-size:clamp(1.4rem,4vw,2rem);font-weight:800;color:var(--sage-text);margin:6px 0;}
+  .ms-savings-note{font-size:.86rem;color:var(--charcoal-soft);margin:4px 0 10px;}
+  .ms-savings summary{font-weight:700;color:var(--sage-deep);cursor:pointer;padding:8px 0;}
+  .ms-savings-form{display:grid;gap:12px;margin-top:10px;}
+  .ms-savings-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
+  .ms-savings-fields input,.ms-savings-fields select{min-width:0;width:100%;min-height:44px;}
+  .ms-savings-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .ms-savings-status{font-size:.86rem;color:var(--charcoal-soft);}
+  .ms-savings [hidden]{display:none!important;}
   /* ---------- Recovery milestones (under each counter) ---------- */
   .milestone-panel:empty{display:none;}
   .milestone-panel{margin-top:22px;}
@@ -1814,7 +1825,22 @@
         <div class="milestone-num"><div class="n" id="home-ms-years">–</div><div class="l">Full Years</div></div>
       </div>
     </div>
-    <div class="wrap"><div class="milestone-panel" id="home-ms-milestones" aria-live="polite"></div><p class="fpr-victory-entry"><a href="#victorycards" data-nav="victorycards" data-scroll-target="victory-cards-title">Victory Cards</a><small>Share a win without showing your recovery time.</small></p></div>
+    <div class="wrap"><div class="milestone-panel" id="home-ms-milestones" aria-live="polite"></div><section class="ms-savings" id="home-ms-savings" aria-labelledby="home-ms-savings-title">
+      <h3 id="home-ms-savings-title">Estimated money saved <small>(optional)</small></h3>
+      <p class="ms-savings-total" id="home-ms-savings-total" hidden></p>
+      <p class="ms-savings-note" id="home-ms-savings-note">See what your recovery may have saved you financially.</p>
+      <details id="home-ms-savings-details"><summary id="home-ms-savings-summary">Set up your savings counter</summary>
+        <form class="ms-savings-form" id="home-ms-savings-form" novalidate>
+          <div class="ms-savings-fields">
+            <div class="field"><label for="home-ms-savings-amount">Previous daily spending</label><input id="home-ms-savings-amount" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="0.00" required></div>
+            <div class="field"><label for="home-ms-savings-currency">Currency</label><select id="home-ms-savings-currency"></select></div>
+          </div>
+          <p class="ms-savings-note">Enter your average daily spending on the habit you’re recovering from. Your estimate is private, saved on this device only.</p>
+          <div class="ms-savings-actions"><button type="submit" class="btn btn-sage">Save estimate</button><button type="button" class="btn btn-outline" id="home-ms-savings-remove" hidden>Remove estimate</button></div>
+          <p id="home-ms-savings-status" class="ms-savings-status" role="status"></p>
+        </form>
+      </details>
+    </section><p class="fpr-victory-entry"><a href="#victorycards" data-nav="victorycards" data-scroll-target="victory-cards-title">Victory Cards</a><small>Share a win without showing your recovery time.</small></p></div>
   </section>
 
   <!-- Mission -->
@@ -3300,7 +3326,7 @@
   </section>
 
   <section class="block bg-sage" id="tb-counter" tabindex="-1">
-<div class="wrap"><p class="storage-notice" data-storage="device"><strong>This Recovery Counter stays on this device.</strong> Its start date stays in this browser and is not sent to Front Porch Recovery. A recovery date you separately add to your account profile is stored online and uses the visibility you choose.</p></div>
+<div class="wrap"><p class="storage-notice" data-storage="device"><strong>This Recovery Counter stays on this device.</strong> Its start date and optional savings estimate stay in this browser and are not sent to Front Porch Recovery. A recovery date you separately add to your account profile is stored online and uses the visibility you choose.</p></div>
     <div class="wrap grid grid-2" style="align-items:center;">
       <div class="milestone-box">
         <h2 style="font-size:1.5rem;">Your recovery counter</h2>
@@ -3318,7 +3344,22 @@
         <div class="milestone-num"><div class="n" id="ms-years">–</div><div class="l">Full Years</div></div>
       </div>
     </div>
-    <div class="wrap"><div class="milestone-panel" id="ms-milestones" aria-live="polite"></div><p class="fpr-victory-entry"><a href="#victorycards" data-nav="victorycards" data-scroll-target="victory-cards-title">Victory Cards</a><small>Share a win without showing your recovery time.</small></p></div>
+    <div class="wrap"><div class="milestone-panel" id="ms-milestones" aria-live="polite"></div><section class="ms-savings" id="ms-savings" aria-labelledby="ms-savings-title">
+      <h3 id="ms-savings-title">Estimated money saved <small>(optional)</small></h3>
+      <p class="ms-savings-total" id="ms-savings-total" hidden></p>
+      <p class="ms-savings-note" id="ms-savings-note">See what your recovery may have saved you financially.</p>
+      <details id="ms-savings-details"><summary id="ms-savings-summary">Set up your savings counter</summary>
+        <form class="ms-savings-form" id="ms-savings-form" novalidate>
+          <div class="ms-savings-fields">
+            <div class="field"><label for="ms-savings-amount">Previous daily spending</label><input id="ms-savings-amount" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="0.00" required></div>
+            <div class="field"><label for="ms-savings-currency">Currency</label><select id="ms-savings-currency"></select></div>
+          </div>
+          <p class="ms-savings-note">Enter your average daily spending on the habit you’re recovering from. Your estimate is private, saved on this device only.</p>
+          <div class="ms-savings-actions"><button type="submit" class="btn btn-sage">Save estimate</button><button type="button" class="btn btn-outline" id="ms-savings-remove" hidden>Remove estimate</button></div>
+          <p id="ms-savings-status" class="ms-savings-status" role="status"></p>
+        </form>
+      </details>
+    </section><p class="fpr-victory-entry"><a href="#victorycards" data-nav="victorycards" data-scroll-target="victory-cards-title">Victory Cards</a><small>Share a win without showing your recovery time.</small></p></div>
   </section>
 </section>
 
@@ -4063,7 +4104,7 @@
       </div>
 
       <section class="legal-summary" aria-labelledby="privacy-storage-title"><h2 id="privacy-storage-title" tabindex="-1">Where your information is saved</h2>
-<dl class="storage-summary"><dt>On your device only</dt><dd>Recovery Counter start date, Daily Check-In selections and recent history, Small Wins selections and dates, and local tool preferences. These do not automatically become account records.</dd>
+<dl class="storage-summary"><dt>On your device only</dt><dd>Recovery Counter start date and optional spending estimate, Daily Check-In selections and recent history, Small Wins selections and dates, and local tool preferences. These do not automatically become account records.</dd>
 <dt>Not saved</dt><dd>The Daily Check-In’s “honest thing” and “grateful for” text. Seeing your reflection on screen does not mean it was saved.</dd>
 <dt>Privately online with your account</dt><dd>Email and sign-in records, account/profile settings, supporter claims and access dates. If you use and save them: My Recovery logs and goals, Journal, recovery plan and support contacts, Weekly Review, wins, support plans/check-ins, Daily Porch reflections/bookmarks, Toolbox pins, and workbook answers. Supabase stores these for FPR so they can follow your account across devices.</dd>
 <dt>Shared with others</dt><dd>Community posts, comments and replies, published Porch Stories, and profile fields according to the visibility shown in the app. Your account email and private recovery entries are not displayed to other members. Reports and block/mute lists are private, not public Community content.</dd></dl>
@@ -4082,7 +4123,7 @@
         <li>a short history of up to your 30 most recent check-ins: the date, the mood you picked, your craving/urge number, and the “need” and “commitment” options you selected.</li>
       </ul>
       <p>What you type in the “honest thing” and “grateful for” boxes is <strong>not</strong> saved. It is shown back to you on the screen and disappears when you leave or reload the page.</p>
-      <p><strong>Recovery Counter.</strong> If you enter a recovery start date, your browser saves that date so the counter still works the next time you visit.</p>
+      <p><strong>Recovery Counter.</strong> If you enter a recovery start date, your browser saves that date so the counter still works the next time you visit. If you choose to calculate estimated money saved, your previous daily spending and chosen currency are also saved only in this browser. You can remove that estimate at any time.</p>
       <p><strong>A note about shared devices.</strong> Anyone who uses the same device and browser could open these tools and see your saved check-in totals, streak, or start date. To remove this information, clear this site's data in your browser settings (sometimes called “site data” or “cookies and site data”), or use a private/incognito window, which doesn't keep it after you close it.</p>
 
       <h2>Your account and Community profile (saved on our servers)</h2>
@@ -10930,7 +10971,8 @@ window.addEventListener('hashchange', () => restoreAppLocation(false));
    Everything in this section runs on the visitor's own device. The only
    inputs are the recovery start date they typed (saved in this browser as
    'fpr_milestone_date') and their badge/notification choices (saved as
-   'fpr_milestone_prefs'). Nothing here is ever sent to a server.
+   'fpr_milestone_prefs'), and optional previous daily spending and currency
+   ('fpr_recovery_savings'). Nothing here is ever sent to a server.
 
    Pieces, top to bottom:
      1. FPRMilestones – milestone calculation helper (shared by everything)
@@ -11186,7 +11228,81 @@ const FPRMilestones = (function(){
     });
     clearMilestones();
   }
+  /* The estimate is not a bank balance, and shares the counter's date-only math.
+     Keep it entirely in device storage, never in profile, badges or notifications. */
+  const SAVINGS_KEY = 'fpr_recovery_savings';
+  const currencyOptions = (() => {
+    try { return Intl.supportedValuesOf('currency'); }
+    catch(err){ return ['AUD','BRL','CAD','CNY','EUR','GBP','GHS','INR','JPY','MXN','NZD','PHP','USD','ZAR']; }
+  })();
+  const currencies = [...new Set(['USD', ...currencyOptions])];
+  function validSavings(amount, currency){
+    return Number.isFinite(amount) && amount >= 0 && amount <= 1000000 && currencies.includes(currency);
+  }
+  let savings = null;
+  try {
+    const stored = JSON.parse(localStorage.getItem(SAVINGS_KEY) || 'null');
+    if(stored && typeof stored.amount === 'number' && validSavings(stored.amount, stored.currency)) savings = stored;
+  } catch(err){}
+  const savingsViews = COUNTERS.map(c => {
+    const get = suffix => document.getElementById(c.prefix + 'savings-' + suffix);
+    return {total:get('total'), note:get('note'), details:get('details'), summary:get('summary'),
+      form:get('form'), amount:get('amount'), currency:get('currency'), remove:get('remove'), status:get('status')};
+  }).filter(v => v.form);
+  let savingsDays = null;
+  function money(amount,currency){
+    return new Intl.NumberFormat(undefined,{style:'currency',currency,currencyDisplay:'code'}).format(amount);
+  }
+  function paintSavings(){
+    savingsViews.forEach(v => {
+      v.total.hidden = !savings || savingsDays === null;
+      v.total.textContent = v.total.hidden ? '' : money(Math.round(savings.amount * 100) * savingsDays / 100, savings.currency);
+      v.note.textContent = !savings ? 'See what your recovery may have saved you financially.' :
+        savingsDays === null ? 'Enter a valid recovery start date above to see your estimate.' :
+        money(savings.amount,savings.currency) + ' per day × ' + savingsDays.toLocaleString() + ' completed days. This is an estimate of spending avoided, not a bank balance.';
+      v.summary.textContent = savings ? 'Edit savings estimate' : 'Set up your savings counter';
+      v.remove.hidden = !savings;
+    });
+  }
+  function syncSavingsForm(){
+    savingsViews.forEach(v => {
+      v.amount.value = savings ? String(savings.amount) : '';
+      v.currency.value = savings ? savings.currency : 'USD';
+      v.status.textContent = '';
+    });
+    paintSavings();
+  }
+  savingsViews.forEach(v => {
+    currencies.forEach(currency => {
+      const option = document.createElement('option'); option.value = currency; option.textContent = currency;
+      v.currency.appendChild(option);
+    });
+    v.form.addEventListener('submit', event => {
+      event.preventDefault();
+      const raw = v.amount.value.trim();
+      const amount = Number(raw);
+      if(!raw || !validSavings(amount, v.currency.value) || Math.abs(amount * 100 - Math.round(amount * 100)) > 0.000001){
+        v.status.textContent = 'Enter a daily amount from 0 to 1,000,000, with at most two decimal places.';
+        v.amount.focus(); return;
+      }
+      const next = {amount:Math.round(amount * 100) / 100,currency:v.currency.value};
+      try { localStorage.setItem(SAVINGS_KEY, JSON.stringify(next)); }
+      catch(err){ v.status.textContent = 'Could not save on this device. Please check your browser storage settings.'; return; }
+      savings = next; syncSavingsForm();
+      v.status.textContent = 'Saved on this device.';
+    });
+    v.remove.addEventListener('click', () => {
+      try { localStorage.removeItem(SAVINGS_KEY); }
+      catch(err){ v.status.textContent = 'Could not remove the saved estimate. Please check your browser storage settings.'; return; }
+      savings = null; syncSavingsForm();
+      v.status.textContent = 'Savings estimate removed from this device.';
+      v.amount.focus();
+    });
+  });
+  syncSavingsForm();
   function announce(start, today){
+    savingsDays = start && today ? Math.max(0, M.daysBetween(start,today)) : null;
+    paintSavings();
     // Lets the badge system (below) react whenever the counter changes.
     try { document.dispatchEvent(new CustomEvent('fpr:counterupdate', { detail: { start, today } })); } catch(err){}
   }
